@@ -1,0 +1,32 @@
+{
+  "start_month": "2019-01",
+  "end_month": "2023-12",
+  "top_n": 15,
+  "metric": "GEN_VAL_MO",
+  "port_scope": "all Census import ports, including sea, air, and land",
+  "commodity_scope": "all commodities",
+  "country_scope": "all countries",
+  "tie_breaker": "port_code_ascending",
+  "selected_at_utc": "2026-10-26T04:12:09.238973+00:00",
+  "ports": [
+    "2704",
+    "3901",
+    "1003",
+    "2304",
+    "1012",
+    "1703",
+    "5301",
+    "2720",
+    "2709",
+    "3801",
+    "2002",
+    "1601",
+    "3802",
+    "1401",
+    "1303"
+  ],
+  "ranking_evidence": "reports/port_ranking_2019_2023.csv",
+  "selected_import_value_usd": 8248922708778,
+  "all_port_import_value_usd": 13967977488832,
+  "selected_value_coverage_pct": 59.055956
+}

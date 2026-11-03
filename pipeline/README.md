@@ -1,0 +1,142 @@
+# Pipeline
+
+`date_range.py` loads the MVP bounds from `config/project.json` and generates
+the inclusive monthly range. It uses only Python's standard library.
+
+From the project root:
+
+```bash
+python -m pipeline.date_range
+```
+
+Expected output:
+
+```text
+MVP date range: 2019-01 through 2025-12 (inclusive)
+Monthly periods: 84
+```
+
+The date helper is used while preparing scope and running selection tools.
+After freezing scope, full extraction must load both months and membership
+from the verified snapshot:
+
+```python
+from pipeline.scope import load_frozen_scope
+
+scope = load_frozen_scope()
+months = scope.months
+ports = scope.ports
+hs2_codes = scope.hs2_codes
+country_codes = scope.country_codes
+```
+
+The monthly extractor uses each returned month as exact `YEAR`/`MONTH` predicates.
+The helper validates the date format and rejects reversed ranges. The default
+config path is resolved from the module location, independently of the current
+working directory.
+
+`rank_ports.py` retrieves and caches all-port monthly import-value totals for
+January 2019 through December 2023, validates them, and selects the top 15 ports.
+It reads `config/port_selection.json` and uses the locally configured Census
+key. From the project root:
+
+```bash
+python -m pipeline.rank_ports
+```
+
+The output list is saved to `config/selected_ports.json`, with ranking evidence
+in `config/ports.csv` and `reports/`. See the
+[port selection method](../reports/port_selection_method.md) for validation,
+cache behavior, and the distinction between import value and physical volume.
+
+`rank_hs2.py` uses the saved ports and 2019–2023 selection period to choose the
+top 20 broad commodity groups. It batches requests by port and year, caches
+responses, and reconciles HS2 sums against the saved all-commodity port totals:
+
+```bash
+python -m pipeline.rank_hs2
+```
+
+Inputs are `config/hs2_selection.json`, `config/selected_ports.json`, and the
+validated raw port totals. Outputs include `config/commodities.csv`,
+`config/selected_hs2.json`, and reports. See the
+[HS2 selection method](../reports/hs2_selection_method.md) for details.
+
+`rank_countries.py` completes scope selection with exactly 15 origin countries
+by value within the frozen ports and HS2 groups:
+
+```bash
+python -m pipeline.rank_countries
+```
+
+It retrieves December YTD country values for each selection year, validates
+individual Schedule C codes, and reconciles every port–HS2–year to the saved
+monthly-value baseline. It writes `config/countries.csv`,
+`config/selected_countries.json`, and ranking/coverage reports. See the
+[country selection method](../reports/country_selection_method.md). This step
+does not substitute for subsequent monthly country-level extraction.
+
+`freeze_scope.py` creates or verifies `config/frozen_scope_v1.json` and its
+checksum from the consistent completed selections. The first creation is
+exclusive; subsequent runs preserve the existing files and check for drift:
+
+```bash
+python -m pipeline.freeze_scope --check
+```
+
+`scope.py` provides the immutable `FrozenScope` loader used by monthly
+extraction and available to future forecasting and anomaly code. Its `months` property comes from
+the frozen 2019–2025 dates. Each month's membership is the same tuple of ports,
+HS2 groups, and countries. Validate a chosen raw trade-flow key with:
+
+```python
+scope.validate_membership(
+    period="2019-01",
+    port_code="2704",
+    hs2_code="84",
+    country_code="5700",
+)
+```
+
+Perform scope filtering before aggregation; port-HS2-month modeling data must
+contain only the chosen origin countries. Record `scope.scope_version` and
+`scope.sha256` with extraction results. These helpers do not run full extraction
+or modeling themselves.
+
+`extract_mvp.py` implements monthly extraction and cleaning. Preview offline,
+execute one pilot batch, or explicitly start/resume the full run:
+
+```bash
+python -m pipeline.extract_mvp
+python -m pipeline.extract_mvp --execute --limit 1
+# Full historical run, when intended:
+python -m pipeline.extract_mvp --execute
+```
+
+The full plan is 1,260 requests before retries: one port and month per batch,
+with explicit predicates for all 20 HS2 groups and 15 countries. Optional exact
+`--month`, `--port`, and `--hs2` selectors only narrow the frozen scope. Rows
+must match those predicates and the frozen country list before anything is
+saved. Raw JSON with scope/request/hash metadata is cached under
+`data/raw/mvp_v1/`; cleaned CSVs go under `data/processed/mvp_v1/`. Both paths
+are ignored. Cache reuse verifies hashes, request parameters, and all rows.
+Missing observations are not fabricated as zero-valued records.
+
+The extractor reads `.env` itself only when a download needs a key. It stores
+no key in plans, caches, or reports. Execution reports under
+`reports/generated/mvp_extraction/` distinguish partial runs from full-MVP
+completion. A verified January 2019 pilot returned 259 rows; the full historical
+run is pending. Database loading remains future work.
+
+The root sample now wraps the same bounded extractor for January 2025,
+port `2704`, HS2 `84`, and the 15 frozen countries:
+
+```bash
+python census_sample_test.py
+```
+
+It loads `.env` and writes to the same `mvp_v1` folders, leaving archived samples
+unchanged. Those older all-country samples are not valid v1 modeling input.
+The ranking scripts intentionally use broader selection populations; they do
+not feed directly into monthly fact outputs. Both current extraction entrypoints
+request the four monthly measures in [the shared dictionary](../DATA_DICTIONARY.md#mvp-collection-status).

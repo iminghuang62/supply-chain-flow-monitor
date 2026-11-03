@@ -1,0 +1,11 @@
+{
+  "start_month": "2019-01",
+  "end_month": "2023-12",
+  "top_n": 15,
+  "ports_file": "config/selected_ports.json",
+  "hs2_file": "config/selected_hs2.json",
+  "metric": "aggregate_general_import_value_usd",
+  "source_measure": "December GEN_VAL_YR, reconciled to the sum of monthly GEN_VAL_MO",
+  "eligibility": "individual Census Schedule C countries and areas",
+  "tie_breaker": "country_code_ascending"
+}

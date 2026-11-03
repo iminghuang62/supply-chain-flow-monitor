@@ -1,0 +1,660 @@
+# Supply Chain Flow Monitor
+
+Project scaffold and validated monthly extractor for Census international
+trade flows within the frozen MVP scope. Database loading, analytics, and
+dashboard implementation are future work.
+
+For a teammate setting up their own computer, follow
+[the detailed teammate setup guide](TEAMMATE_SETUP.md). The team is deferring
+Git/GitHub setup; local environment matching and smoke testing need no Git.
+
+See [Census measures and units](DATA_DICTIONARY.md) for the data dictionary,
+separate shipping-weight definitions, and storage/aggregation rules.
+
+## Setup status
+
+- [x] Create an independent local Git repository on branch `main`.
+- [x] Create all requested project folders and README files.
+- [x] Add ignore rules and a blank environment template.
+- [x] Pin the sample script's direct dependency and record version information.
+- [x] Include a small, reviewed baseline data sample.
+- [ ] Create the shared GitHub repository and push the reviewed initial commit.
+- [ ] Invite both teammates and confirm that both have accepted and can push.
+- [x] Confirm MySQL Server 8.4.11 through the local smoke test.
+- [x] Run the smoke test: required imports and connection to `supplychain` passed.
+- [x] Set the MVP date range to January 2019 through December 2025, inclusive.
+- [x] Rank all ports using 2019–2023 import value and save the validated top 15.
+- [x] Rank HS2 groups within the selected ports using 2019–2023 value and save the validated top 20.
+- [x] Select exactly 15 origin countries maximizing coverage within the frozen port/HS2 scope and document coverage.
+- [x] Freeze the port, HS2, and country lists across every MVP month before modeling.
+- [x] Document all Census value/weight measures, units, periods, and separate mode-specific weights.
+- [x] Enforce frozen scope in monthly API requests and validate all returned records before saving.
+- [x] Verify that current required data are public/free and required third-party software is free/open source.
+- [ ] Execute and review the complete 2019–2025 monthly extraction (one live pilot batch verified).
+
+## Project layout
+
+```text
+config/             Shared MVP date bounds and non-secret configuration
+data/raw/           Unchanged source extracts; one small sample is tracked
+data/processed/     Cleaned datasets; one small sample is tracked
+database/           Schema and migrations; local files and dumps are ignored
+pipeline/           Frozen-scope monthly extraction, selection, and date helpers
+analytics/          Future metrics and analytical transformations
+dashboard/          Future dashboard application
+queries/            Reusable SQL source files
+experiments/        Exploratory notebooks and scripts
+tests/              Offline pipeline tests and manual MySQL smoke test
+reports/            Reviewed reports and baseline sample metrics
+census_sample_test.py  Bounded live sample using the production extractor
+.env.example        Blank template; real .env files are ignored
+.python-version     Python baseline
+requirements.txt    Shared package-version snapshot, including smoke-test packages
+TEAMMATE_SETUP.md    Detailed local onboarding without Git
+DATA_DICTIONARY.md   Census measures, units, collection status, and aggregation rules
+```
+
+## MVP date range
+
+The MVP covers **January 2019 through December 2025, inclusive: 84 monthly
+periods**. The shared bounds are defined in
+[`config/project.json`](config/project.json):
+
+```json
+{
+  "start_month": "2019-01",
+  "end_month": "2025-12"
+}
+```
+
+[`pipeline/date_range.py`](pipeline/date_range.py) reads that file through
+`get_mvp_months()` and generates every month, including both endpoints. After
+freezing, the monthly extractor loads dates and membership together from the
+verified snapshot via `pipeline.scope.load_frozen_scope()`.
+
+From the project root, verify the range without credentials or a database:
+
+```bash
+python -m pipeline.date_range
+```
+
+Expected output:
+
+```text
+MVP date range: 2019-01 through 2025-12 (inclusive)
+Monthly periods: 84
+```
+
+## Select the MVP ports
+
+Rank ports using the **sum of monthly `GEN_VAL_MO` from January 2019 through
+December 2023** (60 months), then choose the top **15**. The settings are in
+[`config/port_selection.json`](config/port_selection.json). This is a ranking
+by import value in dollars, covering sea, air, and land ports, all countries,
+and all commodities.
+
+Choose ports first to limit the full extraction workload, give both teammates
+the same scope, and keep 2024–2025 outcomes out of the selection decision.
+Choose HS2 groups next, then origin countries within the chosen port/commodity
+scope. Keep all three lists fixed across the full 2019–2025 MVP before modeling.
+
+With `.venv` active and your Census key in the root `.env`, run:
+
+```bash
+python -m pipeline.rank_ports
+```
+
+Successful runs produce `config/ports.csv`, `config/selected_ports.json`, the
+full ranking, and validation evidence under `reports/`. Cached raw responses
+allow resuming interrupted requests and reproducing the selection offline.
+Read the [selection method and validation rules](reports/port_selection_method.md)
+for details. The command writes the selected list only after every selection
+month is processed and every selected port has complete monthly coverage.
+
+The completed ranking covers **395 ports and 20,841 port-month records**.
+The selected 15 account for **$8,248,922,708,778**, or **59.06%** of the
+**$13,967,977,488,832** all-port import value in the selection period.
+All selected ports have 60 observed months and supplied port names, and all
+60 monthly totals reconcile to the national totals. See the
+[selected-port table and results](reports/port_selection_summary.md),
+[`config/ports.csv`](config/ports.csv), and
+[`config/selected_ports.json`](config/selected_ports.json). Use the saved list
+for subsequent scope selection and all full-MVP months.
+
+## Select the MVP HS2 commodity groups
+
+**HS2** means the first two digits of the Harmonized System commodity code:
+a broad product category, such as machinery (84) or electrical equipment (85).
+Select the top **20 groups** by cumulative monthly `GEN_VAL_MO` during
+**2019–2023**, within the saved **15-port scope**, across all countries.
+The selection rule is in `config/hs2_selection.json`.
+
+This fixes product scope before full extraction and origin-country selection.
+Use the same HS2 list for all 84 months of the full 2019–2025 MVP. From the
+project root with `.venv` active and the Census key configured locally:
+
+```bash
+python -m pipeline.rank_hs2
+```
+
+The script caches port-year batches and reconciles all 900 port-month totals
+against the saved all-commodity data. Successful runs save
+`config/commodities.csv`, `config/selected_hs2.json`, the full ranking, and
+evidence under `reports/`. HS2 coverage uses all-commodity value at the selected
+ports as its denominator. Read the
+[HS2 selection method](reports/hs2_selection_method.md) for details.
+
+The completed ranking covers **97 HS2 groups and 86,691 port–HS2–month
+observations**. The selected 20 account for **$6,865,285,646,084**, covering
+**83.23%** of the selected ports' **$8,248,922,708,778** all-commodity value.
+The top 15 alone cover 77.10%. All **900 port-month totals reconcile**, and
+each selected group has observations for all 900 port-month combinations.
+The source includes 609 absent combinations among the other candidate groups;
+these were not zero-filled.
+
+See the [selected groups and results](reports/hs2_selection_summary.md),
+[`config/commodities.csv`](config/commodities.csv), and
+[`config/selected_hs2.json`](config/selected_hs2.json). The list includes HS2 98,
+the source's special-classification category, under the all-valid-HS2 rule.
+Use these frozen ports and commodity groups when selecting origin countries next.
+
+## Select exactly 15 origin countries
+
+Choose one shared country list by 2019–2023 aggregate general import value
+within the frozen 15 ports and 20 HS2 groups. The 15 largest individual-country
+totals maximize coverage for a fixed 15-country limit. Equal-value ties use
+ascending Census country code. Settings live in `config/country_selection.json`.
+
+```bash
+python -m pipeline.rank_countries
+```
+
+For efficient acquisition, the script sums December `GEN_VAL_YR` across the
+five selection years. Each December all-country total and its country-detail
+sum must match the corresponding sum of 12 saved monthly `GEN_VAL_MO` values.
+This validates 1,500 annual port–HS2 totals against the 18,000-observation
+monthly baseline. The monthly extractor below retrieves country-level facts;
+the complete historical run remains pending.
+
+The coverage denominator is **$6,865,285,646,084**, the all-country value within
+the selected port/HS2 scope, rather than nationwide imports. Successful runs
+save `config/countries.csv`, `config/selected_countries.json`, rankings, coverage
+by port/HS2 cell, and evidence. See the
+[country selection method](reports/country_selection_method.md) for eligibility,
+reconciliation, caching, and coverage definitions. Keep the final 15 countries
+fixed for every month of the full 2019–2025 MVP.
+
+The completed country ranking covers **234 observed Census countries/areas**
+and **98,191 country–port–HS2–year records**. The selected 15 retain
+**$5,520,002,240,731 / $6,865,285,646,084 = 80.40%** of 2019–2023 import
+value within the frozen port/HS2 scope. All **1,500 annual totals** reconcile
+to country detail and the **18,000 monthly baseline observations**.
+
+The selected origins are China, Mexico, Canada, Germany, Japan, Vietnam,
+India, Switzerland, Ireland, Taiwan, South Korea, Italy, Thailand,
+United Kingdom, and Malaysia, in descending value order. See the
+[country results and coverage calculation](reports/country_selection_summary.md),
+[`config/countries.csv`](config/countries.csv), and
+[`config/selected_countries.json`](config/selected_countries.json).
+Overall coverage is value-weighted; individual port–HS2 cells range from
+12.36% to approximately 100%, as documented in
+[`reports/country_coverage_by_port_hs2.csv`](reports/country_coverage_by_port_hs2.csv).
+The port, commodity, and country lists are now fixed for the full-MVP extraction.
+
+## Frozen scope for extraction and modeling
+
+**Scope v1 is frozen:** the same **15 ports, 20 HS2 groups, and 15 origin
+countries** apply to all **84 months from January 2019 through December 2025**.
+The selection period remains January 2019 through December 2023; it is separate
+from the full MVP period.
+
+The canonical files are [`config/frozen_scope_v1.json`](config/frozen_scope_v1.json)
+and its [`SHA-256 checksum`](config/frozen_scope_v1.sha256). Both teammates must
+copy the same pair without reformatting the JSON. Verify the freeze and compare
+the printed checksum:
+
+```bash
+python -m pipeline.freeze_scope --check
+```
+
+The command validates the saved bytes and compares current source dates and
+membership against v1. Repeating `python -m pipeline.freeze_scope` also verifies
+the existing version without replacing it. The snapshot records hashes of the
+four public source files as they existed at creation; harmless changes to
+selection-report metadata do not replace the snapshot or change membership.
+
+New full-extraction, forecasting, and anomaly modules must use the shared loader:
+
+```python
+from pipeline.scope import load_frozen_scope
+
+scope = load_frozen_scope()
+months = scope.months
+ports = scope.ports
+hs2_codes = scope.hs2_codes
+country_codes = scope.country_codes
+run_metadata = {"scope_version": scope.scope_version, "scope_sha256": scope.sha256}
+```
+
+The loader verifies the checksum and returns immutable tuples so monthly loops
+reuse the same membership. Record the version and hash with datasets and model
+results. When loading a model for forecasting or scoring, enforce its recorded
+scope with `load_frozen_scope(expected_sha256=run_metadata["scope_sha256"])`.
+See [`analytics/README.md`](analytics/README.md) for the modeling contract.
+
+Missing observations require explicit handling; keep the member in scope and
+investigate missingness or confirmed zeros. Do not substitute a different
+country, commodity, or port for a particular month. The 378,000 possible
+month–port–HS2–country combinations are a scope ceiling, not an observed row
+count, API-call estimate, or instruction to zero-fill the full grid.
+
+After an agreed scope change and revalidation, preserve v1 and create a new
+version with `python -m pipeline.freeze_scope --version v2`. Use a new dataset
+and model run for the new scope and explicitly load its snapshot; the default
+loader remains pinned to v1. Existing versions are never overwritten by the tool.
+
+## Census measures and units
+
+[`DATA_DICTIONARY.md`](DATA_DICTIONARY.md) documents all 14 endpoint value/weight
+fields and the 14 remaining identifier, date, and summary fields. Monthly fact
+measures use **USD** for general import value and **kg** in three separate
+columns for vessel, air, and containerized-vessel shipping weight.
+
+Containerized-vessel traffic overlaps vessel traffic, so adding those weight
+fields double-counts cargo. Keep all three weights separate, and never combine
+value and weight into a generic measure. Monthly and year-to-date fields have
+different period meanings; only a December YTD value represents a full year.
+The dictionary defines proposed exact numeric storage, missing-value handling,
+source limitations, and explicitly labeled display conversions.
+
+The monthly extractor and sample wrapper request all four core measures.
+The verified January 2019 pilot includes `CNT_WGT_MO`. Original sample files
+retain their older response and lack this field; they were not refreshed or
+zero-filled. Optional mode-specific value and YTD-weight fields remain uncollected.
+
+## Public data and free software
+
+The current local project requires no paid data subscription or software
+license purchase. Census provides its [international trade API as a free service](https://www.census.gov/data/academy/resources/one-pagers/international-trade-data-tools.html)
+and [free API keys](https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html).
+[Python](https://www.python.org/about/) and
+[MySQL Community Edition](https://www.mysql.com/products/community/) are free
+and open source. All seven packages pinned in `requirements.txt` also have
+open-source licenses, verified from the installed distributions.
+
+See [the resource and license inventory](reports/public_free_resources.md)
+for exact versions, licenses, and sources. GitHub is optional and offers a free
+plan; it is not an open-source runtime dependency. Future dashboard/modeling
+packages and new data sources must receive the same check when selected.
+
+## Python environment and versions
+
+| Component | Version | Status |
+| --- | --- | --- |
+| Python | 3.13.7 | Observed locally; project baseline in `.python-version` |
+| MySQL client | 8.4.0 | Observed locally via `mysql --version` |
+| MySQL server | 8.4.11 | Confirmed by the user's successful local smoke test |
+| requests | 2.34.2 | Installed and import-verified in `.venv`; pinned in `requirements.txt` |
+| mysql-connector-python | 26.10.0 | Installed in `.venv`; imported as `mysql.connector` |
+| python-dotenv | 1.2.4 | Installed in `.venv`; imported as `dotenv` |
+
+MySQL Server must be installed and running separately from the Python packages.
+The Census script uses `requests`; the smoke test also needs the MySQL driver
+and dotenv loader. The current `requirements.txt` records all seven installed
+packages, including the smoke-test dependencies and transitive packages.
+
+On October 25, 2026, the user reported a passing smoke test against MySQL 8.4.11
+and the `supplychain` database. Package versions above were read from the local
+virtual environment. The MySQL client and server are separate components and
+can report different versions.
+
+Run these commands from the project root. Create `.venv` only when setting up a
+new checkout; if it already exists, start with the activation command:
+
+```bash
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip check
+python -c 'import requests, mysql.connector, dotenv; print("All imports passed")'
+```
+
+`.python-version` records the baseline but does not install or switch Python
+unless you use a version manager that reads it. On Windows, activate the virtual
+environment with `.venv\Scripts\Activate.ps1` instead.
+
+When the team agrees on dependency changes, capture installed package versions
+from the project's activated `.venv` and review the updated file in your editor.
+Send the same file to both teammates. This replaces `requirements.txt` with a
+version snapshot, including transitive packages; do not run it from a general
+Conda environment.
+
+```bash
+python -m pip freeze > requirements.txt
+```
+
+## Local credentials and secret management
+
+The real `.env` file belongs at the project root, next to this README. It is
+ignored by Git. Each teammate keeps their own local file and credentials; the
+tracked `.env.example` contains variable names and safe example settings only.
+
+On macOS/Linux, create `.env` only if it does not already exist, then restrict
+its file permissions:
+
+```bash
+test -e .env || cp .env.example .env
+chmod 600 .env
+```
+
+Open `.env` in your editor and set the following variables. The blank secret
+values below are intentional: fill them in only in your local `.env` file.
+
+```dotenv
+CENSUS_API_KEY=
+MYSQL_HOST=127.0.0.1
+MYSQL_PORT=3306
+MYSQL_DATABASE=supplychain
+MYSQL_USER=scfm_app
+MYSQL_PASSWORD=
+```
+
+Use the password assigned to the project MySQL user, not the administrator's
+password. Quote values containing spaces or special characters according to
+[python-dotenv's file format](https://github.com/theskumar/python-dotenv#file-format).
+Request your own Census key through the
+[Census developer portal](https://www.census.gov/data/developers.html).
+
+- Keep the Census API key and database password out of README files, source
+  code, SQL scripts, notebooks, screenshots, and Git commits. Update the example
+  template with names or blank values only.
+- Do not print `.env`, the process environment, connection settings, or full
+  Census request URLs. Census requests include the key in a query parameter.
+  Redact credentials before sharing logs or errors.
+- Each teammate should use their own Census key and local MySQL password.
+  If a credential must be shared, use an approved password manager rather than
+  a repository, issue, or chat message.
+- `.gitignore` excludes `.env`, credential files, local database files, caches,
+  and most extracts. It does not detect secrets embedded in tracked files.
+  Keep only the reviewed small data samples in version control.
+
+Before committing, confirm `.env` is ignored and is not tracked:
+
+```bash
+git check-ignore -v .env
+git ls-files -- .env
+git diff --cached --name-only
+```
+
+The first command should show an ignore rule; the second should print nothing.
+If `.env` appears as tracked, run `git rm --cached -- .env` to remove it from
+Git's index while preserving your local file. Review staged files locally and
+never force-add `.env`.
+
+If a secret is exposed, revoke or rotate it first, update local credentials,
+and rerun the relevant check. For a Census key, use Census's key-management or
+support process; for a MySQL password, have the administrator reset the project
+account password. Removing a file from the latest commit does not erase older
+copies; coordinate repository-history cleanup if needed. See
+[GitHub's exposed-secret guidance](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
+
+## Local MySQL database and project user
+
+The working local configuration uses database `supplychain`, account
+`scfm_app`, and TCP host `127.0.0.1:3306`. If your smoke test already passes,
+keep that setup and skip account creation.
+
+For a new machine, connect through an administrator account:
+
+```bash
+mysql -u root -p
+```
+
+Run this SQL once. `IDENTIFIED BY RANDOM PASSWORD` returns a generated password;
+save it directly to your local `.env` or password manager without copying the
+result into project files or shared logs.
+
+```sql
+CREATE DATABASE supplychain CHARACTER SET utf8mb4;
+
+CREATE USER 'scfm_app'@'127.0.0.1'
+  IDENTIFIED BY RANDOM PASSWORD;
+
+GRANT SELECT, INSERT, UPDATE
+  ON supplychain.*
+  TO 'scfm_app'@'127.0.0.1';
+
+SHOW GRANTS FOR 'scfm_app'@'127.0.0.1';
+EXIT;
+```
+
+Limit the application account to the project database and the operations it
+needs. Add `DELETE` only if the pipeline needs it. Use an administrator or a
+separate migration account for table creation and schema changes; do not give
+the application global privileges, `ALL PRIVILEGES`, or `GRANT OPTION`.
+Reference: [MySQL database-level grants](https://dev.mysql.com/doc/refman/8.4/en/grant.html).
+
+Verify the connection and review privileges using the project account:
+
+```bash
+mysql --protocol=TCP -h 127.0.0.1 -P 3306 -u scfm_app -p supplychain
+```
+
+```sql
+SELECT VERSION(), DATABASE(), CURRENT_USER();
+SHOW GRANTS;
+EXIT;
+```
+
+Enter the password at the prompt; do not include it in the shell command.
+Expected database: `supplychain`. Expected account: `scfm_app@127.0.0.1`.
+The connection smoke test does not independently verify least-privilege grants;
+use `SHOW GRANTS` to check them.
+
+## Run the setup smoke test
+
+From the project root with `.venv` active and local MySQL running:
+
+```bash
+python tests/smoke_test.py
+```
+
+The test imports `requests`, `mysql.connector`, and `dotenv`, loads the root
+`.env`, connects with a five-second timeout, and runs the read-only query
+`SELECT VERSION(), DATABASE()`. It does not create tables or change data.
+
+Expected output from the confirmed local setup:
+
+```text
+PASS: Required Python packages imported.
+PASS: MySQL 8.4.11, database supplychain.
+Smoke test passed.
+```
+
+This verifies imports, authentication, database selection, and a read-only
+query. It does not validate the Census key, pipeline transformations, or data
+quality. Rerun it after environment, credential, or database changes.
+
+| Symptom | Next step |
+| --- | --- |
+| `ModuleNotFoundError` | Activate `.venv` and install the packages listed above. |
+| Missing settings or password-placeholder message | Edit the local `.env`, fill in the required MySQL settings, and save. |
+| MySQL error `1045` | Check the project username, password, and account host. |
+| MySQL error `1049` | Confirm the `supplychain` database exists. |
+| MySQL error `2002` or `2003` | Check that MySQL Server is running at the configured host and port. |
+
+`load_dotenv` preserves existing process environment variables by default. If
+an old exported value overrides your edited `.env`, unset that variable or open
+a fresh terminal before retrying. Do not print its value while diagnosing it.
+Reference: [dotenv loading behavior](https://github.com/theskumar/python-dotenv#getting-started).
+
+## Extract only the frozen MVP
+
+[`pipeline/extract_mvp.py`](pipeline/extract_mvp.py) verifies the frozen snapshot
+and checksum before planning requests. It uses **84 months, 15 ports, 20 HS2
+groups, and exactly 15 countries**. Every request specifies one month and one
+port, with explicit lists of the selected HS2 and country codes; no wildcard
+or all-country requests are used by this extractor.
+
+From the project root with `.venv` active, preview the entire plan offline:
+
+```bash
+python -m pipeline.extract_mvp
+```
+
+This writes [`reports/mvp_extraction_plan.json`](reports/mvp_extraction_plan.json)
+and makes no API or MySQL connection. The full plan has **1,260 month–port
+batches**, each returning at most **300 HS2–country records**. The 378,000
+possible keys are a ceiling, not a promise that every observation exists.
+Retries can increase HTTP attempts.
+
+Test one batch, using your private `CENSUS_API_KEY` from `.env` automatically:
+
+```bash
+python -m pipeline.extract_mvp --execute --limit 1
+```
+
+The first batch is January 2019, port `2704`, all 20 selected HS2 groups and
+15 countries. The verified pilot returned **259 valid rows**. To explicitly
+start or resume the full historical extraction:
+
+```bash
+python -m pipeline.extract_mvp --execute
+```
+
+The full historical download has **not** been run. Optional `--month`, `--port`,
+and `--hs2` selectors can narrow the run only to members already in v1:
+
+```bash
+python -m pipeline.extract_mvp --month 2025-01 --port 2704 --hs2 84
+```
+
+Add `--execute` to download that preview. Every returned row must match the
+requested month, port, and HS2 groups, one of the 15 frozen country codes, and
+the detailed HS2 aggregation level. Duplicate keys or malformed required values
+stop the batch **before raw or processed data are saved**. Missing observations
+are not filled with zeros or replaced with other countries.
+
+Validated raw JSON and request/checksum metadata go under
+`data/raw/mvp_v1/YYYY-MM/`; matching cleaned CSV files go under
+`data/processed/mvp_v1/YYYY-MM/`. Those extracts are ignored. A rerun verifies
+and reuses matching raw caches, then regenerates processed CSVs. An incomplete
+or mismatched cache stops the run for review; it is not silently trusted.
+These files are extraction outputs; they are not yet loaded into MySQL.
+
+Each execution writes a private-key-free run report under
+`reports/generated/mvp_extraction/`. It records observed rows, no-data batches,
+quality flags, scope hash, and completion status. A limited or subset run never
+claims full-MVP completion. Full completion means every planned month–port
+batch was validated, including explicit no-data responses; it does not mean
+every possible key was observed. See [the scope audit](reports/mvp_scope_audit.md).
+
+The `rank_ports`, `rank_hs2`, and `rank_countries` modules are separate selection
+tools. They deliberately inspect broader, bounded 2019–2023 populations to rank
+candidates. Their caches and the original samples are selection/source evidence,
+not the monthly MVP fact dataset.
+
+## Run the Census sample
+
+```bash
+python census_sample_test.py
+```
+
+This now calls the same guarded extractor for January 2025, port `2704`, HS2
+`84`, and only the 15 frozen countries. It loads `.env` automatically and saves
+to the `mvp_v1` folders above, without replacing the original sample fixtures.
+It is a live API check, separate from the local MySQL smoke test.
+
+The original archived sample contains 66 raw rows and 65 country-detail rows,
+including 50 countries outside v1. Keep it as historical source evidence;
+do not use it as frozen-scope modeling input. It also predates `CNT_WGT_MO`.
+Inspect the archived sample metrics without credentials or API access:
+
+```bash
+python -m json.tool reports/sample_metrics.json
+```
+
+## Create and publish the shared GitHub repository
+
+Deferred by the team. The instructions below are for later; they are not a
+prerequisite for the local setup or smoke test. Until then, share selected
+project files as described in [the teammate guide](TEAMMATE_SETUP.md#2-receive-a-clean-project-copy).
+
+This folder has its own local repository. Before any `git add`, confirm that
+the following prints this project folder:
+
+```bash
+git rev-parse --show-toplevel
+```
+
+If starting from an uninitialized copy, run `git init -b main .` inside this
+folder first. An unrelated repository exists above the original project folder;
+do not stage files from that parent repository.
+
+1. Sign in to GitHub and open [New repository](https://github.com/new).
+2. Choose the intended personal account or organization as owner, and name the
+   repository `supply-chain-flow-monitor`. Choose the visibility required by
+   your team or course; use private if the project is for your team only.
+3. Leave the README, `.gitignore`, and license initialization options unchecked
+   because these local files already exist. Click **Create repository**.
+4. From this project folder, stage only the prepared project files, review them,
+   and create the initial commit:
+
+```bash
+git add README.md TEAMMATE_SETUP.md DATA_DICTIONARY.md .gitignore .env.example .python-version requirements.txt census_sample_test.py config data database pipeline analytics dashboard queries experiments tests reports
+git diff --cached --stat
+git diff --cached
+git commit -m "Initialize shared project structure and environment"
+```
+
+5. Replace `OWNER` with the actual GitHub username or organization, then connect
+   and push the local repository:
+
+```bash
+git remote add origin https://github.com/OWNER/supply-chain-flow-monitor.git
+git push -u origin main
+git remote -v
+```
+
+The explicit staging list leaves the existing proposal documents and original
+root-level sample outputs untouched. An identical legacy script with a trailing
+space in its filename is ignored as an archive. Review any extra files separately before
+adding them. No commit or push has been made by this scaffold setup.
+
+Reference: [GitHub's repository creation instructions](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository).
+
+## Invite both teammates and verify access
+
+For a personal repository, open **Settings → Collaborators → Add people** and
+invite each teammate using their exact GitHub username. For an organization
+repository, use its repository access settings and grant the team members Write
+access according to the organization's rules. Both teammates must accept their
+invitations; a pending invitation is not confirmed access.
+
+After acceptance, each teammate should clone the repository and push a uniquely
+named verification branch from their own authenticated GitHub account:
+
+```bash
+git clone https://github.com/OWNER/supply-chain-flow-monitor.git
+cd supply-chain-flow-monitor
+git switch -c access-check/YOUR_GITHUB_USERNAME
+git push -u origin access-check/YOUR_GITHUB_USERNAME
+```
+
+Replace both placeholders. This verifies push permission without changing
+project files. Confirm both branches appear on GitHub, record the result below,
+then each teammate can delete their own verification branch:
+
+```bash
+git push origin --delete access-check/YOUR_GITHUB_USERNAME
+git switch main
+git branch -d access-check/YOUR_GITHUB_USERNAME
+```
+
+| Team member | GitHub username | Invitation accepted | Own-account push verified | Date |
+| --- | --- | --- | --- | --- |
+| Teammate 1 | To fill in | Pending | Pending | — |
+| Teammate 2 | To fill in | Pending | Pending | — |
+
+Reference: [GitHub's collaborator invitation instructions](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/inviting-collaborators-to-a-personal-repository).

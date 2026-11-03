@@ -1,0 +1,36 @@
+# Reports
+
+Keep small, reviewed reports here. `sample_metrics.json` is a copy of the
+existing Census sample's recorded measurements. Its latency and response size
+describe that original run and will vary on later requests.
+
+Put generated exports and large artifacts in `generated/`, which is ignored.
+
+`public_free_resources.md` records public/free data access, all pinned package
+licenses, optional-service distinctions, and the checks needed for new resources.
+
+Use [the shared data dictionary](../DATA_DICTIONARY.md) for measure definitions,
+USD/kg units, monthly/YTD periods, and chart/export labels. The recorded sample
+metrics describe the original run, whose raw and cleaned files lack the
+containerized-vessel weight field now required by monthly extraction.
+
+`mvp_extraction_plan.json` is the latest offline/download plan without secrets.
+`mvp_scope_audit.md` records scope enforcement, offline validation, and the
+bounded live pilot. Per-execution results go under ignored
+`generated/mvp_extraction/`; a limited run does not imply full-MVP completion.
+
+`port_selection_method.md` documents the 2019–2023 all-port import-value ranking
+and why port selection precedes full extraction. After a successful ranking,
+`port_selection_summary.md`, `port_ranking_2019_2023.csv`, and
+`port_selection_evidence.json` record the actual results and validation.
+
+`hs2_selection_method.md` explains two-digit commodity groups and their
+selection within the frozen ports. A successful HS2 run writes
+`hs2_selection_summary.md`, `hs2_ranking_2019_2023.csv`, and
+`hs2_selection_evidence.json` with actual coverage and reconciliation results.
+
+`country_selection_method.md` explains the exact 15-country coverage objective,
+Schedule C eligibility, and the reconciled December-YTD acquisition method.
+Successful runs produce `country_selection_summary.md`,
+`country_ranking_2019_2023.csv`, `country_selection_evidence.json`, and
+`country_coverage_by_port_hs2.csv` with the actual result and series-level coverage.

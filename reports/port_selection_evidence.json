@@ -1,0 +1,820 @@
+{
+  "completed_at_utc": "2026-10-26T04:12:09.238973+00:00",
+  "selection_settings": {
+    "start_month": "2019-01",
+    "end_month": "2023-12",
+    "top_n": 15,
+    "metric": "GEN_VAL_MO",
+    "port_scope": "all Census import ports, including sea, air, and land",
+    "commodity_scope": "all commodities",
+    "country_scope": "all countries",
+    "tie_breaker": "port_code_ascending"
+  },
+  "source_endpoint": "https://api.census.gov/data/timeseries/intltrade/imports/porths",
+  "request_get_fields": "PORT,PORT_NAME,GEN_VAL_MO",
+  "request_time_values": [
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "expected_months": 60,
+  "processed_months": 60,
+  "port_month_rows": 20841,
+  "ranked_port_count": 395,
+  "selected_port_count": 15,
+  "selected_ports_all_months_present": true,
+  "national_total_rows_excluded": 60,
+  "duplicate_port_months": 0,
+  "missing_values_converted_to_zero": false,
+  "port_months_without_name": 82,
+  "port_codes_with_missing_names": [
+    "1791",
+    "2781",
+    "2782",
+    "3707"
+  ],
+  "selected_import_value_usd": 8248922708778,
+  "all_port_import_value_usd": 13967977488832,
+  "selected_value_coverage_pct": 59.055956,
+  "monthly_checks": [
+    {
+      "period": "2019-01",
+      "port_count": 311,
+      "sum_port_gen_val_mo": 203980735535,
+      "national_gen_val_mo": 203980735535,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-02",
+      "port_count": 323,
+      "sum_port_gen_val_mo": 185267532330,
+      "national_gen_val_mo": 185267532330,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-03",
+      "port_count": 337,
+      "sum_port_gen_val_mo": 207511046150,
+      "national_gen_val_mo": 207511046150,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-04",
+      "port_count": 343,
+      "sum_port_gen_val_mo": 208742142619,
+      "national_gen_val_mo": 208742142619,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-05",
+      "port_count": 348,
+      "sum_port_gen_val_mo": 220207611029,
+      "national_gen_val_mo": 220207611029,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-06",
+      "port_count": 353,
+      "sum_port_gen_val_mo": 206531579286,
+      "national_gen_val_mo": 206531579286,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-07",
+      "port_count": 355,
+      "sum_port_gen_val_mo": 218311146547,
+      "national_gen_val_mo": 218311146547,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-08",
+      "port_count": 361,
+      "sum_port_gen_val_mo": 215245816181,
+      "national_gen_val_mo": 215245816181,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-09",
+      "port_count": 363,
+      "sum_port_gen_val_mo": 206148934308,
+      "national_gen_val_mo": 206148934308,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-10",
+      "port_count": 363,
+      "sum_port_gen_val_mo": 218901114532,
+      "national_gen_val_mo": 218901114532,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-11",
+      "port_count": 365,
+      "sum_port_gen_val_mo": 198974554693,
+      "national_gen_val_mo": 198974554693,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2019-12",
+      "port_count": 365,
+      "sum_port_gen_val_mo": 201877354516,
+      "national_gen_val_mo": 201877354516,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-01",
+      "port_count": 312,
+      "sum_port_gen_val_mo": 195796204072,
+      "national_gen_val_mo": 195796204072,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-02",
+      "port_count": 326,
+      "sum_port_gen_val_mo": 178107959988,
+      "national_gen_val_mo": 178107959988,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-03",
+      "port_count": 336,
+      "sum_port_gen_val_mo": 193922847899,
+      "national_gen_val_mo": 193922847899,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-04",
+      "port_count": 345,
+      "sum_port_gen_val_mo": 165611885689,
+      "national_gen_val_mo": 165611885689,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-05",
+      "port_count": 349,
+      "sum_port_gen_val_mo": 163494079397,
+      "national_gen_val_mo": 163494079397,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-06",
+      "port_count": 353,
+      "sum_port_gen_val_mo": 179138115171,
+      "national_gen_val_mo": 179138115171,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-07",
+      "port_count": 356,
+      "sum_port_gen_val_mo": 199927697812,
+      "national_gen_val_mo": 199927697812,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-08",
+      "port_count": 358,
+      "sum_port_gen_val_mo": 203112048656,
+      "national_gen_val_mo": 203112048656,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-09",
+      "port_count": 361,
+      "sum_port_gen_val_mo": 206083668469,
+      "national_gen_val_mo": 206083668469,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-10",
+      "port_count": 362,
+      "sum_port_gen_val_mo": 218952608531,
+      "national_gen_val_mo": 218952608531,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-11",
+      "port_count": 364,
+      "sum_port_gen_val_mo": 212453314812,
+      "national_gen_val_mo": 212453314812,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2020-12",
+      "port_count": 365,
+      "sum_port_gen_val_mo": 214876750326,
+      "national_gen_val_mo": 214876750326,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-01",
+      "port_count": 312,
+      "sum_port_gen_val_mo": 204628270226,
+      "national_gen_val_mo": 204628270226,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-02",
+      "port_count": 329,
+      "sum_port_gen_val_mo": 193435057621,
+      "national_gen_val_mo": 193435057621,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-03",
+      "port_count": 336,
+      "sum_port_gen_val_mo": 236917164332,
+      "national_gen_val_mo": 236917164332,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-04",
+      "port_count": 344,
+      "sum_port_gen_val_mo": 226461821602,
+      "national_gen_val_mo": 226461821602,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-05",
+      "port_count": 351,
+      "sum_port_gen_val_mo": 230413997150,
+      "national_gen_val_mo": 230413997150,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-06",
+      "port_count": 354,
+      "sum_port_gen_val_mo": 242322118724,
+      "national_gen_val_mo": 242322118724,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-07",
+      "port_count": 356,
+      "sum_port_gen_val_mo": 237302400922,
+      "national_gen_val_mo": 237302400922,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-08",
+      "port_count": 357,
+      "sum_port_gen_val_mo": 245231530985,
+      "national_gen_val_mo": 245231530985,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-09",
+      "port_count": 358,
+      "sum_port_gen_val_mo": 244355844701,
+      "national_gen_val_mo": 244355844701,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-10",
+      "port_count": 359,
+      "sum_port_gen_val_mo": 251211888879,
+      "national_gen_val_mo": 251211888879,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-11",
+      "port_count": 362,
+      "sum_port_gen_val_mo": 259390162126,
+      "national_gen_val_mo": 259390162126,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2021-12",
+      "port_count": 363,
+      "sum_port_gen_val_mo": 256845242631,
+      "national_gen_val_mo": 256845242631,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-01",
+      "port_count": 308,
+      "sum_port_gen_val_mo": 247008641238,
+      "national_gen_val_mo": 247008641238,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-02",
+      "port_count": 317,
+      "sum_port_gen_val_mo": 233955405508,
+      "national_gen_val_mo": 233955405508,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-03",
+      "port_count": 331,
+      "sum_port_gen_val_mo": 295671872045,
+      "national_gen_val_mo": 295671872045,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-04",
+      "port_count": 339,
+      "sum_port_gen_val_mo": 272415114320,
+      "national_gen_val_mo": 272415114320,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-05",
+      "port_count": 344,
+      "sum_port_gen_val_mo": 285287161183,
+      "national_gen_val_mo": 285287161183,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-06",
+      "port_count": 346,
+      "sum_port_gen_val_mo": 285977966370,
+      "national_gen_val_mo": 285977966370,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-07",
+      "port_count": 348,
+      "sum_port_gen_val_mo": 270390961822,
+      "national_gen_val_mo": 270390961822,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-08",
+      "port_count": 354,
+      "sum_port_gen_val_mo": 283272952130,
+      "national_gen_val_mo": 283272952130,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-09",
+      "port_count": 355,
+      "sum_port_gen_val_mo": 275053126912,
+      "national_gen_val_mo": 275053126912,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-10",
+      "port_count": 357,
+      "sum_port_gen_val_mo": 281439422433,
+      "national_gen_val_mo": 281439422433,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-11",
+      "port_count": 358,
+      "sum_port_gen_val_mo": 255571953755,
+      "national_gen_val_mo": 255571953755,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2022-12",
+      "port_count": 362,
+      "sum_port_gen_val_mo": 253688357045,
+      "national_gen_val_mo": 253688357045,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-01",
+      "port_count": 305,
+      "sum_port_gen_val_mo": 254604403449,
+      "national_gen_val_mo": 254604403449,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-02",
+      "port_count": 321,
+      "sum_port_gen_val_mo": 230153544454,
+      "national_gen_val_mo": 230153544454,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-03",
+      "port_count": 331,
+      "sum_port_gen_val_mo": 261227449837,
+      "national_gen_val_mo": 261227449837,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-04",
+      "port_count": 340,
+      "sum_port_gen_val_mo": 249849591893,
+      "national_gen_val_mo": 249849591893,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-05",
+      "port_count": 347,
+      "sum_port_gen_val_mo": 263178315235,
+      "national_gen_val_mo": 263178315235,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-06",
+      "port_count": 350,
+      "sum_port_gen_val_mo": 257206506127,
+      "national_gen_val_mo": 257206506127,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-07",
+      "port_count": 357,
+      "sum_port_gen_val_mo": 255321904694,
+      "national_gen_val_mo": 255321904694,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-08",
+      "port_count": 360,
+      "sum_port_gen_val_mo": 265543791378,
+      "national_gen_val_mo": 265543791378,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-09",
+      "port_count": 363,
+      "sum_port_gen_val_mo": 260836806147,
+      "national_gen_val_mo": 260836806147,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-10",
+      "port_count": 364,
+      "sum_port_gen_val_mo": 276193161328,
+      "national_gen_val_mo": 276193161328,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-11",
+      "port_count": 364,
+      "sum_port_gen_val_mo": 255425197749,
+      "national_gen_val_mo": 255425197749,
+      "national_reconciliation": "passed"
+    },
+    {
+      "period": "2023-12",
+      "port_count": 365,
+      "sum_port_gen_val_mo": 247011633333,
+      "national_gen_val_mo": 247011633333,
+      "national_reconciliation": "passed"
+    }
+  ],
+  "source_files": [
+    {
+      "period": "2019-01",
+      "path": "data/raw/port_ranking_2019_2023/2019-01.json",
+      "sha256": "cce1e20534068eae69a0d0c8589aea7d5597af38408670292888b1b3047d0ae7"
+    },
+    {
+      "period": "2019-02",
+      "path": "data/raw/port_ranking_2019_2023/2019-02.json",
+      "sha256": "f07d589bc904392b469511983ed212e0f8158f3356b3f2d00a0d85c6255b2337"
+    },
+    {
+      "period": "2019-03",
+      "path": "data/raw/port_ranking_2019_2023/2019-03.json",
+      "sha256": "52e5732d3175feefbac7ff8e690d0723962cc9a5dd93ab2ab38f247ae342d4cc"
+    },
+    {
+      "period": "2019-04",
+      "path": "data/raw/port_ranking_2019_2023/2019-04.json",
+      "sha256": "aaa96f8b8576f7f42b3d1aebc41dd3c55cf5c8d190ac9017579c76d016abe123"
+    },
+    {
+      "period": "2019-05",
+      "path": "data/raw/port_ranking_2019_2023/2019-05.json",
+      "sha256": "0afd22cf9b9e6e0860f1ab00a063b1389e1db3f66782929645785114ec1adf92"
+    },
+    {
+      "period": "2019-06",
+      "path": "data/raw/port_ranking_2019_2023/2019-06.json",
+      "sha256": "0a40f50c195fbe9dd086da633abe1befbde51643fbde5147de0331d975ade41c"
+    },
+    {
+      "period": "2019-07",
+      "path": "data/raw/port_ranking_2019_2023/2019-07.json",
+      "sha256": "6c787b809def8347a005712ecc079ede945eb4273573e475e71bd45783b0048b"
+    },
+    {
+      "period": "2019-08",
+      "path": "data/raw/port_ranking_2019_2023/2019-08.json",
+      "sha256": "535ae15f26a899de5aa680f58c45aec4988357b90b3679350b695ccbdde36fc7"
+    },
+    {
+      "period": "2019-09",
+      "path": "data/raw/port_ranking_2019_2023/2019-09.json",
+      "sha256": "552d7d5471ed1115b5a4518679da8c8bc0d1d5454a0bc3bafbf15aa5fdaa9a37"
+    },
+    {
+      "period": "2019-10",
+      "path": "data/raw/port_ranking_2019_2023/2019-10.json",
+      "sha256": "d42a89baf26ed0969618b495c81e7f93a29cd3b3a80f025de380d0e4d892fd66"
+    },
+    {
+      "period": "2019-11",
+      "path": "data/raw/port_ranking_2019_2023/2019-11.json",
+      "sha256": "d9f1ad8d13c399be04b753dd55b269d3495a412e70b09eb3a453cf3bc585b2d8"
+    },
+    {
+      "period": "2019-12",
+      "path": "data/raw/port_ranking_2019_2023/2019-12.json",
+      "sha256": "db45714494605689cc4dd4905a5c26daa826251d494d66c91042c9721b52dda3"
+    },
+    {
+      "period": "2020-01",
+      "path": "data/raw/port_ranking_2019_2023/2020-01.json",
+      "sha256": "730721cb3ad9af3b85d28f1e8cad0e7edd4e49fadcea94e64d2e19fe7b396073"
+    },
+    {
+      "period": "2020-02",
+      "path": "data/raw/port_ranking_2019_2023/2020-02.json",
+      "sha256": "3f91275dbe4e1dab6ce4a6ba7f6926e00457d00e55333c47efe470137917847b"
+    },
+    {
+      "period": "2020-03",
+      "path": "data/raw/port_ranking_2019_2023/2020-03.json",
+      "sha256": "e9002cf26d8961ff9c7f50d209f69887a8eb1a332f21f5a0f0e2ce5b9ead631d"
+    },
+    {
+      "period": "2020-04",
+      "path": "data/raw/port_ranking_2019_2023/2020-04.json",
+      "sha256": "bf44e9a6fc2820dfb41f479db9cb5ad5a4fd79b0d76de5e3982322db3fe1a786"
+    },
+    {
+      "period": "2020-05",
+      "path": "data/raw/port_ranking_2019_2023/2020-05.json",
+      "sha256": "0a28ffcf2d19854e3495efd08339e5083844f956d49a288867f8e4aa089d7f2c"
+    },
+    {
+      "period": "2020-06",
+      "path": "data/raw/port_ranking_2019_2023/2020-06.json",
+      "sha256": "2c8a6fbd7d755db2a7d0019c6f3ad887c15b00784aacda2bb1a682e7743ccee9"
+    },
+    {
+      "period": "2020-07",
+      "path": "data/raw/port_ranking_2019_2023/2020-07.json",
+      "sha256": "3c3a840ce216c93a55e65692d1a138dec287a28b4bfeb779c35964f899a178fc"
+    },
+    {
+      "period": "2020-08",
+      "path": "data/raw/port_ranking_2019_2023/2020-08.json",
+      "sha256": "34b89818c013de6e109cdf1cb166d5c275c8316136faa3b87f38c15d58aa1f75"
+    },
+    {
+      "period": "2020-09",
+      "path": "data/raw/port_ranking_2019_2023/2020-09.json",
+      "sha256": "76baf915cd0d422cd593efb90ac09d5a62cc6d340881744aac1ffd7444d14390"
+    },
+    {
+      "period": "2020-10",
+      "path": "data/raw/port_ranking_2019_2023/2020-10.json",
+      "sha256": "dac0627d284f1cd30f5a442d508e1cac5feb7ca89e06ff4adf470a3a58f3c82e"
+    },
+    {
+      "period": "2020-11",
+      "path": "data/raw/port_ranking_2019_2023/2020-11.json",
+      "sha256": "760fce6846cc86bf438f60ac989f8daae5a3de49ca00b7a95767c3acbf6f77c0"
+    },
+    {
+      "period": "2020-12",
+      "path": "data/raw/port_ranking_2019_2023/2020-12.json",
+      "sha256": "8482f7d7f790e3d821b05a2bfe66843f7acab7ec75b6659cf85d3790ff84962a"
+    },
+    {
+      "period": "2021-01",
+      "path": "data/raw/port_ranking_2019_2023/2021-01.json",
+      "sha256": "94b260bcdd992206973743fb147d156ff66ba356389ade74cf22adb9733ab779"
+    },
+    {
+      "period": "2021-02",
+      "path": "data/raw/port_ranking_2019_2023/2021-02.json",
+      "sha256": "274d094ca360bd6f2f8acc0dcfdf1f3eb11ab0dbfc8dc4224c4f3b66c89aeefe"
+    },
+    {
+      "period": "2021-03",
+      "path": "data/raw/port_ranking_2019_2023/2021-03.json",
+      "sha256": "3ae9d59474d1c7dd3ecbf82e77ae0bc0cc17ede4131f5c852f4ee60017b43994"
+    },
+    {
+      "period": "2021-04",
+      "path": "data/raw/port_ranking_2019_2023/2021-04.json",
+      "sha256": "7100c17563ea11872fdbeb236b1d0156b01b6da6353f7764f0e18189307ef5a9"
+    },
+    {
+      "period": "2021-05",
+      "path": "data/raw/port_ranking_2019_2023/2021-05.json",
+      "sha256": "56284d3a7cc9f182990f6d6870968beed7eee3523f63c69eb8466a92da06892c"
+    },
+    {
+      "period": "2021-06",
+      "path": "data/raw/port_ranking_2019_2023/2021-06.json",
+      "sha256": "ec960e9c4234a4e52b03354ba8db92d6ff87e9d64bb8cb71733383e06bf1bf1e"
+    },
+    {
+      "period": "2021-07",
+      "path": "data/raw/port_ranking_2019_2023/2021-07.json",
+      "sha256": "114918955af5a2b125ef48f55e6058c9f7a5e97f370c81a7b4286a1cb0323c73"
+    },
+    {
+      "period": "2021-08",
+      "path": "data/raw/port_ranking_2019_2023/2021-08.json",
+      "sha256": "a3f648fd756538b7b8aad90a2061ef17409b97e36605f91d3131a0d5ef05bb8e"
+    },
+    {
+      "period": "2021-09",
+      "path": "data/raw/port_ranking_2019_2023/2021-09.json",
+      "sha256": "f669758718daa0c98a53ab9a8a1c75f9319e6563470fcf864d07a28f9a21e68e"
+    },
+    {
+      "period": "2021-10",
+      "path": "data/raw/port_ranking_2019_2023/2021-10.json",
+      "sha256": "4557dcf2096197d1c7f2baceac2b07bd06928eeb5afb5298f983ab980950064a"
+    },
+    {
+      "period": "2021-11",
+      "path": "data/raw/port_ranking_2019_2023/2021-11.json",
+      "sha256": "9def1bc183ec902810d28a9f59a4801aaf55b24fb2d5192c5b0572e216ec8e9c"
+    },
+    {
+      "period": "2021-12",
+      "path": "data/raw/port_ranking_2019_2023/2021-12.json",
+      "sha256": "b77c4c8f3f828c973433566ab05d5e44f390b77026131c83077ddf78919c40c8"
+    },
+    {
+      "period": "2022-01",
+      "path": "data/raw/port_ranking_2019_2023/2022-01.json",
+      "sha256": "21e6e88da89a7b2f70ee0a9a1775e0ca5319d7a08c871b84e2267c31fb95baba"
+    },
+    {
+      "period": "2022-02",
+      "path": "data/raw/port_ranking_2019_2023/2022-02.json",
+      "sha256": "4e8aaea13b857f280ef2bda4f40b286b46a8ff5933fe474fd672d3e692c5b779"
+    },
+    {
+      "period": "2022-03",
+      "path": "data/raw/port_ranking_2019_2023/2022-03.json",
+      "sha256": "d8f3dc900a4bc6833f12f294d637a530f6c2d9f171a2a1a3f301e642e1c63cab"
+    },
+    {
+      "period": "2022-04",
+      "path": "data/raw/port_ranking_2019_2023/2022-04.json",
+      "sha256": "0d0134b747f3e25c5e9a3c06b053372805551889731aec3e252cfcf682c09cb2"
+    },
+    {
+      "period": "2022-05",
+      "path": "data/raw/port_ranking_2019_2023/2022-05.json",
+      "sha256": "c9e437f943ce779cb21529865ce577a7b1931e4e0613ffba749295e01e5705e5"
+    },
+    {
+      "period": "2022-06",
+      "path": "data/raw/port_ranking_2019_2023/2022-06.json",
+      "sha256": "f6b9012417449b8e4215f210f3b3f22dea618b074ec0aacd02333533cfd1f5ab"
+    },
+    {
+      "period": "2022-07",
+      "path": "data/raw/port_ranking_2019_2023/2022-07.json",
+      "sha256": "ea7e929ca0fea09f8d0615bc3310736829c74085b138d2d30b4fcd285e2b37a1"
+    },
+    {
+      "period": "2022-08",
+      "path": "data/raw/port_ranking_2019_2023/2022-08.json",
+      "sha256": "18572ac80346aa9b4db34fc92f167b1dd14f1d4c939dec301f163da2653e6239"
+    },
+    {
+      "period": "2022-09",
+      "path": "data/raw/port_ranking_2019_2023/2022-09.json",
+      "sha256": "daae7b29f7d2c9abcc914a45728d8b3f5a3b2ec4538811fb12eb46ad73284430"
+    },
+    {
+      "period": "2022-10",
+      "path": "data/raw/port_ranking_2019_2023/2022-10.json",
+      "sha256": "647e595168e72d79d0b6cb2609c642fb94e81728516e2056ddddb0d9f83ef165"
+    },
+    {
+      "period": "2022-11",
+      "path": "data/raw/port_ranking_2019_2023/2022-11.json",
+      "sha256": "ba1665db1d9430ff78b9f6f2819993a1279c0fc370208145a066766380cfc115"
+    },
+    {
+      "period": "2022-12",
+      "path": "data/raw/port_ranking_2019_2023/2022-12.json",
+      "sha256": "6d0c2b8f94bcbcc1682cc114b43b6fafe3a4a5717192e69107afaa8c99f9234c"
+    },
+    {
+      "period": "2023-01",
+      "path": "data/raw/port_ranking_2019_2023/2023-01.json",
+      "sha256": "faeb991f789e1af36a48c541ca3f3fbb56b621e4049554cc28dfb53d98dea0a6"
+    },
+    {
+      "period": "2023-02",
+      "path": "data/raw/port_ranking_2019_2023/2023-02.json",
+      "sha256": "db9d1d42ea8ab1bfa341df852d1f06d809807239459e9aa6e6728ea29a2655df"
+    },
+    {
+      "period": "2023-03",
+      "path": "data/raw/port_ranking_2019_2023/2023-03.json",
+      "sha256": "766942118772113d98874a6490faeca4434d52f8248eacd7bbdb9f840114749d"
+    },
+    {
+      "period": "2023-04",
+      "path": "data/raw/port_ranking_2019_2023/2023-04.json",
+      "sha256": "4b1b3f83718a4d74b56d1221d112f2f5685f540a42119e6b6c9742d47991be57"
+    },
+    {
+      "period": "2023-05",
+      "path": "data/raw/port_ranking_2019_2023/2023-05.json",
+      "sha256": "a3a0600c6617b7d853b621a07db00d6dccbc7515f4f699bbd954dde3a4e72f56"
+    },
+    {
+      "period": "2023-06",
+      "path": "data/raw/port_ranking_2019_2023/2023-06.json",
+      "sha256": "551ac90aa0d3fa3f3fb3fa7d0a235aa98f1ca34f5fb5b44efb48eb7d7ea87efa"
+    },
+    {
+      "period": "2023-07",
+      "path": "data/raw/port_ranking_2019_2023/2023-07.json",
+      "sha256": "891b2ce9800503b22f2a8a10fcedbaddc61bb0ea912624778289cda829ae02ab"
+    },
+    {
+      "period": "2023-08",
+      "path": "data/raw/port_ranking_2019_2023/2023-08.json",
+      "sha256": "ff2f5819afce96f76a70fd08ad102e4244d3bf7e01eeaa8b6dfa2deafc84ecb5"
+    },
+    {
+      "period": "2023-09",
+      "path": "data/raw/port_ranking_2019_2023/2023-09.json",
+      "sha256": "396ff348309a426eb745c1f53079e94c4a9b8f54930be1df782f76bc1bc101cc"
+    },
+    {
+      "period": "2023-10",
+      "path": "data/raw/port_ranking_2019_2023/2023-10.json",
+      "sha256": "ebce331e0dc6f0f2f00d6467037ec09589b2d695e8bb780a55676392b58ec28b"
+    },
+    {
+      "period": "2023-11",
+      "path": "data/raw/port_ranking_2019_2023/2023-11.json",
+      "sha256": "dfa6e44539003c738404b3f5cbf446b3a4a50ca347ca972abd4f2e38c4daca8c"
+    },
+    {
+      "period": "2023-12",
+      "path": "data/raw/port_ranking_2019_2023/2023-12.json",
+      "sha256": "f9cf8ce1dd6860e73f457a08050410faea55fcaefb01d6518304fa890c29c28b"
+    }
+  ]
+}

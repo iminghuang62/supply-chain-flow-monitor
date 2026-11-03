@@ -1,0 +1,10 @@
+{
+  "start_month": "2019-01",
+  "end_month": "2023-12",
+  "top_n": 15,
+  "metric": "GEN_VAL_MO",
+  "port_scope": "all Census import ports, including sea, air, and land",
+  "commodity_scope": "all commodities",
+  "country_scope": "all countries",
+  "tie_breaker": "port_code_ascending"
+}

@@ -1,0 +1,10 @@
+{
+  "start_month": "2019-01",
+  "end_month": "2023-12",
+  "top_n": 20,
+  "metric": "GEN_VAL_MO",
+  "ports_file": "config/selected_ports.json",
+  "country_scope": "all countries",
+  "commodity_level": "HS2",
+  "tie_breaker": "hs2_code_ascending"
+}

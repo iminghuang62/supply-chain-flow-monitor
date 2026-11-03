@@ -1,0 +1,7187 @@
+{
+  "completed_at_utc": "2026-10-26T04:48:52.574260+00:00",
+  "selection_settings": {
+    "start_month": "2019-01",
+    "end_month": "2023-12",
+    "top_n": 20,
+    "metric": "GEN_VAL_MO",
+    "ports_file": "config/selected_ports.json",
+    "country_scope": "all countries",
+    "commodity_level": "HS2",
+    "tie_breaker": "hs2_code_ascending"
+  },
+  "source_endpoint": "https://api.census.gov/data/timeseries/intltrade/imports/porths",
+  "request_get_fields": "I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO",
+  "request_filters": {
+    "COMM_LVL": "HS2",
+    "CTY_CODE": "-",
+    "SUMMARY_LVL": "DET"
+  },
+  "request_batching": "one selected port and calendar year per request",
+  "request_date_filters": "YEAR and repeated MONTH predicates; older validated time-range cache batches are also supported",
+  "batch_count": 75,
+  "months": [
+    "2019-01",
+    "2019-02",
+    "2019-03",
+    "2019-04",
+    "2019-05",
+    "2019-06",
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-02",
+    "2020-03",
+    "2020-04",
+    "2020-05",
+    "2020-06",
+    "2020-07",
+    "2020-08",
+    "2020-09",
+    "2020-10",
+    "2020-11",
+    "2020-12",
+    "2021-01",
+    "2021-02",
+    "2021-03",
+    "2021-04",
+    "2021-05",
+    "2021-06",
+    "2021-07",
+    "2021-08",
+    "2021-09",
+    "2021-10",
+    "2021-11",
+    "2021-12",
+    "2022-01",
+    "2022-02",
+    "2022-03",
+    "2022-04",
+    "2022-05",
+    "2022-06",
+    "2022-07",
+    "2022-08",
+    "2022-09",
+    "2022-10",
+    "2022-11",
+    "2022-12",
+    "2023-01",
+    "2023-02",
+    "2023-03",
+    "2023-04",
+    "2023-05",
+    "2023-06",
+    "2023-07",
+    "2023-08",
+    "2023-09",
+    "2023-10",
+    "2023-11",
+    "2023-12"
+  ],
+  "ports": [
+    "2704",
+    "3901",
+    "1003",
+    "2304",
+    "1012",
+    "1703",
+    "5301",
+    "2720",
+    "2709",
+    "3801",
+    "2002",
+    "1601",
+    "3802",
+    "1401",
+    "1303"
+  ],
+  "expected_port_months": 900,
+  "reconciled_port_months": 900,
+  "port_hs2_month_rows": 86691,
+  "ranked_hs2_count": 97,
+  "selected_hs2_count": 20,
+  "duplicate_business_keys": 0,
+  "missing_values_converted_to_zero": false,
+  "missing_port_hs2_month_combinations": 609,
+  "rows_without_description": 0,
+  "selected_import_value_usd": 6865285646084,
+  "selected_ports_all_commodity_import_value_usd": 8248922708778,
+  "coverage_within_selected_ports_pct": 83.226451,
+  "top_15_coverage_pct": 77.095971,
+  "monthly_checks": [
+    {
+      "port_code": "1003",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 14959032680,
+      "all_commodity_gen_val_mo": 14959032680,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 13647302593,
+      "all_commodity_gen_val_mo": 13647302593,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 14445462767,
+      "all_commodity_gen_val_mo": 14445462767,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 14358074442,
+      "all_commodity_gen_val_mo": 14358074442,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 15752655254,
+      "all_commodity_gen_val_mo": 15752655254,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 14132285258,
+      "all_commodity_gen_val_mo": 14132285258,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 16616527415,
+      "all_commodity_gen_val_mo": 16616527415,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 15687608363,
+      "all_commodity_gen_val_mo": 15687608363,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 14404486808,
+      "all_commodity_gen_val_mo": 14404486808,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 15786901033,
+      "all_commodity_gen_val_mo": 15786901033,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 13974044766,
+      "all_commodity_gen_val_mo": 13974044766,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 14017405085,
+      "all_commodity_gen_val_mo": 14017405085,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 14231479419,
+      "all_commodity_gen_val_mo": 14231479419,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 13143982046,
+      "all_commodity_gen_val_mo": 13143982046,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 14236209046,
+      "all_commodity_gen_val_mo": 14236209046,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 11736563045,
+      "all_commodity_gen_val_mo": 11736563045,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 10146609499,
+      "all_commodity_gen_val_mo": 10146609499,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 12644762171,
+      "all_commodity_gen_val_mo": 12644762171,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 14681124225,
+      "all_commodity_gen_val_mo": 14681124225,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 15968259397,
+      "all_commodity_gen_val_mo": 15968259397,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 15179884152,
+      "all_commodity_gen_val_mo": 15179884152,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 16606676912,
+      "all_commodity_gen_val_mo": 16606676912,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 15618198163,
+      "all_commodity_gen_val_mo": 15618198163,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 15581414485,
+      "all_commodity_gen_val_mo": 15581414485,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 15861547657,
+      "all_commodity_gen_val_mo": 15861547657,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 14467011204,
+      "all_commodity_gen_val_mo": 14467011204,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 17670182524,
+      "all_commodity_gen_val_mo": 17670182524,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 16363059841,
+      "all_commodity_gen_val_mo": 16363059841,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 17523290224,
+      "all_commodity_gen_val_mo": 17523290224,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 18344523397,
+      "all_commodity_gen_val_mo": 18344523397,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 17065806469,
+      "all_commodity_gen_val_mo": 17065806469,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 18770601517,
+      "all_commodity_gen_val_mo": 18770601517,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 17464734378,
+      "all_commodity_gen_val_mo": 17464734378,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 18112134038,
+      "all_commodity_gen_val_mo": 18112134038,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 18055829093,
+      "all_commodity_gen_val_mo": 18055829093,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 18972471781,
+      "all_commodity_gen_val_mo": 18972471781,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 18088667935,
+      "all_commodity_gen_val_mo": 18088667935,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 16164464046,
+      "all_commodity_gen_val_mo": 16164464046,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 22131508401,
+      "all_commodity_gen_val_mo": 22131508401,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 21094352015,
+      "all_commodity_gen_val_mo": 21094352015,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 21935369378,
+      "all_commodity_gen_val_mo": 21935369378,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 22089372992,
+      "all_commodity_gen_val_mo": 22089372992,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 19888840356,
+      "all_commodity_gen_val_mo": 19888840356,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 21430448420,
+      "all_commodity_gen_val_mo": 21430448420,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 21072710617,
+      "all_commodity_gen_val_mo": 21072710617,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 19704237698,
+      "all_commodity_gen_val_mo": 19704237698,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 18886638852,
+      "all_commodity_gen_val_mo": 18886638852,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 16928446953,
+      "all_commodity_gen_val_mo": 16928446953,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 18786111898,
+      "all_commodity_gen_val_mo": 18786111898,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 15642088786,
+      "all_commodity_gen_val_mo": 15642088786,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 16506128029,
+      "all_commodity_gen_val_mo": 16506128029,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 18350724850,
+      "all_commodity_gen_val_mo": 18350724850,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 18832144053,
+      "all_commodity_gen_val_mo": 18832144053,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 18545805095,
+      "all_commodity_gen_val_mo": 18545805095,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 20194677657,
+      "all_commodity_gen_val_mo": 20194677657,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 19285127804,
+      "all_commodity_gen_val_mo": 19285127804,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 17808004237,
+      "all_commodity_gen_val_mo": 17808004237,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 18847476575,
+      "all_commodity_gen_val_mo": 18847476575,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 16827497108,
+      "all_commodity_gen_val_mo": 16827497108,
+      "status": "passed"
+    },
+    {
+      "port_code": "1003",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 17394697340,
+      "all_commodity_gen_val_mo": 17394697340,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 7760647444,
+      "all_commodity_gen_val_mo": 7760647444,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 6751326827,
+      "all_commodity_gen_val_mo": 6751326827,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 8686353698,
+      "all_commodity_gen_val_mo": 8686353698,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 8471485221,
+      "all_commodity_gen_val_mo": 8471485221,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 8679183178,
+      "all_commodity_gen_val_mo": 8679183178,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 7206708393,
+      "all_commodity_gen_val_mo": 7206708393,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 8188446465,
+      "all_commodity_gen_val_mo": 8188446465,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 8162729315,
+      "all_commodity_gen_val_mo": 8162729315,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 8175020978,
+      "all_commodity_gen_val_mo": 8175020978,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 10503970756,
+      "all_commodity_gen_val_mo": 10503970756,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 8882082421,
+      "all_commodity_gen_val_mo": 8882082421,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 10150553087,
+      "all_commodity_gen_val_mo": 10150553087,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 7827496738,
+      "all_commodity_gen_val_mo": 7827496738,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 7435753411,
+      "all_commodity_gen_val_mo": 7435753411,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 10513380224,
+      "all_commodity_gen_val_mo": 10513380224,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 15613683038,
+      "all_commodity_gen_val_mo": 15613683038,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 18919424712,
+      "all_commodity_gen_val_mo": 18919424712,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 12189998838,
+      "all_commodity_gen_val_mo": 12189998838,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 13868590115,
+      "all_commodity_gen_val_mo": 13868590115,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 10523063330,
+      "all_commodity_gen_val_mo": 10523063330,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 9018191247,
+      "all_commodity_gen_val_mo": 9018191247,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 10409077453,
+      "all_commodity_gen_val_mo": 10409077453,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 10966254302,
+      "all_commodity_gen_val_mo": 10966254302,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 11266716623,
+      "all_commodity_gen_val_mo": 11266716623,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 9790230888,
+      "all_commodity_gen_val_mo": 9790230888,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 11525916129,
+      "all_commodity_gen_val_mo": 11525916129,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 10795978191,
+      "all_commodity_gen_val_mo": 10795978191,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 11122737114,
+      "all_commodity_gen_val_mo": 11122737114,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 10222199834,
+      "all_commodity_gen_val_mo": 10222199834,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 12314845127,
+      "all_commodity_gen_val_mo": 12314845127,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 10566082663,
+      "all_commodity_gen_val_mo": 10566082663,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 10222930793,
+      "all_commodity_gen_val_mo": 10222930793,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 10407793613,
+      "all_commodity_gen_val_mo": 10407793613,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 11489477228,
+      "all_commodity_gen_val_mo": 11489477228,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 13203167151,
+      "all_commodity_gen_val_mo": 13203167151,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 11237250860,
+      "all_commodity_gen_val_mo": 11237250860,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 9926111790,
+      "all_commodity_gen_val_mo": 9926111790,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 10132330340,
+      "all_commodity_gen_val_mo": 10132330340,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 18617138234,
+      "all_commodity_gen_val_mo": 18617138234,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 12461100556,
+      "all_commodity_gen_val_mo": 12461100556,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 11555162866,
+      "all_commodity_gen_val_mo": 11555162866,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 11022581045,
+      "all_commodity_gen_val_mo": 11022581045,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 9939465545,
+      "all_commodity_gen_val_mo": 9939465545,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 10653549945,
+      "all_commodity_gen_val_mo": 10653549945,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 10390273083,
+      "all_commodity_gen_val_mo": 10390273083,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 13123910177,
+      "all_commodity_gen_val_mo": 13123910177,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 10938390061,
+      "all_commodity_gen_val_mo": 10938390061,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 10039617424,
+      "all_commodity_gen_val_mo": 10039617424,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 10006446898,
+      "all_commodity_gen_val_mo": 10006446898,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 9002920423,
+      "all_commodity_gen_val_mo": 9002920423,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 13010544237,
+      "all_commodity_gen_val_mo": 13010544237,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 12254569854,
+      "all_commodity_gen_val_mo": 12254569854,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 13544924569,
+      "all_commodity_gen_val_mo": 13544924569,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 10647897157,
+      "all_commodity_gen_val_mo": 10647897157,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 10223521329,
+      "all_commodity_gen_val_mo": 10223521329,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 11576246988,
+      "all_commodity_gen_val_mo": 11576246988,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 11014678419,
+      "all_commodity_gen_val_mo": 11014678419,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 12875843987,
+      "all_commodity_gen_val_mo": 12875843987,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 11354751560,
+      "all_commodity_gen_val_mo": 11354751560,
+      "status": "passed"
+    },
+    {
+      "port_code": "1012",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 9724451290,
+      "all_commodity_gen_val_mo": 9724451290,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 3467100521,
+      "all_commodity_gen_val_mo": 3467100521,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 3527773923,
+      "all_commodity_gen_val_mo": 3527773923,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 3740442889,
+      "all_commodity_gen_val_mo": 3740442889,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 4150203282,
+      "all_commodity_gen_val_mo": 4150203282,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 4001267270,
+      "all_commodity_gen_val_mo": 4001267270,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 3305870270,
+      "all_commodity_gen_val_mo": 3305870270,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 3753007300,
+      "all_commodity_gen_val_mo": 3753007300,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 3438534829,
+      "all_commodity_gen_val_mo": 3438534829,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 3387098256,
+      "all_commodity_gen_val_mo": 3387098256,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 3609569162,
+      "all_commodity_gen_val_mo": 3609569162,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 3324341048,
+      "all_commodity_gen_val_mo": 3324341048,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 3803606196,
+      "all_commodity_gen_val_mo": 3803606196,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 3035050368,
+      "all_commodity_gen_val_mo": 3035050368,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 2852274299,
+      "all_commodity_gen_val_mo": 2852274299,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 3640674697,
+      "all_commodity_gen_val_mo": 3640674697,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 2708391717,
+      "all_commodity_gen_val_mo": 2708391717,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 2271849830,
+      "all_commodity_gen_val_mo": 2271849830,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 2131163315,
+      "all_commodity_gen_val_mo": 2131163315,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 2663865521,
+      "all_commodity_gen_val_mo": 2663865521,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 2736712736,
+      "all_commodity_gen_val_mo": 2736712736,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 3244832808,
+      "all_commodity_gen_val_mo": 3244832808,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 3446809517,
+      "all_commodity_gen_val_mo": 3446809517,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 3633433499,
+      "all_commodity_gen_val_mo": 3633433499,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 4396885526,
+      "all_commodity_gen_val_mo": 4396885526,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 3525105260,
+      "all_commodity_gen_val_mo": 3525105260,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 2714832387,
+      "all_commodity_gen_val_mo": 2714832387,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 4469154113,
+      "all_commodity_gen_val_mo": 4469154113,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 3972632659,
+      "all_commodity_gen_val_mo": 3972632659,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 3677253437,
+      "all_commodity_gen_val_mo": 3677253437,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 3764400166,
+      "all_commodity_gen_val_mo": 3764400166,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 3751494510,
+      "all_commodity_gen_val_mo": 3751494510,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 3674042747,
+      "all_commodity_gen_val_mo": 3674042747,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 3330831107,
+      "all_commodity_gen_val_mo": 3330831107,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 3328303498,
+      "all_commodity_gen_val_mo": 3328303498,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 3634751988,
+      "all_commodity_gen_val_mo": 3634751988,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 4441860231,
+      "all_commodity_gen_val_mo": 4441860231,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 4083160805,
+      "all_commodity_gen_val_mo": 4083160805,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 3430865611,
+      "all_commodity_gen_val_mo": 3430865611,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 4927981209,
+      "all_commodity_gen_val_mo": 4927981209,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 4042173306,
+      "all_commodity_gen_val_mo": 4042173306,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 5045803331,
+      "all_commodity_gen_val_mo": 5045803331,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 5093433301,
+      "all_commodity_gen_val_mo": 5093433301,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 4661904451,
+      "all_commodity_gen_val_mo": 4661904451,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 5129846698,
+      "all_commodity_gen_val_mo": 5129846698,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 4289363117,
+      "all_commodity_gen_val_mo": 4289363117,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 4957239349,
+      "all_commodity_gen_val_mo": 4957239349,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 4563950607,
+      "all_commodity_gen_val_mo": 4563950607,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 5061254206,
+      "all_commodity_gen_val_mo": 5061254206,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 5166546663,
+      "all_commodity_gen_val_mo": 5166546663,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 4559814235,
+      "all_commodity_gen_val_mo": 4559814235,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 4558550009,
+      "all_commodity_gen_val_mo": 4558550009,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 4965892480,
+      "all_commodity_gen_val_mo": 4965892480,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 4678836097,
+      "all_commodity_gen_val_mo": 4678836097,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5020595029,
+      "all_commodity_gen_val_mo": 5020595029,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 5274802113,
+      "all_commodity_gen_val_mo": 5274802113,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 4837075536,
+      "all_commodity_gen_val_mo": 4837075536,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 4436910111,
+      "all_commodity_gen_val_mo": 4436910111,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 4680693714,
+      "all_commodity_gen_val_mo": 4680693714,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 4987476070,
+      "all_commodity_gen_val_mo": 4987476070,
+      "status": "passed"
+    },
+    {
+      "port_code": "1303",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 5620077334,
+      "all_commodity_gen_val_mo": 5620077334,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 4274940902,
+      "all_commodity_gen_val_mo": 4274940902,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 3823475579,
+      "all_commodity_gen_val_mo": 3823475579,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 3942339131,
+      "all_commodity_gen_val_mo": 3942339131,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 4541043082,
+      "all_commodity_gen_val_mo": 4541043082,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 4407167711,
+      "all_commodity_gen_val_mo": 4407167711,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 3942668667,
+      "all_commodity_gen_val_mo": 3942668667,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 4476662163,
+      "all_commodity_gen_val_mo": 4476662163,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 4313336738,
+      "all_commodity_gen_val_mo": 4313336738,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 4249996675,
+      "all_commodity_gen_val_mo": 4249996675,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 4267984813,
+      "all_commodity_gen_val_mo": 4267984813,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 3964304171,
+      "all_commodity_gen_val_mo": 3964304171,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 3725298027,
+      "all_commodity_gen_val_mo": 3725298027,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 3887678826,
+      "all_commodity_gen_val_mo": 3887678826,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 3535053369,
+      "all_commodity_gen_val_mo": 3535053369,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 3704573582,
+      "all_commodity_gen_val_mo": 3704573582,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 3688194741,
+      "all_commodity_gen_val_mo": 3688194741,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 2978966960,
+      "all_commodity_gen_val_mo": 2978966960,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 3178383455,
+      "all_commodity_gen_val_mo": 3178383455,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 3485325620,
+      "all_commodity_gen_val_mo": 3485325620,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 3800059299,
+      "all_commodity_gen_val_mo": 3800059299,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 3887834505,
+      "all_commodity_gen_val_mo": 3887834505,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 4308542676,
+      "all_commodity_gen_val_mo": 4308542676,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 4062324065,
+      "all_commodity_gen_val_mo": 4062324065,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 3867013686,
+      "all_commodity_gen_val_mo": 3867013686,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 4334517116,
+      "all_commodity_gen_val_mo": 4334517116,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 3564148153,
+      "all_commodity_gen_val_mo": 3564148153,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 4525682522,
+      "all_commodity_gen_val_mo": 4525682522,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 4776759355,
+      "all_commodity_gen_val_mo": 4776759355,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 5203231051,
+      "all_commodity_gen_val_mo": 5203231051,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 4963046103,
+      "all_commodity_gen_val_mo": 4963046103,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 5353026798,
+      "all_commodity_gen_val_mo": 5353026798,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 5197113613,
+      "all_commodity_gen_val_mo": 5197113613,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 5405537329,
+      "all_commodity_gen_val_mo": 5405537329,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 5491408081,
+      "all_commodity_gen_val_mo": 5491408081,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 5640102062,
+      "all_commodity_gen_val_mo": 5640102062,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 5634375818,
+      "all_commodity_gen_val_mo": 5634375818,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 5374691486,
+      "all_commodity_gen_val_mo": 5374691486,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 4995810493,
+      "all_commodity_gen_val_mo": 4995810493,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 5624896537,
+      "all_commodity_gen_val_mo": 5624896537,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 5754412185,
+      "all_commodity_gen_val_mo": 5754412185,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 6670939307,
+      "all_commodity_gen_val_mo": 6670939307,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 6022612201,
+      "all_commodity_gen_val_mo": 6022612201,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 6053118138,
+      "all_commodity_gen_val_mo": 6053118138,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 6622144205,
+      "all_commodity_gen_val_mo": 6622144205,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 6281169213,
+      "all_commodity_gen_val_mo": 6281169213,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 6260054126,
+      "all_commodity_gen_val_mo": 6260054126,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 5636259692,
+      "all_commodity_gen_val_mo": 5636259692,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 5797844760,
+      "all_commodity_gen_val_mo": 5797844760,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 6097877623,
+      "all_commodity_gen_val_mo": 6097877623,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 4909958539,
+      "all_commodity_gen_val_mo": 4909958539,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 5294219352,
+      "all_commodity_gen_val_mo": 5294219352,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 5498167416,
+      "all_commodity_gen_val_mo": 5498167416,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 5645216136,
+      "all_commodity_gen_val_mo": 5645216136,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5888065116,
+      "all_commodity_gen_val_mo": 5888065116,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 6234806923,
+      "all_commodity_gen_val_mo": 6234806923,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 6176417214,
+      "all_commodity_gen_val_mo": 6176417214,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 5704771625,
+      "all_commodity_gen_val_mo": 5704771625,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 6441098534,
+      "all_commodity_gen_val_mo": 6441098534,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 5731655561,
+      "all_commodity_gen_val_mo": 5731655561,
+      "status": "passed"
+    },
+    {
+      "port_code": "1401",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 5420477953,
+      "all_commodity_gen_val_mo": 5420477953,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 4142622004,
+      "all_commodity_gen_val_mo": 4142622004,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 3892462271,
+      "all_commodity_gen_val_mo": 3892462271,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 4439749341,
+      "all_commodity_gen_val_mo": 4439749341,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 4408139554,
+      "all_commodity_gen_val_mo": 4408139554,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 4318155950,
+      "all_commodity_gen_val_mo": 4318155950,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 4095050612,
+      "all_commodity_gen_val_mo": 4095050612,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 4248598606,
+      "all_commodity_gen_val_mo": 4248598606,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 4672391528,
+      "all_commodity_gen_val_mo": 4672391528,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 4105030308,
+      "all_commodity_gen_val_mo": 4105030308,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 4450749197,
+      "all_commodity_gen_val_mo": 4450749197,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 3930892318,
+      "all_commodity_gen_val_mo": 3930892318,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 3742502789,
+      "all_commodity_gen_val_mo": 3742502789,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 4001711831,
+      "all_commodity_gen_val_mo": 4001711831,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 4311503960,
+      "all_commodity_gen_val_mo": 4311503960,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 3962585942,
+      "all_commodity_gen_val_mo": 3962585942,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 3703954948,
+      "all_commodity_gen_val_mo": 3703954948,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 3378522686,
+      "all_commodity_gen_val_mo": 3378522686,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 3174843126,
+      "all_commodity_gen_val_mo": 3174843126,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 4029586350,
+      "all_commodity_gen_val_mo": 4029586350,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 4218556798,
+      "all_commodity_gen_val_mo": 4218556798,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 4266427310,
+      "all_commodity_gen_val_mo": 4266427310,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 4446826994,
+      "all_commodity_gen_val_mo": 4446826994,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 4404253989,
+      "all_commodity_gen_val_mo": 4404253989,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 4220623692,
+      "all_commodity_gen_val_mo": 4220623692,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 4241267989,
+      "all_commodity_gen_val_mo": 4241267989,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 3854208267,
+      "all_commodity_gen_val_mo": 3854208267,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 5092939421,
+      "all_commodity_gen_val_mo": 5092939421,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 4914244878,
+      "all_commodity_gen_val_mo": 4914244878,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 4880443149,
+      "all_commodity_gen_val_mo": 4880443149,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 4819584945,
+      "all_commodity_gen_val_mo": 4819584945,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 5540563042,
+      "all_commodity_gen_val_mo": 5540563042,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 5526160284,
+      "all_commodity_gen_val_mo": 5526160284,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 5177149393,
+      "all_commodity_gen_val_mo": 5177149393,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 4573706290,
+      "all_commodity_gen_val_mo": 4573706290,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 5802371243,
+      "all_commodity_gen_val_mo": 5802371243,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 5676240695,
+      "all_commodity_gen_val_mo": 5676240695,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 6133046463,
+      "all_commodity_gen_val_mo": 6133046463,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 5680422565,
+      "all_commodity_gen_val_mo": 5680422565,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 5895241042,
+      "all_commodity_gen_val_mo": 5895241042,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 6688618242,
+      "all_commodity_gen_val_mo": 6688618242,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 6347772989,
+      "all_commodity_gen_val_mo": 6347772989,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 4920470453,
+      "all_commodity_gen_val_mo": 4920470453,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 5449397999,
+      "all_commodity_gen_val_mo": 5449397999,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 5764390335,
+      "all_commodity_gen_val_mo": 5764390335,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 6064273845,
+      "all_commodity_gen_val_mo": 6064273845,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 6461016084,
+      "all_commodity_gen_val_mo": 6461016084,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 5494189465,
+      "all_commodity_gen_val_mo": 5494189465,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 5894495267,
+      "all_commodity_gen_val_mo": 5894495267,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 6260426685,
+      "all_commodity_gen_val_mo": 6260426685,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 5521220898,
+      "all_commodity_gen_val_mo": 5521220898,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 5779083680,
+      "all_commodity_gen_val_mo": 5779083680,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 5904398684,
+      "all_commodity_gen_val_mo": 5904398684,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 5913269024,
+      "all_commodity_gen_val_mo": 5913269024,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5671749202,
+      "all_commodity_gen_val_mo": 5671749202,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 5815286451,
+      "all_commodity_gen_val_mo": 5815286451,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 5791928857,
+      "all_commodity_gen_val_mo": 5791928857,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 5406524803,
+      "all_commodity_gen_val_mo": 5406524803,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 6258268199,
+      "all_commodity_gen_val_mo": 6258268199,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 5315847964,
+      "all_commodity_gen_val_mo": 5315847964,
+      "status": "passed"
+    },
+    {
+      "port_code": "1601",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 5102999945,
+      "all_commodity_gen_val_mo": 5102999945,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 7206270828,
+      "all_commodity_gen_val_mo": 7206270828,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 5426298192,
+      "all_commodity_gen_val_mo": 5426298192,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 6981551160,
+      "all_commodity_gen_val_mo": 6981551160,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 6592486213,
+      "all_commodity_gen_val_mo": 6592486213,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 6679974703,
+      "all_commodity_gen_val_mo": 6679974703,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 6076380655,
+      "all_commodity_gen_val_mo": 6076380655,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 7064976782,
+      "all_commodity_gen_val_mo": 7064976782,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 7343702243,
+      "all_commodity_gen_val_mo": 7343702243,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 6298897224,
+      "all_commodity_gen_val_mo": 6298897224,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 6518088597,
+      "all_commodity_gen_val_mo": 6518088597,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 5911707969,
+      "all_commodity_gen_val_mo": 5911707969,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 5926308089,
+      "all_commodity_gen_val_mo": 5926308089,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 6446560645,
+      "all_commodity_gen_val_mo": 6446560645,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 5682494198,
+      "all_commodity_gen_val_mo": 5682494198,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 5828220262,
+      "all_commodity_gen_val_mo": 5828220262,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 6013943833,
+      "all_commodity_gen_val_mo": 6013943833,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 5444472238,
+      "all_commodity_gen_val_mo": 5444472238,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 5323085447,
+      "all_commodity_gen_val_mo": 5323085447,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 5859877260,
+      "all_commodity_gen_val_mo": 5859877260,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 7365848640,
+      "all_commodity_gen_val_mo": 7365848640,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 7003473724,
+      "all_commodity_gen_val_mo": 7003473724,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 7263663898,
+      "all_commodity_gen_val_mo": 7263663898,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 7359962042,
+      "all_commodity_gen_val_mo": 7359962042,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 6928778890,
+      "all_commodity_gen_val_mo": 6928778890,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 7668380806,
+      "all_commodity_gen_val_mo": 7668380806,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 6777754744,
+      "all_commodity_gen_val_mo": 6777754744,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 8477078962,
+      "all_commodity_gen_val_mo": 8477078962,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 7942056937,
+      "all_commodity_gen_val_mo": 7942056937,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 8385952467,
+      "all_commodity_gen_val_mo": 8385952467,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 7663442301,
+      "all_commodity_gen_val_mo": 7663442301,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 8267657519,
+      "all_commodity_gen_val_mo": 8267657519,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 8587000286,
+      "all_commodity_gen_val_mo": 8587000286,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 8107838364,
+      "all_commodity_gen_val_mo": 8107838364,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 8766447579,
+      "all_commodity_gen_val_mo": 8766447579,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 8389657489,
+      "all_commodity_gen_val_mo": 8389657489,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 8317363628,
+      "all_commodity_gen_val_mo": 8317363628,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 8810098221,
+      "all_commodity_gen_val_mo": 8810098221,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 7490581673,
+      "all_commodity_gen_val_mo": 7490581673,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 8772645756,
+      "all_commodity_gen_val_mo": 8772645756,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 9273945278,
+      "all_commodity_gen_val_mo": 9273945278,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 9937461097,
+      "all_commodity_gen_val_mo": 9937461097,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 9876422462,
+      "all_commodity_gen_val_mo": 9876422462,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 9427110439,
+      "all_commodity_gen_val_mo": 9427110439,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 11229471607,
+      "all_commodity_gen_val_mo": 11229471607,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 9547289417,
+      "all_commodity_gen_val_mo": 9547289417,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 10265319206,
+      "all_commodity_gen_val_mo": 10265319206,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 9549410296,
+      "all_commodity_gen_val_mo": 9549410296,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 9154010391,
+      "all_commodity_gen_val_mo": 9154010391,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 9075492291,
+      "all_commodity_gen_val_mo": 9075492291,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 7544212633,
+      "all_commodity_gen_val_mo": 7544212633,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 7408816038,
+      "all_commodity_gen_val_mo": 7408816038,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 7951235234,
+      "all_commodity_gen_val_mo": 7951235234,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 7801430441,
+      "all_commodity_gen_val_mo": 7801430441,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 7084827418,
+      "all_commodity_gen_val_mo": 7084827418,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 8993282056,
+      "all_commodity_gen_val_mo": 8993282056,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 8011156609,
+      "all_commodity_gen_val_mo": 8011156609,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 7839599433,
+      "all_commodity_gen_val_mo": 7839599433,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 8453312696,
+      "all_commodity_gen_val_mo": 8453312696,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 7876458164,
+      "all_commodity_gen_val_mo": 7876458164,
+      "status": "passed"
+    },
+    {
+      "port_code": "1703",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 7426933162,
+      "all_commodity_gen_val_mo": 7426933162,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 5516738157,
+      "all_commodity_gen_val_mo": 5516738157,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 4627242876,
+      "all_commodity_gen_val_mo": 4627242876,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 5854224421,
+      "all_commodity_gen_val_mo": 5854224421,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 5775989560,
+      "all_commodity_gen_val_mo": 5775989560,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 5709615008,
+      "all_commodity_gen_val_mo": 5709615008,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 5223622296,
+      "all_commodity_gen_val_mo": 5223622296,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 5419516084,
+      "all_commodity_gen_val_mo": 5419516084,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 5428587439,
+      "all_commodity_gen_val_mo": 5428587439,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 5050768218,
+      "all_commodity_gen_val_mo": 5050768218,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 5515728678,
+      "all_commodity_gen_val_mo": 5515728678,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 5137052864,
+      "all_commodity_gen_val_mo": 5137052864,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 4964547747,
+      "all_commodity_gen_val_mo": 4964547747,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 5225556756,
+      "all_commodity_gen_val_mo": 5225556756,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 4725900832,
+      "all_commodity_gen_val_mo": 4725900832,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 5641333471,
+      "all_commodity_gen_val_mo": 5641333471,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 4454795867,
+      "all_commodity_gen_val_mo": 4454795867,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 4710287428,
+      "all_commodity_gen_val_mo": 4710287428,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 4710013028,
+      "all_commodity_gen_val_mo": 4710013028,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 4525147888,
+      "all_commodity_gen_val_mo": 4525147888,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 4699810891,
+      "all_commodity_gen_val_mo": 4699810891,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 4545391967,
+      "all_commodity_gen_val_mo": 4545391967,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 4167563244,
+      "all_commodity_gen_val_mo": 4167563244,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 4211622446,
+      "all_commodity_gen_val_mo": 4211622446,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 4671171507,
+      "all_commodity_gen_val_mo": 4671171507,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 4130243775,
+      "all_commodity_gen_val_mo": 4130243775,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 4001912027,
+      "all_commodity_gen_val_mo": 4001912027,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 5270286107,
+      "all_commodity_gen_val_mo": 5270286107,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 4768304613,
+      "all_commodity_gen_val_mo": 4768304613,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 4798103752,
+      "all_commodity_gen_val_mo": 4798103752,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 5362828496,
+      "all_commodity_gen_val_mo": 5362828496,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 5113714762,
+      "all_commodity_gen_val_mo": 5113714762,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 5486325480,
+      "all_commodity_gen_val_mo": 5486325480,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 4652908679,
+      "all_commodity_gen_val_mo": 4652908679,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 5805886777,
+      "all_commodity_gen_val_mo": 5805886777,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 5556684404,
+      "all_commodity_gen_val_mo": 5556684404,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 5724723877,
+      "all_commodity_gen_val_mo": 5724723877,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 5831087948,
+      "all_commodity_gen_val_mo": 5831087948,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 4663872322,
+      "all_commodity_gen_val_mo": 4663872322,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 6473317413,
+      "all_commodity_gen_val_mo": 6473317413,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 6234760484,
+      "all_commodity_gen_val_mo": 6234760484,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 5891507873,
+      "all_commodity_gen_val_mo": 5891507873,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 6022771286,
+      "all_commodity_gen_val_mo": 6022771286,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 5985792673,
+      "all_commodity_gen_val_mo": 5985792673,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 5483160613,
+      "all_commodity_gen_val_mo": 5483160613,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 5691885865,
+      "all_commodity_gen_val_mo": 5691885865,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 5522234238,
+      "all_commodity_gen_val_mo": 5522234238,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 5104587890,
+      "all_commodity_gen_val_mo": 5104587890,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 5263090762,
+      "all_commodity_gen_val_mo": 5263090762,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 5250558552,
+      "all_commodity_gen_val_mo": 5250558552,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 5367096507,
+      "all_commodity_gen_val_mo": 5367096507,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 6250447517,
+      "all_commodity_gen_val_mo": 6250447517,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 6246611147,
+      "all_commodity_gen_val_mo": 6246611147,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 5708509115,
+      "all_commodity_gen_val_mo": 5708509115,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5344882604,
+      "all_commodity_gen_val_mo": 5344882604,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 5357597276,
+      "all_commodity_gen_val_mo": 5357597276,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 5484519263,
+      "all_commodity_gen_val_mo": 5484519263,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 5395754099,
+      "all_commodity_gen_val_mo": 5395754099,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 5791597467,
+      "all_commodity_gen_val_mo": 5791597467,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 4964936562,
+      "all_commodity_gen_val_mo": 4964936562,
+      "status": "passed"
+    },
+    {
+      "port_code": "2002",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 5178933501,
+      "all_commodity_gen_val_mo": 5178933501,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 10300075892,
+      "all_commodity_gen_val_mo": 10300075892,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 10725094436,
+      "all_commodity_gen_val_mo": 10725094436,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 11917686345,
+      "all_commodity_gen_val_mo": 11917686345,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 11072969964,
+      "all_commodity_gen_val_mo": 11072969964,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 12108371713,
+      "all_commodity_gen_val_mo": 12108371713,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 11641972538,
+      "all_commodity_gen_val_mo": 11641972538,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 11720324060,
+      "all_commodity_gen_val_mo": 11720324060,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 11929425878,
+      "all_commodity_gen_val_mo": 11929425878,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 11318073873,
+      "all_commodity_gen_val_mo": 11318073873,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 11509011551,
+      "all_commodity_gen_val_mo": 11509011551,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 11159876518,
+      "all_commodity_gen_val_mo": 11159876518,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 10382808068,
+      "all_commodity_gen_val_mo": 10382808068,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 10310372972,
+      "all_commodity_gen_val_mo": 10310372972,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 11093750974,
+      "all_commodity_gen_val_mo": 11093750974,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 11502435878,
+      "all_commodity_gen_val_mo": 11502435878,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 5641144034,
+      "all_commodity_gen_val_mo": 5641144034,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 5496465344,
+      "all_commodity_gen_val_mo": 5496465344,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 10042678342,
+      "all_commodity_gen_val_mo": 10042678342,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 11120011164,
+      "all_commodity_gen_val_mo": 11120011164,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 11589735874,
+      "all_commodity_gen_val_mo": 11589735874,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 11732978335,
+      "all_commodity_gen_val_mo": 11732978335,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 13053514678,
+      "all_commodity_gen_val_mo": 13053514678,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 12166378244,
+      "all_commodity_gen_val_mo": 12166378244,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 11434294636,
+      "all_commodity_gen_val_mo": 11434294636,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 11335046146,
+      "all_commodity_gen_val_mo": 11335046146,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 10317909283,
+      "all_commodity_gen_val_mo": 10317909283,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 12862076694,
+      "all_commodity_gen_val_mo": 12862076694,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 12023310429,
+      "all_commodity_gen_val_mo": 12023310429,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 11893607236,
+      "all_commodity_gen_val_mo": 11893607236,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 12984612514,
+      "all_commodity_gen_val_mo": 12984612514,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 12109201449,
+      "all_commodity_gen_val_mo": 12109201449,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 12490490778,
+      "all_commodity_gen_val_mo": 12490490778,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 12578030128,
+      "all_commodity_gen_val_mo": 12578030128,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 13364746242,
+      "all_commodity_gen_val_mo": 13364746242,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 13152400173,
+      "all_commodity_gen_val_mo": 13152400173,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 13384072400,
+      "all_commodity_gen_val_mo": 13384072400,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 12969911261,
+      "all_commodity_gen_val_mo": 12969911261,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 12675239012,
+      "all_commodity_gen_val_mo": 12675239012,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 15332493033,
+      "all_commodity_gen_val_mo": 15332493033,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 15611723914,
+      "all_commodity_gen_val_mo": 15611723914,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 16003806914,
+      "all_commodity_gen_val_mo": 16003806914,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 15645629044,
+      "all_commodity_gen_val_mo": 15645629044,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 15164587734,
+      "all_commodity_gen_val_mo": 15164587734,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 16558880104,
+      "all_commodity_gen_val_mo": 16558880104,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 15946312603,
+      "all_commodity_gen_val_mo": 15946312603,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 16309411351,
+      "all_commodity_gen_val_mo": 16309411351,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 14854665131,
+      "all_commodity_gen_val_mo": 14854665131,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 15235615039,
+      "all_commodity_gen_val_mo": 15235615039,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 14848620458,
+      "all_commodity_gen_val_mo": 14848620458,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 14745106039,
+      "all_commodity_gen_val_mo": 14745106039,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 17591171739,
+      "all_commodity_gen_val_mo": 17591171739,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 16076473348,
+      "all_commodity_gen_val_mo": 16076473348,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 17134807079,
+      "all_commodity_gen_val_mo": 17134807079,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 16595491810,
+      "all_commodity_gen_val_mo": 16595491810,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 16135140954,
+      "all_commodity_gen_val_mo": 16135140954,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 17255734465,
+      "all_commodity_gen_val_mo": 17255734465,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 16590817080,
+      "all_commodity_gen_val_mo": 16590817080,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 17619719174,
+      "all_commodity_gen_val_mo": 17619719174,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 16133365420,
+      "all_commodity_gen_val_mo": 16133365420,
+      "status": "passed"
+    },
+    {
+      "port_code": "2304",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 15108610365,
+      "all_commodity_gen_val_mo": 15108610365,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 22594265958,
+      "all_commodity_gen_val_mo": 22594265958,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 19334498845,
+      "all_commodity_gen_val_mo": 19334498845,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 16553674701,
+      "all_commodity_gen_val_mo": 16553674701,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 19231341271,
+      "all_commodity_gen_val_mo": 19231341271,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 21585282992,
+      "all_commodity_gen_val_mo": 21585282992,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 20587604767,
+      "all_commodity_gen_val_mo": 20587604767,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 23442783532,
+      "all_commodity_gen_val_mo": 23442783532,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 22115490639,
+      "all_commodity_gen_val_mo": 22115490639,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 20792186411,
+      "all_commodity_gen_val_mo": 20792186411,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 21134877262,
+      "all_commodity_gen_val_mo": 21134877262,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 19519364269,
+      "all_commodity_gen_val_mo": 19519364269,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 18734644270,
+      "all_commodity_gen_val_mo": 18734644270,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 20414450452,
+      "all_commodity_gen_val_mo": 20414450452,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 14891041580,
+      "all_commodity_gen_val_mo": 14891041580,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 13776859022,
+      "all_commodity_gen_val_mo": 13776859022,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 17073448696,
+      "all_commodity_gen_val_mo": 17073448696,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 15340619647,
+      "all_commodity_gen_val_mo": 15340619647,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 17613718638,
+      "all_commodity_gen_val_mo": 17613718638,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 20840165523,
+      "all_commodity_gen_val_mo": 20840165523,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 22160906037,
+      "all_commodity_gen_val_mo": 22160906037,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 22750922938,
+      "all_commodity_gen_val_mo": 22750922938,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 23045190564,
+      "all_commodity_gen_val_mo": 23045190564,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 21365375123,
+      "all_commodity_gen_val_mo": 21365375123,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 21493788823,
+      "all_commodity_gen_val_mo": 21493788823,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 20449909580,
+      "all_commodity_gen_val_mo": 20449909580,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 19346820884,
+      "all_commodity_gen_val_mo": 19346820884,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 23514643227,
+      "all_commodity_gen_val_mo": 23514643227,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 22268456797,
+      "all_commodity_gen_val_mo": 22268456797,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 23597701681,
+      "all_commodity_gen_val_mo": 23597701681,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 22243442907,
+      "all_commodity_gen_val_mo": 22243442907,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 22942197882,
+      "all_commodity_gen_val_mo": 22942197882,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 24117466927,
+      "all_commodity_gen_val_mo": 24117466927,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 24722097545,
+      "all_commodity_gen_val_mo": 24722097545,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 23069789343,
+      "all_commodity_gen_val_mo": 23069789343,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 21804026199,
+      "all_commodity_gen_val_mo": 21804026199,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 20848347383,
+      "all_commodity_gen_val_mo": 20848347383,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 21947225580,
+      "all_commodity_gen_val_mo": 21947225580,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 22181678341,
+      "all_commodity_gen_val_mo": 22181678341,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 26960511793,
+      "all_commodity_gen_val_mo": 26960511793,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 24480875991,
+      "all_commodity_gen_val_mo": 24480875991,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 25721491585,
+      "all_commodity_gen_val_mo": 25721491585,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 25725494643,
+      "all_commodity_gen_val_mo": 25725494643,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 25830854374,
+      "all_commodity_gen_val_mo": 25830854374,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 26429599677,
+      "all_commodity_gen_val_mo": 26429599677,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 22864626481,
+      "all_commodity_gen_val_mo": 22864626481,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 21787369521,
+      "all_commodity_gen_val_mo": 21787369521,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 18794657001,
+      "all_commodity_gen_val_mo": 18794657001,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 20209611006,
+      "all_commodity_gen_val_mo": 20209611006,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 21756556293,
+      "all_commodity_gen_val_mo": 21756556293,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 17164993655,
+      "all_commodity_gen_val_mo": 17164993655,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 19394117464,
+      "all_commodity_gen_val_mo": 19394117464,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 20971142903,
+      "all_commodity_gen_val_mo": 20971142903,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 22950057623,
+      "all_commodity_gen_val_mo": 22950057623,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 22941660399,
+      "all_commodity_gen_val_mo": 22941660399,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 21672026386,
+      "all_commodity_gen_val_mo": 21672026386,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 23995001605,
+      "all_commodity_gen_val_mo": 23995001605,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 23164692823,
+      "all_commodity_gen_val_mo": 23164692823,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 22822088079,
+      "all_commodity_gen_val_mo": 22822088079,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 21907882397,
+      "all_commodity_gen_val_mo": 21907882397,
+      "status": "passed"
+    },
+    {
+      "port_code": "2704",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 20681000090,
+      "all_commodity_gen_val_mo": 20681000090,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 5742021602,
+      "all_commodity_gen_val_mo": 5742021602,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 4998147819,
+      "all_commodity_gen_val_mo": 4998147819,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 4739361500,
+      "all_commodity_gen_val_mo": 4739361500,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 5160297320,
+      "all_commodity_gen_val_mo": 5160297320,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 5253930570,
+      "all_commodity_gen_val_mo": 5253930570,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 5151792427,
+      "all_commodity_gen_val_mo": 5151792427,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 5486544511,
+      "all_commodity_gen_val_mo": 5486544511,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 5333743165,
+      "all_commodity_gen_val_mo": 5333743165,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 5279042448,
+      "all_commodity_gen_val_mo": 5279042448,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 5145763073,
+      "all_commodity_gen_val_mo": 5145763073,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 4732153347,
+      "all_commodity_gen_val_mo": 4732153347,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 4620552281,
+      "all_commodity_gen_val_mo": 4620552281,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 5117017442,
+      "all_commodity_gen_val_mo": 5117017442,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 4095685419,
+      "all_commodity_gen_val_mo": 4095685419,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 4011630055,
+      "all_commodity_gen_val_mo": 4011630055,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 4262129297,
+      "all_commodity_gen_val_mo": 4262129297,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 4761419800,
+      "all_commodity_gen_val_mo": 4761419800,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 5137702501,
+      "all_commodity_gen_val_mo": 5137702501,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 5873024721,
+      "all_commodity_gen_val_mo": 5873024721,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 5880422309,
+      "all_commodity_gen_val_mo": 5880422309,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 6124758973,
+      "all_commodity_gen_val_mo": 6124758973,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 6291720329,
+      "all_commodity_gen_val_mo": 6291720329,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 5429835932,
+      "all_commodity_gen_val_mo": 5429835932,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 5578704514,
+      "all_commodity_gen_val_mo": 5578704514,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 5453822383,
+      "all_commodity_gen_val_mo": 5453822383,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 5182057674,
+      "all_commodity_gen_val_mo": 5182057674,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 6604107505,
+      "all_commodity_gen_val_mo": 6604107505,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 6065360383,
+      "all_commodity_gen_val_mo": 6065360383,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 6554664019,
+      "all_commodity_gen_val_mo": 6554664019,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 6374308213,
+      "all_commodity_gen_val_mo": 6374308213,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 6760659015,
+      "all_commodity_gen_val_mo": 6760659015,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 6970669930,
+      "all_commodity_gen_val_mo": 6970669930,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 7057831293,
+      "all_commodity_gen_val_mo": 7057831293,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 6845780116,
+      "all_commodity_gen_val_mo": 6845780116,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 6514718147,
+      "all_commodity_gen_val_mo": 6514718147,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 6392033561,
+      "all_commodity_gen_val_mo": 6392033561,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 6280421498,
+      "all_commodity_gen_val_mo": 6280421498,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 6215950954,
+      "all_commodity_gen_val_mo": 6215950954,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 8054218688,
+      "all_commodity_gen_val_mo": 8054218688,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 7767991248,
+      "all_commodity_gen_val_mo": 7767991248,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 8452357164,
+      "all_commodity_gen_val_mo": 8452357164,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 8499042068,
+      "all_commodity_gen_val_mo": 8499042068,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 8294303627,
+      "all_commodity_gen_val_mo": 8294303627,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 8998340850,
+      "all_commodity_gen_val_mo": 8998340850,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 7479980508,
+      "all_commodity_gen_val_mo": 7479980508,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 7949351918,
+      "all_commodity_gen_val_mo": 7949351918,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 6903299090,
+      "all_commodity_gen_val_mo": 6903299090,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 6561816744,
+      "all_commodity_gen_val_mo": 6561816744,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 7000891730,
+      "all_commodity_gen_val_mo": 7000891730,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 5992541741,
+      "all_commodity_gen_val_mo": 5992541741,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 6870476636,
+      "all_commodity_gen_val_mo": 6870476636,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 6801684913,
+      "all_commodity_gen_val_mo": 6801684913,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 7283977653,
+      "all_commodity_gen_val_mo": 7283977653,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 6514723678,
+      "all_commodity_gen_val_mo": 6514723678,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 6408422782,
+      "all_commodity_gen_val_mo": 6408422782,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 7191932232,
+      "all_commodity_gen_val_mo": 7191932232,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 7650403543,
+      "all_commodity_gen_val_mo": 7650403543,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 7327837428,
+      "all_commodity_gen_val_mo": 7327837428,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 6404257911,
+      "all_commodity_gen_val_mo": 6404257911,
+      "status": "passed"
+    },
+    {
+      "port_code": "2709",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 6050601558,
+      "all_commodity_gen_val_mo": 6050601558,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 4786767411,
+      "all_commodity_gen_val_mo": 4786767411,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 3953143884,
+      "all_commodity_gen_val_mo": 3953143884,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 4878123767,
+      "all_commodity_gen_val_mo": 4878123767,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 4881641871,
+      "all_commodity_gen_val_mo": 4881641871,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 5675658848,
+      "all_commodity_gen_val_mo": 5675658848,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 5890674791,
+      "all_commodity_gen_val_mo": 5890674791,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 5384951852,
+      "all_commodity_gen_val_mo": 5384951852,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 5417566353,
+      "all_commodity_gen_val_mo": 5417566353,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 5482894780,
+      "all_commodity_gen_val_mo": 5482894780,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 6151458754,
+      "all_commodity_gen_val_mo": 6151458754,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 5674774959,
+      "all_commodity_gen_val_mo": 5674774959,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 5138499628,
+      "all_commodity_gen_val_mo": 5138499628,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 4742738100,
+      "all_commodity_gen_val_mo": 4742738100,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 3641324050,
+      "all_commodity_gen_val_mo": 3641324050,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 4474447248,
+      "all_commodity_gen_val_mo": 4474447248,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 5193982360,
+      "all_commodity_gen_val_mo": 5193982360,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 6297572038,
+      "all_commodity_gen_val_mo": 6297572038,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 5988951335,
+      "all_commodity_gen_val_mo": 5988951335,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 7172319835,
+      "all_commodity_gen_val_mo": 7172319835,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 5451796310,
+      "all_commodity_gen_val_mo": 5451796310,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 5912491373,
+      "all_commodity_gen_val_mo": 5912491373,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 6630861083,
+      "all_commodity_gen_val_mo": 6630861083,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 7294636118,
+      "all_commodity_gen_val_mo": 7294636118,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 6375530744,
+      "all_commodity_gen_val_mo": 6375530744,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 5498237195,
+      "all_commodity_gen_val_mo": 5498237195,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 5503866341,
+      "all_commodity_gen_val_mo": 5503866341,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 6075144055,
+      "all_commodity_gen_val_mo": 6075144055,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 6395726619,
+      "all_commodity_gen_val_mo": 6395726619,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 6525570941,
+      "all_commodity_gen_val_mo": 6525570941,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 6986215277,
+      "all_commodity_gen_val_mo": 6986215277,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 6929432242,
+      "all_commodity_gen_val_mo": 6929432242,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 6608501806,
+      "all_commodity_gen_val_mo": 6608501806,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 7325331961,
+      "all_commodity_gen_val_mo": 7325331961,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 7973229949,
+      "all_commodity_gen_val_mo": 7973229949,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 8093393298,
+      "all_commodity_gen_val_mo": 8093393298,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 8470676710,
+      "all_commodity_gen_val_mo": 8470676710,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 8322809930,
+      "all_commodity_gen_val_mo": 8322809930,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 7487158481,
+      "all_commodity_gen_val_mo": 7487158481,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 8172592900,
+      "all_commodity_gen_val_mo": 8172592900,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 7401556401,
+      "all_commodity_gen_val_mo": 7401556401,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 7604496829,
+      "all_commodity_gen_val_mo": 7604496829,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 8867356585,
+      "all_commodity_gen_val_mo": 8867356585,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 7725184456,
+      "all_commodity_gen_val_mo": 7725184456,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 7363071552,
+      "all_commodity_gen_val_mo": 7363071552,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 7792834697,
+      "all_commodity_gen_val_mo": 7792834697,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 7826050179,
+      "all_commodity_gen_val_mo": 7826050179,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 6849313003,
+      "all_commodity_gen_val_mo": 6849313003,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 6398537776,
+      "all_commodity_gen_val_mo": 6398537776,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 5872143041,
+      "all_commodity_gen_val_mo": 5872143041,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 5005585855,
+      "all_commodity_gen_val_mo": 5005585855,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 6312824146,
+      "all_commodity_gen_val_mo": 6312824146,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 5549627624,
+      "all_commodity_gen_val_mo": 5549627624,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 6617679222,
+      "all_commodity_gen_val_mo": 6617679222,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5929663607,
+      "all_commodity_gen_val_mo": 5929663607,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 5778392966,
+      "all_commodity_gen_val_mo": 5778392966,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 5435325779,
+      "all_commodity_gen_val_mo": 5435325779,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 6474291707,
+      "all_commodity_gen_val_mo": 6474291707,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 7188994320,
+      "all_commodity_gen_val_mo": 7188994320,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 6737911279,
+      "all_commodity_gen_val_mo": 6737911279,
+      "status": "passed"
+    },
+    {
+      "port_code": "2720",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 6311066279,
+      "all_commodity_gen_val_mo": 6311066279,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 5376788331,
+      "all_commodity_gen_val_mo": 5376788331,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 5173763237,
+      "all_commodity_gen_val_mo": 5173763237,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 6042660272,
+      "all_commodity_gen_val_mo": 6042660272,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 5718372547,
+      "all_commodity_gen_val_mo": 5718372547,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 6128001908,
+      "all_commodity_gen_val_mo": 6128001908,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 6101926500,
+      "all_commodity_gen_val_mo": 6101926500,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 5554467378,
+      "all_commodity_gen_val_mo": 5554467378,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 6075233145,
+      "all_commodity_gen_val_mo": 6075233145,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 5703513733,
+      "all_commodity_gen_val_mo": 5703513733,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 6295672312,
+      "all_commodity_gen_val_mo": 6295672312,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 6098517864,
+      "all_commodity_gen_val_mo": 6098517864,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 5415811266,
+      "all_commodity_gen_val_mo": 5415811266,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 5719444688,
+      "all_commodity_gen_val_mo": 5719444688,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 5746219249,
+      "all_commodity_gen_val_mo": 5746219249,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 5487106894,
+      "all_commodity_gen_val_mo": 5487106894,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 2793457518,
+      "all_commodity_gen_val_mo": 2793457518,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 3046586768,
+      "all_commodity_gen_val_mo": 3046586768,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 5119455621,
+      "all_commodity_gen_val_mo": 5119455621,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 5190466946,
+      "all_commodity_gen_val_mo": 5190466946,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 5742458400,
+      "all_commodity_gen_val_mo": 5742458400,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 5935363223,
+      "all_commodity_gen_val_mo": 5935363223,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 5948589030,
+      "all_commodity_gen_val_mo": 5948589030,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 5888208995,
+      "all_commodity_gen_val_mo": 5888208995,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 5592367367,
+      "all_commodity_gen_val_mo": 5592367367,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 5700119436,
+      "all_commodity_gen_val_mo": 5700119436,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 5394144056,
+      "all_commodity_gen_val_mo": 5394144056,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 6272813185,
+      "all_commodity_gen_val_mo": 6272813185,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 5129735194,
+      "all_commodity_gen_val_mo": 5129735194,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 5057947305,
+      "all_commodity_gen_val_mo": 5057947305,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 5757816699,
+      "all_commodity_gen_val_mo": 5757816699,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 5335154643,
+      "all_commodity_gen_val_mo": 5335154643,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 5678992326,
+      "all_commodity_gen_val_mo": 5678992326,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 5118140080,
+      "all_commodity_gen_val_mo": 5118140080,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 6102485152,
+      "all_commodity_gen_val_mo": 6102485152,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 6055194274,
+      "all_commodity_gen_val_mo": 6055194274,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 5833179590,
+      "all_commodity_gen_val_mo": 5833179590,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 5497657908,
+      "all_commodity_gen_val_mo": 5497657908,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 4469656989,
+      "all_commodity_gen_val_mo": 4469656989,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 6522049675,
+      "all_commodity_gen_val_mo": 6522049675,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 6230288582,
+      "all_commodity_gen_val_mo": 6230288582,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 6554133048,
+      "all_commodity_gen_val_mo": 6554133048,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 6369943227,
+      "all_commodity_gen_val_mo": 6369943227,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 6236286655,
+      "all_commodity_gen_val_mo": 6236286655,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 6532049671,
+      "all_commodity_gen_val_mo": 6532049671,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 6675401899,
+      "all_commodity_gen_val_mo": 6675401899,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 6693560513,
+      "all_commodity_gen_val_mo": 6693560513,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 6224054411,
+      "all_commodity_gen_val_mo": 6224054411,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 6469899321,
+      "all_commodity_gen_val_mo": 6469899321,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 6837846073,
+      "all_commodity_gen_val_mo": 6837846073,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 6410278566,
+      "all_commodity_gen_val_mo": 6410278566,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 7417641991,
+      "all_commodity_gen_val_mo": 7417641991,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 6895258869,
+      "all_commodity_gen_val_mo": 6895258869,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 7327182388,
+      "all_commodity_gen_val_mo": 7327182388,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 7621364936,
+      "all_commodity_gen_val_mo": 7621364936,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 7034434814,
+      "all_commodity_gen_val_mo": 7034434814,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 7754900647,
+      "all_commodity_gen_val_mo": 7754900647,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 7075205507,
+      "all_commodity_gen_val_mo": 7075205507,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 7125255657,
+      "all_commodity_gen_val_mo": 7125255657,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 6888992925,
+      "all_commodity_gen_val_mo": 6888992925,
+      "status": "passed"
+    },
+    {
+      "port_code": "3801",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 6149801521,
+      "all_commodity_gen_val_mo": 6149801521,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 4090088700,
+      "all_commodity_gen_val_mo": 4090088700,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 3924507538,
+      "all_commodity_gen_val_mo": 3924507538,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 4669333539,
+      "all_commodity_gen_val_mo": 4669333539,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 4519189804,
+      "all_commodity_gen_val_mo": 4519189804,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 4767787679,
+      "all_commodity_gen_val_mo": 4767787679,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 4646321566,
+      "all_commodity_gen_val_mo": 4646321566,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 4194690628,
+      "all_commodity_gen_val_mo": 4194690628,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 4448755587,
+      "all_commodity_gen_val_mo": 4448755587,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 4623517441,
+      "all_commodity_gen_val_mo": 4623517441,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 4765114948,
+      "all_commodity_gen_val_mo": 4765114948,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 4247416922,
+      "all_commodity_gen_val_mo": 4247416922,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 4465583304,
+      "all_commodity_gen_val_mo": 4465583304,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 3966862283,
+      "all_commodity_gen_val_mo": 3966862283,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 3786522037,
+      "all_commodity_gen_val_mo": 3786522037,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 4338677881,
+      "all_commodity_gen_val_mo": 4338677881,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 2717684561,
+      "all_commodity_gen_val_mo": 2717684561,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 2768421202,
+      "all_commodity_gen_val_mo": 2768421202,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 3778346651,
+      "all_commodity_gen_val_mo": 3778346651,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 3934571619,
+      "all_commodity_gen_val_mo": 3934571619,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 4092868990,
+      "all_commodity_gen_val_mo": 4092868990,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 4577994499,
+      "all_commodity_gen_val_mo": 4577994499,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 4710564046,
+      "all_commodity_gen_val_mo": 4710564046,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 4006553062,
+      "all_commodity_gen_val_mo": 4006553062,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 3865358628,
+      "all_commodity_gen_val_mo": 3865358628,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 4223364685,
+      "all_commodity_gen_val_mo": 4223364685,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 4181224172,
+      "all_commodity_gen_val_mo": 4181224172,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 4924412204,
+      "all_commodity_gen_val_mo": 4924412204,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 4335227628,
+      "all_commodity_gen_val_mo": 4335227628,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 4977749061,
+      "all_commodity_gen_val_mo": 4977749061,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 5485111998,
+      "all_commodity_gen_val_mo": 5485111998,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 4771416125,
+      "all_commodity_gen_val_mo": 4771416125,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 5913863272,
+      "all_commodity_gen_val_mo": 5913863272,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 5344434153,
+      "all_commodity_gen_val_mo": 5344434153,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 5780324724,
+      "all_commodity_gen_val_mo": 5780324724,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 5437043190,
+      "all_commodity_gen_val_mo": 5437043190,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 4816906069,
+      "all_commodity_gen_val_mo": 4816906069,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 4749242927,
+      "all_commodity_gen_val_mo": 4749242927,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 6433126966,
+      "all_commodity_gen_val_mo": 6433126966,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 6956619414,
+      "all_commodity_gen_val_mo": 6956619414,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 6071713866,
+      "all_commodity_gen_val_mo": 6071713866,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 6116133882,
+      "all_commodity_gen_val_mo": 6116133882,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 6670315573,
+      "all_commodity_gen_val_mo": 6670315573,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 5536116118,
+      "all_commodity_gen_val_mo": 5536116118,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 5614224947,
+      "all_commodity_gen_val_mo": 5614224947,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 5086156505,
+      "all_commodity_gen_val_mo": 5086156505,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 5568153591,
+      "all_commodity_gen_val_mo": 5568153591,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 5344015947,
+      "all_commodity_gen_val_mo": 5344015947,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 5464102640,
+      "all_commodity_gen_val_mo": 5464102640,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 5164208253,
+      "all_commodity_gen_val_mo": 5164208253,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 4785811380,
+      "all_commodity_gen_val_mo": 4785811380,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 6321713995,
+      "all_commodity_gen_val_mo": 6321713995,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 5711680456,
+      "all_commodity_gen_val_mo": 5711680456,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 6329002926,
+      "all_commodity_gen_val_mo": 6329002926,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 5787139891,
+      "all_commodity_gen_val_mo": 5787139891,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 4985375182,
+      "all_commodity_gen_val_mo": 4985375182,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 5497201956,
+      "all_commodity_gen_val_mo": 5497201956,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 5714985888,
+      "all_commodity_gen_val_mo": 5714985888,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 5941588742,
+      "all_commodity_gen_val_mo": 5941588742,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 5696681621,
+      "all_commodity_gen_val_mo": 5696681621,
+      "status": "passed"
+    },
+    {
+      "port_code": "3802",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 5374702892,
+      "all_commodity_gen_val_mo": 5374702892,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 11928979389,
+      "all_commodity_gen_val_mo": 11928979389,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 10078399335,
+      "all_commodity_gen_val_mo": 10078399335,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 12761631756,
+      "all_commodity_gen_val_mo": 12761631756,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 13089653597,
+      "all_commodity_gen_val_mo": 13089653597,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 13458580431,
+      "all_commodity_gen_val_mo": 13458580431,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 13957132814,
+      "all_commodity_gen_val_mo": 13957132814,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 14472467171,
+      "all_commodity_gen_val_mo": 14472467171,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 13596864306,
+      "all_commodity_gen_val_mo": 13596864306,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 16172649709,
+      "all_commodity_gen_val_mo": 16172649709,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 16769353313,
+      "all_commodity_gen_val_mo": 16769353313,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 15057992703,
+      "all_commodity_gen_val_mo": 15057992703,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 15231881242,
+      "all_commodity_gen_val_mo": 15231881242,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 12726184200,
+      "all_commodity_gen_val_mo": 12726184200,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 10196375097,
+      "all_commodity_gen_val_mo": 10196375097,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 14614333860,
+      "all_commodity_gen_val_mo": 14614333860,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 15757884652,
+      "all_commodity_gen_val_mo": 15757884652,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 15928776639,
+      "all_commodity_gen_val_mo": 15928776639,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 15188207101,
+      "all_commodity_gen_val_mo": 15188207101,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 15151069042,
+      "all_commodity_gen_val_mo": 15151069042,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 15071896349,
+      "all_commodity_gen_val_mo": 15071896349,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 16309555392,
+      "all_commodity_gen_val_mo": 16309555392,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 19089213960,
+      "all_commodity_gen_val_mo": 19089213960,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 19332646503,
+      "all_commodity_gen_val_mo": 19332646503,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 19717197890,
+      "all_commodity_gen_val_mo": 19717197890,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 16532621738,
+      "all_commodity_gen_val_mo": 16532621738,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 14701173529,
+      "all_commodity_gen_val_mo": 14701173529,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 18536150387,
+      "all_commodity_gen_val_mo": 18536150387,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 18430375711,
+      "all_commodity_gen_val_mo": 18430375711,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 18152585350,
+      "all_commodity_gen_val_mo": 18152585350,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 18799272217,
+      "all_commodity_gen_val_mo": 18799272217,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 19823117685,
+      "all_commodity_gen_val_mo": 19823117685,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 20891483035,
+      "all_commodity_gen_val_mo": 20891483035,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 22124906651,
+      "all_commodity_gen_val_mo": 22124906651,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 22148762178,
+      "all_commodity_gen_val_mo": 22148762178,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 25308181844,
+      "all_commodity_gen_val_mo": 25308181844,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 24772332796,
+      "all_commodity_gen_val_mo": 24772332796,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 21631893184,
+      "all_commodity_gen_val_mo": 21631893184,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 19380035290,
+      "all_commodity_gen_val_mo": 19380035290,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 23484640693,
+      "all_commodity_gen_val_mo": 23484640693,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 20513394342,
+      "all_commodity_gen_val_mo": 20513394342,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 21503699474,
+      "all_commodity_gen_val_mo": 21503699474,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 22150612870,
+      "all_commodity_gen_val_mo": 22150612870,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 18454799409,
+      "all_commodity_gen_val_mo": 18454799409,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 21314085465,
+      "all_commodity_gen_val_mo": 21314085465,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 24373197192,
+      "all_commodity_gen_val_mo": 24373197192,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 24797668735,
+      "all_commodity_gen_val_mo": 24797668735,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 21014355652,
+      "all_commodity_gen_val_mo": 21014355652,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 21165173723,
+      "all_commodity_gen_val_mo": 21165173723,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 20877927750,
+      "all_commodity_gen_val_mo": 20877927750,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 17105681286,
+      "all_commodity_gen_val_mo": 17105681286,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 19301431209,
+      "all_commodity_gen_val_mo": 19301431209,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 17998970652,
+      "all_commodity_gen_val_mo": 17998970652,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 18635552151,
+      "all_commodity_gen_val_mo": 18635552151,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 19560533911,
+      "all_commodity_gen_val_mo": 19560533911,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 18571739979,
+      "all_commodity_gen_val_mo": 18571739979,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 18916617950,
+      "all_commodity_gen_val_mo": 18916617950,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 20385057689,
+      "all_commodity_gen_val_mo": 20385057689,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 23824283835,
+      "all_commodity_gen_val_mo": 23824283835,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 21151353342,
+      "all_commodity_gen_val_mo": 21151353342,
+      "status": "passed"
+    },
+    {
+      "port_code": "3901",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 19832525485,
+      "all_commodity_gen_val_mo": 19832525485,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-01",
+      "sum_hs2_gen_val_mo": 5909826965,
+      "all_commodity_gen_val_mo": 5909826965,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-02",
+      "sum_hs2_gen_val_mo": 4243114146,
+      "all_commodity_gen_val_mo": 4243114146,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-03",
+      "sum_hs2_gen_val_mo": 5555916873,
+      "all_commodity_gen_val_mo": 5555916873,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-04",
+      "sum_hs2_gen_val_mo": 6128175900,
+      "all_commodity_gen_val_mo": 6128175900,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-05",
+      "sum_hs2_gen_val_mo": 5962100596,
+      "all_commodity_gen_val_mo": 5962100596,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-06",
+      "sum_hs2_gen_val_mo": 5629102364,
+      "all_commodity_gen_val_mo": 5629102364,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-07",
+      "sum_hs2_gen_val_mo": 6034494313,
+      "all_commodity_gen_val_mo": 6034494313,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-08",
+      "sum_hs2_gen_val_mo": 5731082778,
+      "all_commodity_gen_val_mo": 5731082778,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-09",
+      "sum_hs2_gen_val_mo": 4834483801,
+      "all_commodity_gen_val_mo": 4834483801,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-10",
+      "sum_hs2_gen_val_mo": 5151052695,
+      "all_commodity_gen_val_mo": 5151052695,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-11",
+      "sum_hs2_gen_val_mo": 4499822299,
+      "all_commodity_gen_val_mo": 4499822299,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2019-12",
+      "sum_hs2_gen_val_mo": 4790759571,
+      "all_commodity_gen_val_mo": 4790759571,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-01",
+      "sum_hs2_gen_val_mo": 5131320376,
+      "all_commodity_gen_val_mo": 5131320376,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-02",
+      "sum_hs2_gen_val_mo": 4276942253,
+      "all_commodity_gen_val_mo": 4276942253,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-03",
+      "sum_hs2_gen_val_mo": 4635701384,
+      "all_commodity_gen_val_mo": 4635701384,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-04",
+      "sum_hs2_gen_val_mo": 4327537807,
+      "all_commodity_gen_val_mo": 4327537807,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-05",
+      "sum_hs2_gen_val_mo": 3808591553,
+      "all_commodity_gen_val_mo": 3808591553,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-06",
+      "sum_hs2_gen_val_mo": 3683301927,
+      "all_commodity_gen_val_mo": 3683301927,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-07",
+      "sum_hs2_gen_val_mo": 4367798786,
+      "all_commodity_gen_val_mo": 4367798786,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-08",
+      "sum_hs2_gen_val_mo": 4203427940,
+      "all_commodity_gen_val_mo": 4203427940,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-09",
+      "sum_hs2_gen_val_mo": 4284789932,
+      "all_commodity_gen_val_mo": 4284789932,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-10",
+      "sum_hs2_gen_val_mo": 4676185769,
+      "all_commodity_gen_val_mo": 4676185769,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-11",
+      "sum_hs2_gen_val_mo": 4565299736,
+      "all_commodity_gen_val_mo": 4565299736,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2020-12",
+      "sum_hs2_gen_val_mo": 4465584953,
+      "all_commodity_gen_val_mo": 4465584953,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-01",
+      "sum_hs2_gen_val_mo": 4980117441,
+      "all_commodity_gen_val_mo": 4980117441,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-02",
+      "sum_hs2_gen_val_mo": 3585226025,
+      "all_commodity_gen_val_mo": 3585226025,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-03",
+      "sum_hs2_gen_val_mo": 5618139476,
+      "all_commodity_gen_val_mo": 5618139476,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-04",
+      "sum_hs2_gen_val_mo": 5762786159,
+      "all_commodity_gen_val_mo": 5762786159,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-05",
+      "sum_hs2_gen_val_mo": 6191141488,
+      "all_commodity_gen_val_mo": 6191141488,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-06",
+      "sum_hs2_gen_val_mo": 6430833847,
+      "all_commodity_gen_val_mo": 6430833847,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-07",
+      "sum_hs2_gen_val_mo": 6816645364,
+      "all_commodity_gen_val_mo": 6816645364,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-08",
+      "sum_hs2_gen_val_mo": 7120513268,
+      "all_commodity_gen_val_mo": 7120513268,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-09",
+      "sum_hs2_gen_val_mo": 7087883238,
+      "all_commodity_gen_val_mo": 7087883238,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-10",
+      "sum_hs2_gen_val_mo": 7142362709,
+      "all_commodity_gen_val_mo": 7142362709,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-11",
+      "sum_hs2_gen_val_mo": 7713781131,
+      "all_commodity_gen_val_mo": 7713781131,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2021-12",
+      "sum_hs2_gen_val_mo": 7264675125,
+      "all_commodity_gen_val_mo": 7264675125,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-01",
+      "sum_hs2_gen_val_mo": 8195854721,
+      "all_commodity_gen_val_mo": 8195854721,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-02",
+      "sum_hs2_gen_val_mo": 7810943087,
+      "all_commodity_gen_val_mo": 7810943087,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-03",
+      "sum_hs2_gen_val_mo": 8938220854,
+      "all_commodity_gen_val_mo": 8938220854,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-04",
+      "sum_hs2_gen_val_mo": 9051514448,
+      "all_commodity_gen_val_mo": 9051514448,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-05",
+      "sum_hs2_gen_val_mo": 9405872018,
+      "all_commodity_gen_val_mo": 9405872018,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-06",
+      "sum_hs2_gen_val_mo": 9654154112,
+      "all_commodity_gen_val_mo": 9654154112,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-07",
+      "sum_hs2_gen_val_mo": 9926828868,
+      "all_commodity_gen_val_mo": 9926828868,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-08",
+      "sum_hs2_gen_val_mo": 9650945314,
+      "all_commodity_gen_val_mo": 9650945314,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-09",
+      "sum_hs2_gen_val_mo": 9535003369,
+      "all_commodity_gen_val_mo": 9535003369,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-10",
+      "sum_hs2_gen_val_mo": 9983333778,
+      "all_commodity_gen_val_mo": 9983333778,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-11",
+      "sum_hs2_gen_val_mo": 9034826173,
+      "all_commodity_gen_val_mo": 9034826173,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2022-12",
+      "sum_hs2_gen_val_mo": 8425676595,
+      "all_commodity_gen_val_mo": 8425676595,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-01",
+      "sum_hs2_gen_val_mo": 9645513932,
+      "all_commodity_gen_val_mo": 9645513932,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-02",
+      "sum_hs2_gen_val_mo": 8008915102,
+      "all_commodity_gen_val_mo": 8008915102,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-03",
+      "sum_hs2_gen_val_mo": 9199042173,
+      "all_commodity_gen_val_mo": 9199042173,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-04",
+      "sum_hs2_gen_val_mo": 9198427853,
+      "all_commodity_gen_val_mo": 9198427853,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-05",
+      "sum_hs2_gen_val_mo": 8578392576,
+      "all_commodity_gen_val_mo": 8578392576,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-06",
+      "sum_hs2_gen_val_mo": 8624865482,
+      "all_commodity_gen_val_mo": 8624865482,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-07",
+      "sum_hs2_gen_val_mo": 8897192825,
+      "all_commodity_gen_val_mo": 8897192825,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-08",
+      "sum_hs2_gen_val_mo": 9044167700,
+      "all_commodity_gen_val_mo": 9044167700,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-09",
+      "sum_hs2_gen_val_mo": 8016081769,
+      "all_commodity_gen_val_mo": 8016081769,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-10",
+      "sum_hs2_gen_val_mo": 9006130200,
+      "all_commodity_gen_val_mo": 9006130200,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-11",
+      "sum_hs2_gen_val_mo": 7059099840,
+      "all_commodity_gen_val_mo": 7059099840,
+      "status": "passed"
+    },
+    {
+      "port_code": "5301",
+      "period": "2023-12",
+      "sum_hs2_gen_val_mo": 7585043608,
+      "all_commodity_gen_val_mo": 7585043608,
+      "status": "passed"
+    }
+  ],
+  "source_files": [
+    {
+      "port_code": "2704",
+      "year": "2019",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/2704/2019.json",
+      "sha256": "6e3119defd7a7d20a151b7582f492823a1259a465046f65edb5cce46213af356"
+    },
+    {
+      "port_code": "2704",
+      "year": "2020",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/2704/2020.json",
+      "sha256": "2476f60ddfb3ba387f69a59ba9a876fa730c765ec9f15f90274ecc9ff3be31f3"
+    },
+    {
+      "port_code": "2704",
+      "year": "2021",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/2704/2021.json",
+      "sha256": "f203bb5080c6e731b28ae9ca5e768a07f933242d80295bea2494f296d1db52ee"
+    },
+    {
+      "port_code": "2704",
+      "year": "2022",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/2704/2022.json",
+      "sha256": "ddfc5a62f883a336c817a1ccd8e8c339f909835c98849ce7c4438381c1a0b04e"
+    },
+    {
+      "port_code": "2704",
+      "year": "2023",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/2704/2023.json",
+      "sha256": "545fcf529c85db196e1ee381ac0a16daf057c1d8e11df397e1af00927786cbfa"
+    },
+    {
+      "port_code": "3901",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3901/2019.json",
+      "sha256": "1c715add8e8c214552028593198ff38e22900a5d83d9341789c85bf9f18957d5"
+    },
+    {
+      "port_code": "3901",
+      "year": "2020",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/3901/2020.json",
+      "sha256": "b9c40f67855e88c8967cd5d9742f8d30b53912d405f5bfa1b295b67ca09e6049"
+    },
+    {
+      "port_code": "3901",
+      "year": "2021",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/3901/2021.json",
+      "sha256": "70bf9b784c156e84dc05859b5236d9835db7cbdbe85f2c1833ff5bacf901c767"
+    },
+    {
+      "port_code": "3901",
+      "year": "2022",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/3901/2022.json",
+      "sha256": "319ce4c27fd21c13679f688b0d29bbb40b26a666e234e03fbd7f8d0a8efd0c06"
+    },
+    {
+      "port_code": "3901",
+      "year": "2023",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/3901/2023.json",
+      "sha256": "49063347c64e99a283fa4a5c458bd0b9f394657f45c37ab7d746080c8a3b2d8b"
+    },
+    {
+      "port_code": "1003",
+      "year": "2019",
+      "date_fields": "time",
+      "path": "data/raw/hs2_ranking_2019_2023/1003/2019.json",
+      "sha256": "0a3c3b728ae8d0582390bcf49dc09fce33dfb53fa100e4f1632ab15f1d9a0f73"
+    },
+    {
+      "port_code": "1003",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1003/2020.json",
+      "sha256": "dce183fcf049fc89df208e9af20e7a47612ba5d7a39b4a50ca9de702832d9182"
+    },
+    {
+      "port_code": "1003",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1003/2021.json",
+      "sha256": "7f2e69864c0491570bd7df3cce7fa2c7d68d3355eebab72889b5b39edc000633"
+    },
+    {
+      "port_code": "1003",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1003/2022.json",
+      "sha256": "6e6b7cc6d092a7a43f037b50119a95ba21d65af1df48b0450067b5e6a4c06970"
+    },
+    {
+      "port_code": "1003",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1003/2023.json",
+      "sha256": "05b787e5cab525d7b4403f6758c0e50dc08475be21cc37394f9406b92aafc4c2"
+    },
+    {
+      "port_code": "2304",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2304/2019.json",
+      "sha256": "3783be73458f2ff00080b5d8b6d8e30a5bc63d8135ac575b8f244355d91c9e8f"
+    },
+    {
+      "port_code": "2304",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2304/2020.json",
+      "sha256": "ad3d02e2f4893ccb11730cb9ac3234f52612400e864baa32d02af8c0b943762f"
+    },
+    {
+      "port_code": "2304",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2304/2021.json",
+      "sha256": "5421082a161971d5999c728edd2d11d9eb3f032b8365ff06c4fca208ed4d6132"
+    },
+    {
+      "port_code": "2304",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2304/2022.json",
+      "sha256": "a167664fea3b4479e220f953518ba43984574ce083a1af5d5423ca547656e2d4"
+    },
+    {
+      "port_code": "2304",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2304/2023.json",
+      "sha256": "0a6ccc673151d702ec49bba3f2e6ad7f85e09f9c638eae43377fa581ed8fd1f2"
+    },
+    {
+      "port_code": "1012",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1012/2019.json",
+      "sha256": "91957449bf376a65dcc4d498fd4188e215947fdde14a539f87643dde46fbc28e"
+    },
+    {
+      "port_code": "1012",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1012/2020.json",
+      "sha256": "e1353238558564ca06903a0a380efd3e726e63105981ab3226bf583718bc1fae"
+    },
+    {
+      "port_code": "1012",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1012/2021.json",
+      "sha256": "9d5dbc5f587b54e2b7fcb0e4315403c184b9b09c94452229ac4c7a0c6344658c"
+    },
+    {
+      "port_code": "1012",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1012/2022.json",
+      "sha256": "6abbc3c959177e97542e82d09481f30fba58b559f74557d0c081244c22edb187"
+    },
+    {
+      "port_code": "1012",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1012/2023.json",
+      "sha256": "1d818111f52284c446ced30b4678bee1b7075391d62405daf45ab3b9e9602db7"
+    },
+    {
+      "port_code": "1703",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1703/2019.json",
+      "sha256": "b46415e6737e9b8bd5466035d8b3ad5a84abd295b783f059ebe60ad76c37853b"
+    },
+    {
+      "port_code": "1703",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1703/2020.json",
+      "sha256": "f2fce909326a0d3ffed4e0c91b3f3f8c28e83297e8a81a19617cb99d20a7d8ed"
+    },
+    {
+      "port_code": "1703",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1703/2021.json",
+      "sha256": "b237228b9071ae40b63c2dfd655190420c450b58b366b89d06e57fb7b9ad544e"
+    },
+    {
+      "port_code": "1703",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1703/2022.json",
+      "sha256": "68a44fd74f518216bd5453912642186bc131ceb2e77d82bc005d755370c0cdc6"
+    },
+    {
+      "port_code": "1703",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1703/2023.json",
+      "sha256": "3d58fd927671d6b69a92465e7364fbc09ff09c303893257a81ef18bb8461fe70"
+    },
+    {
+      "port_code": "5301",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/5301/2019.json",
+      "sha256": "1580c8719aa5202f95527d39c78e366eb1613dfc45b63eb069d8577d7b49f8d3"
+    },
+    {
+      "port_code": "5301",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/5301/2020.json",
+      "sha256": "b60932e76821606c3bfd4188dff685aa2ab631b4907afa47c0fc4218277ff4d4"
+    },
+    {
+      "port_code": "5301",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/5301/2021.json",
+      "sha256": "7333d897cb8da33e44c3a2b6722b1810c1f54813a0427f88b084b986f1423053"
+    },
+    {
+      "port_code": "5301",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/5301/2022.json",
+      "sha256": "62904f8752f3847bb2a2ef47f050ad8e87f1efc8eb3801c060e46ccc64ab8c70"
+    },
+    {
+      "port_code": "5301",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/5301/2023.json",
+      "sha256": "df7b5eafc328661e2773e6b3e8a4e04c022c8f0f33a72f441ea3e77e988cce18"
+    },
+    {
+      "port_code": "2720",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2720/2019.json",
+      "sha256": "446decb92e05e294fa1ee3a526062817fa9ea928838a6477fd3352fde8eafe21"
+    },
+    {
+      "port_code": "2720",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2720/2020.json",
+      "sha256": "970164f02307125f72086813668ed52ede4b321966e323d6f722195bf44707d8"
+    },
+    {
+      "port_code": "2720",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2720/2021.json",
+      "sha256": "dc87924e956aa21e62b1fe2b1e6ce63e9ce883c91886c160171951d3e263be3a"
+    },
+    {
+      "port_code": "2720",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2720/2022.json",
+      "sha256": "6e96890fcc8e135e3621eb89f68289fa8712026050cca9a6151da5b579b0fd4d"
+    },
+    {
+      "port_code": "2720",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2720/2023.json",
+      "sha256": "50538b5e4622f51604f446bd3476f5126b5d8775087dcb05fd3802ce409ac29a"
+    },
+    {
+      "port_code": "2709",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2709/2019.json",
+      "sha256": "984c7050fd006cbdab9206fd40e2624a7336e469f5e44b3ce91daeead729485f"
+    },
+    {
+      "port_code": "2709",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2709/2020.json",
+      "sha256": "bfbf614deb81ee6409d808552352a5c30e5279f851c3116565d33a1e24f6dc88"
+    },
+    {
+      "port_code": "2709",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2709/2021.json",
+      "sha256": "5d6f1c8dbb3bc7009fa2aa64b888e5b3bff9a909f0f3a7ad9b5ea839ef0b6571"
+    },
+    {
+      "port_code": "2709",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2709/2022.json",
+      "sha256": "b5aa3e49c8a2c5bbd966211ded7d89c6a7c75e35e8ad990d0473dcf374b6b77f"
+    },
+    {
+      "port_code": "2709",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2709/2023.json",
+      "sha256": "f72369455dc62e4ffb7111815b18bf4fe461fa88eafd9557c6d508b7b598b75a"
+    },
+    {
+      "port_code": "3801",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3801/2019.json",
+      "sha256": "c36551fcf337c6cd98a4282196ab91949db855a6bb553acaa34e5bcc60774f5c"
+    },
+    {
+      "port_code": "3801",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3801/2020.json",
+      "sha256": "065454768b3b35a9c49a69ba508c9a29dbe67c6bf64a58554314235b7b383ab0"
+    },
+    {
+      "port_code": "3801",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3801/2021.json",
+      "sha256": "bcb354d894cb7f21571a718ea4355693d24a2f020c94435dc13fcbfb79a713ba"
+    },
+    {
+      "port_code": "3801",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3801/2022.json",
+      "sha256": "e2cd8c8a1865830d619aa3295b9d95d64e404832fde73f6c96b21dee46365f44"
+    },
+    {
+      "port_code": "3801",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3801/2023.json",
+      "sha256": "515ff6f90c03fdbff0554e63aa188777cd81ed05290356815ff4c82613ac9452"
+    },
+    {
+      "port_code": "2002",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2002/2019.json",
+      "sha256": "052ecfd338a05a955cbc7bb8897be94ea815e9d275444a1dcf3a5160b7e884f5"
+    },
+    {
+      "port_code": "2002",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2002/2020.json",
+      "sha256": "4487f1fc2e46ea3e2dcd6c3107a0351cc2e0c5794234161e41d9c7061d2a0790"
+    },
+    {
+      "port_code": "2002",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2002/2021.json",
+      "sha256": "1de9fce0e858e75b93d35fa08ee3c044cd5ac95b4df42cfc42f6050636b2619e"
+    },
+    {
+      "port_code": "2002",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2002/2022.json",
+      "sha256": "c0e348af8049013d732c826e17f0c9cf00546f77ae6174ecabf4d8ee9e167062"
+    },
+    {
+      "port_code": "2002",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/2002/2023.json",
+      "sha256": "15efb58bded65492eea92de05bd2d4c59619176243d9a218de5cf844788d1381"
+    },
+    {
+      "port_code": "1601",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1601/2019.json",
+      "sha256": "2ae2b5519b915bf0bb67bd3ee7a870a27fa32e4fabe57b7c116656103c45339b"
+    },
+    {
+      "port_code": "1601",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1601/2020.json",
+      "sha256": "878bd90c60c36bb8edcd0d77d12f57862342c02c20633407e5a04e3b54999b70"
+    },
+    {
+      "port_code": "1601",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1601/2021.json",
+      "sha256": "9ffecc5000e61b31648fbae521a6dd7d69de33493218007396028a986f81d37d"
+    },
+    {
+      "port_code": "1601",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1601/2022.json",
+      "sha256": "8fe75f319c8eb443824df4c329c24273a7924833cc97f72883c3cbdaf579569d"
+    },
+    {
+      "port_code": "1601",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1601/2023.json",
+      "sha256": "0315f11e76303506f35f91dc19f4b713f239d37547c3dae49fe5d38f1a9bd275"
+    },
+    {
+      "port_code": "3802",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3802/2019.json",
+      "sha256": "22dd993abe71f1314e3a18d871d09363377547a5c1da88b0c0320dba49f06b70"
+    },
+    {
+      "port_code": "3802",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3802/2020.json",
+      "sha256": "0fe57edd4683df2b3b23fd3b18cc9983bc0a55e7c667f32d975721dfaaa12c76"
+    },
+    {
+      "port_code": "3802",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3802/2021.json",
+      "sha256": "9ec3cad87e38394ad3e80fbb17c7cb68c6e3b597e90a0247d70d96b98a867733"
+    },
+    {
+      "port_code": "3802",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3802/2022.json",
+      "sha256": "3d0203a8192b3537f49d2f665cba82913cbc87d5e3687fa8fd6791f57e6d5da8"
+    },
+    {
+      "port_code": "3802",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/3802/2023.json",
+      "sha256": "fa3ecd24286739c6e3ac76c433135eca1c19633e4c8d6f79bf0c67afb37cbb31"
+    },
+    {
+      "port_code": "1401",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1401/2019.json",
+      "sha256": "66ed64f37e1624270429a9726835f7f4406dad0913e045da148e5a709100302b"
+    },
+    {
+      "port_code": "1401",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1401/2020.json",
+      "sha256": "152c23cf9a3de92a543ca70cbe225a1aa6748fa8b22f3735330fa67271292763"
+    },
+    {
+      "port_code": "1401",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1401/2021.json",
+      "sha256": "28df83252906e03e8f03110bba5259f24f7912faa9109511252669dea00e4149"
+    },
+    {
+      "port_code": "1401",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1401/2022.json",
+      "sha256": "d14456dd0b7c7024ac5708ae2d52a30f39c8131cf4129ca2fdabeedd887a6bbe"
+    },
+    {
+      "port_code": "1401",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1401/2023.json",
+      "sha256": "fd6bbb7840d6dedd45d761aec6b05529bb3578c83fa0a3e287f9d56302853e2c"
+    },
+    {
+      "port_code": "1303",
+      "year": "2019",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1303/2019.json",
+      "sha256": "bed793c5b5e63d6fbf27a3fcf01666bbcb903ecf3945e2dc6c8988e79ee5ab08"
+    },
+    {
+      "port_code": "1303",
+      "year": "2020",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1303/2020.json",
+      "sha256": "d3d924027da9dbd2651ef7b677e4131b252f34827e75ab9f0b8a31638aa91d8d"
+    },
+    {
+      "port_code": "1303",
+      "year": "2021",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1303/2021.json",
+      "sha256": "344e4d649549ba6b96121c5944e6ca33d03173f0f5cda6d875c596eaea7e8ab2"
+    },
+    {
+      "port_code": "1303",
+      "year": "2022",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1303/2022.json",
+      "sha256": "571cfeb11fa8eec47a9d7acad7cf0d573f9359f79419a241e757ebd50c11ede4"
+    },
+    {
+      "port_code": "1303",
+      "year": "2023",
+      "date_fields": "YEAR,MONTH",
+      "path": "data/raw/hs2_ranking_2019_2023/1303/2023.json",
+      "sha256": "9591758b906d30d19205ff4d5a056f629343f183d754bd547e115e08ea4a72c4"
+    }
+  ],
+  "baseline_source_files": [
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-01.json",
+      "sha256": "cce1e20534068eae69a0d0c8589aea7d5597af38408670292888b1b3047d0ae7"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-02.json",
+      "sha256": "f07d589bc904392b469511983ed212e0f8158f3356b3f2d00a0d85c6255b2337"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-03.json",
+      "sha256": "52e5732d3175feefbac7ff8e690d0723962cc9a5dd93ab2ab38f247ae342d4cc"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-04.json",
+      "sha256": "aaa96f8b8576f7f42b3d1aebc41dd3c55cf5c8d190ac9017579c76d016abe123"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-05.json",
+      "sha256": "0afd22cf9b9e6e0860f1ab00a063b1389e1db3f66782929645785114ec1adf92"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-06.json",
+      "sha256": "0a40f50c195fbe9dd086da633abe1befbde51643fbde5147de0331d975ade41c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-07.json",
+      "sha256": "6c787b809def8347a005712ecc079ede945eb4273573e475e71bd45783b0048b"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-08.json",
+      "sha256": "535ae15f26a899de5aa680f58c45aec4988357b90b3679350b695ccbdde36fc7"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-09.json",
+      "sha256": "552d7d5471ed1115b5a4518679da8c8bc0d1d5454a0bc3bafbf15aa5fdaa9a37"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-10.json",
+      "sha256": "d42a89baf26ed0969618b495c81e7f93a29cd3b3a80f025de380d0e4d892fd66"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-11.json",
+      "sha256": "d9f1ad8d13c399be04b753dd55b269d3495a412e70b09eb3a453cf3bc585b2d8"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2019-12.json",
+      "sha256": "db45714494605689cc4dd4905a5c26daa826251d494d66c91042c9721b52dda3"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-01.json",
+      "sha256": "730721cb3ad9af3b85d28f1e8cad0e7edd4e49fadcea94e64d2e19fe7b396073"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-02.json",
+      "sha256": "3f91275dbe4e1dab6ce4a6ba7f6926e00457d00e55333c47efe470137917847b"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-03.json",
+      "sha256": "e9002cf26d8961ff9c7f50d209f69887a8eb1a332f21f5a0f0e2ce5b9ead631d"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-04.json",
+      "sha256": "bf44e9a6fc2820dfb41f479db9cb5ad5a4fd79b0d76de5e3982322db3fe1a786"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-05.json",
+      "sha256": "0a28ffcf2d19854e3495efd08339e5083844f956d49a288867f8e4aa089d7f2c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-06.json",
+      "sha256": "2c8a6fbd7d755db2a7d0019c6f3ad887c15b00784aacda2bb1a682e7743ccee9"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-07.json",
+      "sha256": "3c3a840ce216c93a55e65692d1a138dec287a28b4bfeb779c35964f899a178fc"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-08.json",
+      "sha256": "34b89818c013de6e109cdf1cb166d5c275c8316136faa3b87f38c15d58aa1f75"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-09.json",
+      "sha256": "76baf915cd0d422cd593efb90ac09d5a62cc6d340881744aac1ffd7444d14390"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-10.json",
+      "sha256": "dac0627d284f1cd30f5a442d508e1cac5feb7ca89e06ff4adf470a3a58f3c82e"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-11.json",
+      "sha256": "760fce6846cc86bf438f60ac989f8daae5a3de49ca00b7a95767c3acbf6f77c0"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2020-12.json",
+      "sha256": "8482f7d7f790e3d821b05a2bfe66843f7acab7ec75b6659cf85d3790ff84962a"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-01.json",
+      "sha256": "94b260bcdd992206973743fb147d156ff66ba356389ade74cf22adb9733ab779"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-02.json",
+      "sha256": "274d094ca360bd6f2f8acc0dcfdf1f3eb11ab0dbfc8dc4224c4f3b66c89aeefe"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-03.json",
+      "sha256": "3ae9d59474d1c7dd3ecbf82e77ae0bc0cc17ede4131f5c852f4ee60017b43994"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-04.json",
+      "sha256": "7100c17563ea11872fdbeb236b1d0156b01b6da6353f7764f0e18189307ef5a9"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-05.json",
+      "sha256": "56284d3a7cc9f182990f6d6870968beed7eee3523f63c69eb8466a92da06892c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-06.json",
+      "sha256": "ec960e9c4234a4e52b03354ba8db92d6ff87e9d64bb8cb71733383e06bf1bf1e"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-07.json",
+      "sha256": "114918955af5a2b125ef48f55e6058c9f7a5e97f370c81a7b4286a1cb0323c73"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-08.json",
+      "sha256": "a3f648fd756538b7b8aad90a2061ef17409b97e36605f91d3131a0d5ef05bb8e"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-09.json",
+      "sha256": "f669758718daa0c98a53ab9a8a1c75f9319e6563470fcf864d07a28f9a21e68e"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-10.json",
+      "sha256": "4557dcf2096197d1c7f2baceac2b07bd06928eeb5afb5298f983ab980950064a"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-11.json",
+      "sha256": "9def1bc183ec902810d28a9f59a4801aaf55b24fb2d5192c5b0572e216ec8e9c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2021-12.json",
+      "sha256": "b77c4c8f3f828c973433566ab05d5e44f390b77026131c83077ddf78919c40c8"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-01.json",
+      "sha256": "21e6e88da89a7b2f70ee0a9a1775e0ca5319d7a08c871b84e2267c31fb95baba"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-02.json",
+      "sha256": "4e8aaea13b857f280ef2bda4f40b286b46a8ff5933fe474fd672d3e692c5b779"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-03.json",
+      "sha256": "d8f3dc900a4bc6833f12f294d637a530f6c2d9f171a2a1a3f301e642e1c63cab"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-04.json",
+      "sha256": "0d0134b747f3e25c5e9a3c06b053372805551889731aec3e252cfcf682c09cb2"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-05.json",
+      "sha256": "c9e437f943ce779cb21529865ce577a7b1931e4e0613ffba749295e01e5705e5"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-06.json",
+      "sha256": "f6b9012417449b8e4215f210f3b3f22dea618b074ec0aacd02333533cfd1f5ab"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-07.json",
+      "sha256": "ea7e929ca0fea09f8d0615bc3310736829c74085b138d2d30b4fcd285e2b37a1"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-08.json",
+      "sha256": "18572ac80346aa9b4db34fc92f167b1dd14f1d4c939dec301f163da2653e6239"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-09.json",
+      "sha256": "daae7b29f7d2c9abcc914a45728d8b3f5a3b2ec4538811fb12eb46ad73284430"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-10.json",
+      "sha256": "647e595168e72d79d0b6cb2609c642fb94e81728516e2056ddddb0d9f83ef165"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-11.json",
+      "sha256": "ba1665db1d9430ff78b9f6f2819993a1279c0fc370208145a066766380cfc115"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2022-12.json",
+      "sha256": "6d0c2b8f94bcbcc1682cc114b43b6fafe3a4a5717192e69107afaa8c99f9234c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-01.json",
+      "sha256": "faeb991f789e1af36a48c541ca3f3fbb56b621e4049554cc28dfb53d98dea0a6"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-02.json",
+      "sha256": "db9d1d42ea8ab1bfa341df852d1f06d809807239459e9aa6e6728ea29a2655df"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-03.json",
+      "sha256": "766942118772113d98874a6490faeca4434d52f8248eacd7bbdb9f840114749d"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-04.json",
+      "sha256": "4b1b3f83718a4d74b56d1221d112f2f5685f540a42119e6b6c9742d47991be57"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-05.json",
+      "sha256": "a3a0600c6617b7d853b621a07db00d6dccbc7515f4f699bbd954dde3a4e72f56"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-06.json",
+      "sha256": "551ac90aa0d3fa3f3fb3fa7d0a235aa98f1ca34f5fb5b44efb48eb7d7ea87efa"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-07.json",
+      "sha256": "891b2ce9800503b22f2a8a10fcedbaddc61bb0ea912624778289cda829ae02ab"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-08.json",
+      "sha256": "ff2f5819afce96f76a70fd08ad102e4244d3bf7e01eeaa8b6dfa2deafc84ecb5"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-09.json",
+      "sha256": "396ff348309a426eb745c1f53079e94c4a9b8f54930be1df782f76bc1bc101cc"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-10.json",
+      "sha256": "ebce331e0dc6f0f2f00d6467037ec09589b2d695e8bb780a55676392b58ec28b"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-11.json",
+      "sha256": "dfa6e44539003c738404b3f5cbf446b3a4a50ca347ca972abd4f2e38c4daca8c"
+    },
+    {
+      "path": "data/raw/port_ranking_2019_2023/2023-12.json",
+      "sha256": "f9cf8ce1dd6860e73f457a08050410faea55fcaefb01d6518304fa890c29c28b"
+    }
+  ],
+  "selected_ports_sha256": "d7924b347264028e85cf411db5642edabeee62c43882d0a27b5b482c71162fda"
+}
