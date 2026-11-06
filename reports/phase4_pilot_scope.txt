@@ -1,0 +1,12 @@
+﻿Phase 4.3 status: DEFERRED
+
+Required coverage:
+3-6 months, 2-3 ports, 3-5 HS2 groups, selected countries.
+
+Current verified MVP fixture:
+2019-01, port 2704, 20 HS2 groups, 15 countries, 259 rows.
+
+Decision:
+Use existing local JSON/CSV for pipeline testing.
+Do not call the API during this testing stage.
+Complete representative coverage validation after the one-time full extraction.
