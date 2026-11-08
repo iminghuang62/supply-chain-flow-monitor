@@ -1,20 +1,78 @@
-# Passwords and API keys
+# Environment variables and credentials (only the blank template is shared).
 .env
 .env.*
 !.env.example
+credentials
+credentials.*
+credentials/
+secrets
+secrets.*
+secrets/
+api_key
+api_key.*
+api_keys
+api_keys.*
+*.pem
+*.key
+*.p12
+.my.cnf
+.mylogin.cnf
+.aws/
+.streamlit/secrets.toml
 
-# Python environments and caches
+# Python environments, caches, and generated build files.
 .venv/
+venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+.ipynb_checkpoints/
+*.egg-info/
+build/
+dist/
+.coverage
+htmlcov/
+*.log
 
-# Local data and database files
-data/raw/**
-data/processed/**
-*.ibd
+# Local databases and dumps. Keep schema and migration .sql files shareable.
+*.db
+*.db-*
 *.sqlite
+*.sqlite-*
 *.sqlite3
+*.sqlite3-*
+*.ibd
+*.ibdata*
+*.dump
+*.sql.gz
+/database/local/
+/database/dumps/
 
-# System temporary files
+# Extracts and processed output are local by default.
+# Only these reviewed, small fixtures are allowlisted.
+/data/raw/*
+!/data/raw/README.md
+!/data/raw/sample_raw_response.json
+/data/processed/*
+!/data/processed/README.md
+!/data/processed/sample_clean_records.csv
+
+# Generated reports belong under reports/generated/.
+/reports/generated/
+
+# Existing tracked root samples remain archived; these rules ignore new files
+# at those paths. The current sampler writes under data/*/mvp_v1/ instead.
+/sample_raw_response.json
+/sample_clean_records.csv
+/sample_metrics.json
+
+# Identical legacy script whose filename ends with a space.
+/census_sample_test.py[ ]
+
+# OS files and temporary Office files.
 .DS_Store
 Thumbs.db
+~$*
