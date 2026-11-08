@@ -72,6 +72,16 @@ data directory and Unix socket, disables network listeners, and never reads
 `.env` or touches the project database. See [database instructions](../database/README.md)
 for regression coverage and the separate, manually applied upgrade procedure.
 
+`test_database_pilot.py` includes offline manifest/tamper checks and opt-in
+isolated MySQL tests for staging-to-fact loading, full batch rollback after
+writes, preservation of earlier committed batches, precision, NULL versus
+zero, UTC conversion, same-run lineage, conflicting existing facts, unchanged
+reloads and migration 002. It uses a restricted SELECT/INSERT/UPDATE test user.
+When the local ignored Phase 4 cache is available, it also loads the actual
+2,234-record pilot into a disposable database and compares every fact key and
+measure to the reviewed inputs. That real-cache test is skipped when those
+local files are absent; synthetic transaction tests remain available.
+
 `smoke_test.py` is a separate manual setup check that connects to local MySQL:
 
 ```bash

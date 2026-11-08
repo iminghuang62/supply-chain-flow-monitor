@@ -341,7 +341,7 @@ CONSTRAINT chk_runs_timestamps CHECK (finished_at IS NULL OR finished_at >= star
 | `retrieved_at` | `DATETIME(6)` | 否 | 無；必須提供 | 來源擷取時間（UTC） |
 | `source_last_update` | `VARCHAR(64)` | 是 | 未明訂（可空欄位為 NULL） | 來源 LAST_UPDATE 原始文字；保留 0，不強制轉日期 |
 | `payload_sha256` | `CHAR(64)` | 否 | 無；必須提供 | 原始回應內容 SHA-256 |
-| `response_size_bytes` | `BIGINT UNSIGNED` | 否 | 無；必須提供 | 原始回應大小（bytes） |
+| `response_size_bytes` | `BIGINT UNSIGNED` | 是 | 未明訂（可空欄位為 NULL） | 原始 HTTP 回應大小（bytes）；未量測時為 NULL，不以儲存的 JSON 檔案大小或 0 代替 |
 | `http_status` | `SMALLINT UNSIGNED` | 否 | 無；必須提供 | HTTP 狀態碼 100–599 |
 | `raw_row_count` | `BIGINT UNSIGNED` | 否 | 無；必須提供 | 原始資料列數，不含標題列 |
 
@@ -561,14 +561,14 @@ CONSTRAINT fk_rejected_source FOREIGN KEY (source_file_id) REFERENCES source_fil
 - `port_commodity_monthly` 由有效貿易觀測按港口、HS2、月份彙總，與 `trade_flows` 沒有直接外鍵。缺少國家組合不補零。各重量觀測數為 0 時總重必須為 NULL；大於 0 時總重必須非 NULL，已報告零值仍算有效觀測。三種重量皆由 CHECK 約束驗證。
 - `flow_forecasts.summary_id` 連到目標月份彙總；要對尚無實際金額的未來月份預測，目前 NOT NULL 的彙總金額設計需要先協議調整，不能為了建目標列而填入假零。本次僅記錄此待決事項，未修改 SQL。
 - `data_quality_results.source_file_id` 可為 NULL，用於整次執行的檢查；若有來源檔案，複合外鍵 (source_file_id, run_id) 強制它屬於相同執行。source_files 的 uq_source_id_run 提供對應唯一鍵。
-- `source_files` 記錄來源 LAST_UPDATE；`trade_flows` 透過 source_file_id 保留來源。CSV 的 quality_flags 應轉為品質檢查結果；CSV scope_version／scope_sha256 對應執行紀錄。尚未實作載入程式。
+- `pipeline/load_pilot.py` 已實作 Phase 4 的 manifest 驗證及 staging → dimensions → trade_flows 載入。`source_files` 記錄來源 LAST_UPDATE；`trade_flows` 透過 source_file_id 保留來源。CSV 的 quality_flags 及來源更新 token 記錄於品質檢查結果；scope_version／scope_sha256 寫入執行紀錄。HTTP response_size_bytes 未量測時為 NULL，儲存檔案 bytes 另記錄於載入稽核。
 - `flow_anomalies` 每筆預測至多一筆評分。CHECK 強制 high 的 residual > 0、low 的 residual < 0；normal 可有未超過模型門檻的非零 residual。Phase 9 程式仍須計算 actual_value_snapshot - predicted_value，並依模型版本的分數與門檻決定是否異常。
-- staging 若後續使用，是暫存／操作用途，不算第 13 張永久概念表。
+- `stage_trade_flows` 是 Phase 4 的操作暫存表，保留每次 run/source 的已驗證列；不算第 13 張永久概念表。透過 (source_file_id, run_id) 參照 source_files，供 staging → dimensions → trade_flows 載入及稽核使用。
 
 
 ### 目前驗證紀錄
 
-以 MySQL Community Server 8.4.11 的獨立暫存實例驗證全新建表與舊版遷移；測試涵蓋 NULL／零重量、執行與來源一致性、異常方向、非 UTC 連線下的預設時間、既有資料保留及原有唯一鍵／外鍵／JSON 約束。執行方式見 database/README.md；未改動使用者現有資料庫。ER 圖與正規化說明仍需另行完成。
+Phase 3 以 MySQL Community Server 8.4.11 的獨立暫存實例驗證全新建表與舊版遷移；測試涵蓋 NULL／零重量、執行與來源一致性、異常方向、非 UTC 連線下的預設時間、既有資料保留及原有唯一鍵／外鍵／JSON 約束，當時未改動使用者資料庫。Phase 4.4 的 loader、整批 rollback、既有值衝突及真實 pilot 均通過獨立暫存實例測試；使用者完成本機 schema 建立後，已成功載入 2,234 筆唯一 trade_flows，四種 measure 與檔案完全一致。詳細紀錄見 reports/phase4_load_verification.md；執行方式見 database/README.md。ER 圖與正規化說明仍需另行完成。
 
 
 ### Existing databases

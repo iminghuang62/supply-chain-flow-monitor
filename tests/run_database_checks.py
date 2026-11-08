@@ -62,7 +62,7 @@ def main():
                 raise RuntimeError("Disposable MySQL did not become ready.")
             environment = dict(os.environ, SCFM_TEST_MYSQL_SOCKET=str(socket), SCFM_TEST_MYSQL_ISOLATED="1")
             result = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests",
-                                     "-p", "test_database_schema.py", "-v"], cwd=ROOT, env=environment)
+                                     "-p", "test_database*.py", "-v"], cwd=ROOT, env=environment)
             return result.returncode
         except (OSError, subprocess.SubprocessError, RuntimeError) as error:
             print(f"Database test setup failed: {error}", file=sys.stderr)

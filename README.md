@@ -1,8 +1,9 @@
 # Supply Chain Flow Monitor
 
 Project scaffold and validated monthly extractor for Census international
-trade flows within the frozen MVP scope. Database loading, analytics, and
-dashboard implementation are future work.
+trade flows within the frozen MVP scope, with a tested Phase 4 pilot MySQL
+loader. Full-dataset loading, analytics, and dashboard implementation remain
+future work.
 
 For a teammate setting up their own computer, follow
 [the detailed teammate setup guide](TEAMMATE_SETUP.md). The team is deferring
@@ -30,7 +31,8 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Document all Census value/weight measures, units, periods, and separate mode-specific weights.
 - [x] Enforce frozen scope in monthly API requests and validate all returned records before saving.
 - [x] Verify that current required data are public/free and required third-party software is free/open source.
-- [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records; MySQL loading pending).
+- [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records).
+- [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts; full pilot reload comparison pending).
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 ## Project layout
@@ -520,8 +522,9 @@ The first batch is January 2019, port `2704`, all 20 selected HS2 groups and
 15 countries. This batch returned **259 valid rows**. The completed Phase 4.3
 pilot covers nine month-port batches and **2,234 unique records**; see the
 [verification report](reports/phase4_extraction_verification.md) for the exact
-pilot commands, validation results and file hashes. MySQL pilot loading and
-database rerun checks are still pending before the full extraction.
+pilot commands, validation results and file hashes. Phase 4.4 also completed
+the [local MySQL pilot load](reports/phase4_load_verification.md). Detailed
+reconciliation and database rerun checks remain before the full extraction.
 
 To explicitly start or resume the full historical extraction when ready:
 
@@ -547,7 +550,14 @@ Validated raw JSON and request/checksum metadata go under
 `data/processed/mvp_v1/YYYY-MM/`. Those extracts are ignored. A rerun verifies
 and reuses matching raw caches, then regenerates processed CSVs. An incomplete
 or mismatched cache stops the run for review; it is not silently trusted.
-These files are extraction outputs; they are not yet loaded into MySQL.
+For Phase 4 pilot loading, follow
+[the database instructions](database/README.md#phase-4-pilot-loading). The loader
+uses these saved files and the reviewed nine-batch manifest; it makes no API
+calls. Schema setup is a separate administrator step. Preview with:
+
+```bash
+python -m pipeline.load_pilot
+```
 
 Each execution writes a private-key-free run report under
 `reports/generated/mvp_extraction/`. It records observed rows, no-data batches,

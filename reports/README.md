@@ -19,9 +19,17 @@ the verified cached 259-record batch. Phase 4.3 extracted or reused all nine
 batches, totaling 2,234 validated unique records; see
 [phase4_extraction_verification.md](phase4_extraction_verification.md) and
 [phase4_extraction_results.json](phase4_extraction_results.json) for counts,
-profiles, request metadata and file hashes. MySQL loading, reconciliation and
-database rerun checks remain pending before Phase 5's full extraction.
+profiles, request metadata and file hashes. MySQL loading is complete as recorded
+below; detailed reconciliation and the full pilot's database rerun checks remain
+pending before Phase 5's full extraction.
 The generated cache is not included in a Git clone.
+
+[phase4_load_verification.md](phase4_load_verification.md) records the Phase 4.4
+loader, rollback and real-pilot tests in disposable MySQL, plus the current
+successful local load. [phase4_load_results.json](phase4_load_results.json)
+records both successful load runs and local counts: 2,234 unique facts, 2,493
+retained staging rows and 10 source records. Detailed reconciliation and the
+entire pilot's database reload comparison remain Phase 4.5/4.6 work.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

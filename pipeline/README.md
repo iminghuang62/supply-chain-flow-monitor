@@ -129,7 +129,11 @@ completion. The January 2019 Los Angeles batch has 259 rows. Phase 4.3 completed
 the nine-batch pilot with 2,234 unique records; see the
 [extraction verification](../reports/phase4_extraction_verification.md) for
 results and exact scoped rerun commands. The full historical run is pending.
-Database loading remains future work.
+The Phase 4 pilot loader is available; local execution requires schema setup
+as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
+Preview without database access using `python -m pipeline.load_pilot`, then
+explicitly load with `--execute --limit 1` or `--execute` for the nine batches.
+The loader uses saved inputs only and never downloads Census data.
 
 The root sample now wraps the same bounded extractor for January 2025,
 port `2704`, HS2 `84`, and the 15 frozen countries:

@@ -2,7 +2,8 @@ Phase 4 representative pilot plan
 
 Phase 4.2 status: COMPLETE (scope and batch planning only)
 Phase 4.3 status: COMPLETE (nine batches; 2,234 unique validated records)
-MySQL loading, reconciliation and rerun checks: PENDING
+Phase 4.4 status: COMPLETE (2,234 unique facts loaded into local MySQL)
+Phase 4.5 reconciliation and Phase 4.6 project-database rerun checks: PENDING
 
 Frozen scope:
 Use config/frozen_scope_v1.json and config/frozen_scope_v1.sha256 unchanged.
@@ -59,20 +60,26 @@ cache separately or retrieve that exact batch using the existing extractor.
 The historical 65-record January 2025 sample stays archival evidence.
 
 Execution order for the remaining Phase 4 work:
-1. Develop and test the loader with the cached 2019-01 / 2704 batch.
-2. Reuse the nine validated batches and load accepted records through staging
-   into the agreed Phase 3 dimensions and trade facts, including integrity
-   fixes, source references, UTC timestamps and a transaction per batch.
-3. Reconcile source, excluded, rejected, staging and fact counts; explain
+1. Reconcile source, excluded, rejected, staging and fact counts; explain
    failures and no-data responses without treating failed requests as empty.
-4. Reload the same files. Verify unchanged fact keys and measure values with
+2. Reload the same nine files. Verify unchanged fact keys and measure values with
    no duplicates; audit records may increase.
-5. Record quality, loading, rerun results, basic measurements and rough
+3. Record quality, loading, rerun results, basic measurements and rough
    full-run estimates in one short pilot report.
 
 Complete the nine-batch pilot before starting Phase 5's full extraction.
 Phase 4.2 records the plan; Phase 4.3 records the validated extraction outputs.
 Neither completes MySQL loading, reconciliation or database rerun checks.
+
+Phase 4.4 implementation and load evidence:
+reports/phase4_load_verification.md
+reports/phase4_load_results.json
+The loader passed 60 offline tests (four database classes skipped) and 32
+isolated MySQL checks, including all 2,234 real pilot records. After the user
+created the agreed local schema, run 1 inserted 259 facts; run 2 processed
+all nine batches, inserted 1,975 and kept 259 unchanged. All 2,234 joined fact
+keys and four measures match the reviewed files. Staging retains 2,493 rows
+and source_files contains 10 records across these two successful runs.
 
 Limits and completion evidence:
 At most 300 possible records per batch and 2,700 across the pilot, not an
