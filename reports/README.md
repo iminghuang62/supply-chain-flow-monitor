@@ -4,6 +4,13 @@ Keep small, reviewed reports here. `sample_metrics.json` is a copy of the
 existing Census sample's recorded measurements. Its latency and response size
 describe that original run and will vary on later requests.
 
+Phase 4.1 is recorded in [phase4_sample_verification.md](phase4_sample_verification.md)
+and [phase4_sample_checksums.csv](phase4_sample_checksums.csv). Reproduce the
+offline verification and ignored archive with
+`python -m pipeline.verify_original_sample`. The original CSV's historical
+Windows hash differs from its committed Git bytes only by CRLF/LF line endings;
+the verification report documents both hashes without altering the sample.
+
 Put generated exports and large artifacts in `generated/`, which is ignored.
 
 `public_free_resources.md` records public/free data access, all pinned package
