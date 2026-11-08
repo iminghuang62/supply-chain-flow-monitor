@@ -1,12 +1,77 @@
-﻿Phase 4.3 status: DEFERRED
+Phase 4 representative pilot plan
 
-Required coverage:
-3-6 months, 2-3 ports, 3-5 HS2 groups, selected countries.
+Phase 4.2 status: COMPLETE (scope and batch planning only)
+Phase 4.3 status: PARTIAL (one cached batch; eight pending extraction)
+MySQL loading, reconciliation and rerun checks: PENDING
 
-Current verified MVP fixture:
-2019-01, port 2704, 20 HS2 groups, 15 countries, 259 rows.
+Frozen scope:
+Use config/frozen_scope_v1.json and config/frozen_scope_v1.sha256 unchanged.
+Scope version: v1
+SHA-256: 5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7
+Check with: python -m pipeline.freeze_scope --check
 
-Decision:
-Use existing local JSON/CSV for pipeline testing.
-Do not call the API during this testing stage.
-Complete representative coverage validation after the one-time full extraction.
+Pilot selection:
+Months: 2019-01, 2020-04, 2025-12
+Ports: 2704 (Los Angeles), 1012 (JFK Airport), 2304 (Laredo)
+Commodities: All 20 frozen HS2 groups
+Countries: All 15 frozen countries
+
+Selection rationale:
+The months cover the MVP start, a disruption period and the MVP end.
+The ports cover sea, air and land gateways. Keeping all selected commodities
+and countries reuses the production request structure. These varied cases
+test pipeline behavior; they do not establish statistical representativeness.
+
+Batch structure:
+One month and one port per batch, including all selected commodities and
+countries. Total: 3 months x 3 ports = 9 batches before retries.
+Use SUMMARY_LVL=DET and COMM_LVL=HS2 with explicit frozen country/HS2 filters.
+
+Batch list and availability at planning completion:
+Batch | Month   | Port | Source status
+1     | 2019-01 | 2704 | Cached; 259 records verified
+2     | 2019-01 | 1012 | Pending extraction
+3     | 2019-01 | 2304 | Pending extraction
+4     | 2020-04 | 2704 | Pending extraction
+5     | 2020-04 | 1012 | Pending extraction
+6     | 2020-04 | 2304 | Pending extraction
+7     | 2025-12 | 2704 | Pending extraction
+8     | 2025-12 | 1012 | Pending extraction
+9     | 2025-12 | 2304 | Pending extraction
+
+Starting files for loader development:
+data/raw/mvp_v1/2019-01/2704_all_hs2.json
+data/raw/mvp_v1/2019-01/2704_all_hs2.meta.json
+data/processed/mvp_v1/2019-01/2704_all_hs2.csv
+The cached payload matches its scope, request and SHA-256 metadata. Its 259
+parsed records match the processed CSV. These generated files are ignored by
+Git; do not assume they are included in a teammate's clone. Share the verified
+cache separately or retrieve that exact batch using the existing extractor.
+The historical 65-record January 2025 sample stays archival evidence.
+
+Execution order for the remaining Phase 4 work:
+1. Develop and test the loader with the cached 2019-01 / 2704 batch.
+2. Retrieve the remaining eight batches using pipeline.extract_mvp, with exact
+   month/port selectors. Reuse verified caches to avoid unnecessary API calls.
+3. Validate all nine batch outcomes and load accepted records through staging
+   into the agreed Phase 3 dimensions and trade facts, including integrity
+   fixes, source references, UTC timestamps and a transaction per batch.
+4. Reconcile source, excluded, rejected, staging and fact counts; explain
+   failures and no-data responses without treating failed requests as empty.
+5. Reload the same files. Verify unchanged fact keys and measure values with
+   no duplicates; audit records may increase.
+6. Record quality, loading, rerun results, basic measurements and rough
+   full-run estimates in one short pilot report.
+
+Complete the nine-batch pilot before starting Phase 5's full extraction.
+Phase 4.2 completion records the plan; it does not complete these later steps.
+No additional API requests or database loads were performed to finalize 4.2.
+
+Limits and completion evidence:
+At most 300 possible records per batch and 2,700 across the pilot, not an
+expected observed count. Actual records may be fewer. Do not invent absent
+combinations or turn missing measures into reported zeros.
+Phase 4 is complete when all nine outcomes are explained, valid facts are
+loaded, counts reconcile and a duplicate-free reload is demonstrated.
+This replaces the old decision to defer broader coverage until after the
+full extraction; broader pilot coverage remains required before Phase 5.

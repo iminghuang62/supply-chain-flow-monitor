@@ -13,6 +13,13 @@ the verification report documents both hashes without altering the sample.
 
 Put generated exports and large artifacts in `generated/`, which is ignored.
 
+Phase 4.2's agreed scope and nine-batch request list are in
+[phase4_pilot_scope.txt](phase4_pilot_scope.txt). Begin loader development with
+the verified cached 259-record batch, then complete the remaining eight batches
+and the end-to-end pilot before Phase 5's full extraction. Scope planning is
+complete; broader extraction, MySQL loading, reconciliation and rerun checks
+remain separate work. The generated cache is not included in a Git clone.
+
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.
 
