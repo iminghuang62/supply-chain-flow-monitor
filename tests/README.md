@@ -58,6 +58,20 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 This pattern excludes the manually invoked MySQL smoke test.
 
+`test_mysql_connection.py` checks UTC connection initialization and timestamp
+conversion offline. Database schema regressions are opt-in; their classes
+are skipped in the ordinary offline run. To test fresh CREATE scripts and an
+upgrade of the original Phase 3 schema in a disposable MySQL 8.4 instance:
+
+```bash
+python tests/run_database_checks.py --mysqld /usr/local/mysql/bin/mysqld
+```
+
+Adjust the binary path for your installation. The runner uses its own temporary
+data directory and Unix socket, disables network listeners, and never reads
+`.env` or touches the project database. See [database instructions](../database/README.md)
+for regression coverage and the separate, manually applied upgrade procedure.
+
 `smoke_test.py` is a separate manual setup check that connects to local MySQL:
 
 ```bash

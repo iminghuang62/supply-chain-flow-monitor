@@ -20,7 +20,7 @@ CREATE TABLE trade_flows (
     vessel_shipping_weight_kg DECIMAL(20, 0) NULL,
     air_shipping_weight_kg DECIMAL(20, 0) NULL,
     containerized_vessel_shipping_weight_kg DECIMAL(20, 0) NULL,
-    loaded_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    loaded_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     CONSTRAINT uq_trade_business_key UNIQUE (port_id, country_id, commodity_id, period_id),
     CONSTRAINT fk_trade_port FOREIGN KEY (port_id) REFERENCES ports (port_id),
     CONSTRAINT fk_trade_country FOREIGN KEY (country_id) REFERENCES countries (country_id),

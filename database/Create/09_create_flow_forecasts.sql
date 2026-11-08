@@ -17,7 +17,7 @@ CREATE TABLE flow_forecasts (
     predicted_value DECIMAL(24, 2) NOT NULL,
     prediction_lower_bound DECIMAL(24, 2) NULL,
     prediction_upper_bound DECIMAL(24, 2) NULL,
-    scored_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    scored_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     CONSTRAINT uq_forecast_summary_model UNIQUE (summary_id, model_version),
     CONSTRAINT fk_forecast_summary FOREIGN KEY (summary_id) REFERENCES port_commodity_monthly (summary_id),
     CONSTRAINT chk_forecast_bound_pair CHECK (

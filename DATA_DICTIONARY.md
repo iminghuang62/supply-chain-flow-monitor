@@ -225,7 +225,7 @@ The identifier rows are this project's handling policy, not numeric-unit claims.
 
 本節以隨附的 `database/Create/01_...sql` 至 `12_...sql` 為依據；不是對使用者目前資料庫的完整反向驗證。若 SQL 曾手動修改，請以實際 `SHOW CREATE TABLE` 再核對。
 
-所有表使用 InnoDB、utf8mb4；時間欄位採 UTC 慣例，DATETIME 本身不會強制時區。除自動遞增欄位外，無明確 DEFAULT 的 NOT NULL 欄位由載入程式提供。NULL 與 0 不同；可空且無明確 DEFAULT 的欄位省略時為 NULL。所有外鍵未指定級聯，採預設限制行為。
+所有表使用 InnoDB、utf8mb4；自動時間欄位使用 (UTC_TIMESTAMP(6)) 預設值。DATETIME 本身不儲存時區；載入連線使用 pipeline.mysql_connection.connect_project_database() 設為 UTC，外部時間用 mysql_utc() 轉換後寫入。除自動遞增欄位外，無明確 DEFAULT 的 NOT NULL 欄位由載入程式提供。NULL 與 0 不同；可空且無明確 DEFAULT 的欄位省略時為 NULL。所有外鍵未指定級聯，採預設限制行為。
 
 凍結範圍：2019-01 至 2025-12、15 港口、20 HS2、恰好 15 國家。SHA-256：`5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7`。維度成員與年份範圍仍須由載入程式依凍結設定驗證，DDL 不會自動限制到這份名單。
 
@@ -314,7 +314,7 @@ CONSTRAINT uq_time_year_month UNIQUE (report_year, report_month),
 | `pipeline_name` | `VARCHAR(100)` | 否 | 無；必須提供 | 管線名稱 |
 | `scope_version` | `VARCHAR(30)` | 否 | 無；必須提供 | 執行使用的凍結範圍版本 |
 | `scope_sha256` | `CHAR(64)` | 否 | 無；必須提供 | 凍結範圍 SHA-256；載入前比對設定，不重新計算或改寫設定 |
-| `started_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 執行開始時間（UTC） |
+| `started_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 執行開始時間（UTC） |
 | `finished_at` | `DATETIME(6)` | 是 | 未明訂（可空欄位為 NULL） | 執行結束時間（UTC）；執行中可空 |
 | `status` | `ENUM('running', 'success', 'failed')` | 否 | 'running' | 狀態；合法值見型別 |
 | `error_message` | `TEXT` | 是 | 未明訂（可空欄位為 NULL） | 執行失敗原因 |
@@ -350,6 +350,8 @@ CONSTRAINT chk_runs_timestamps CHECK (finished_at IS NULL OR finished_at >= star
 ```sql
 PRIMARY KEY (source_file_id),
 CONSTRAINT uq_source_run_path UNIQUE (run_id, file_path),
+    -- Explicit unique parent key for the quality-result composite foreign key.
+    CONSTRAINT uq_source_id_run UNIQUE (source_file_id, run_id),
     CONSTRAINT fk_source_run FOREIGN KEY (run_id) REFERENCES pipeline_runs (run_id),
     CONSTRAINT chk_source_http_status CHECK (http_status BETWEEN 100 AND 599)
 ```
@@ -371,7 +373,7 @@ CONSTRAINT uq_source_run_path UNIQUE (run_id, file_path),
 | `vessel_shipping_weight_kg` | `DECIMAL(20, 0)` | 是 | 未明訂（可空欄位為 NULL） | 船運毛重（整數 kg）；未知為 NULL |
 | `air_shipping_weight_kg` | `DECIMAL(20, 0)` | 是 | 未明訂（可空欄位為 NULL） | 空運毛重（整數 kg）；未知為 NULL |
 | `containerized_vessel_shipping_weight_kg` | `DECIMAL(20, 0)` | 是 | 未明訂（可空欄位為 NULL） | 貨櫃船運毛重（整數 kg）；與船運重疊，未知為 NULL |
-| `loaded_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 載入時間（UTC） |
+| `loaded_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 載入時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
@@ -408,7 +410,7 @@ CONSTRAINT uq_trade_business_key UNIQUE (port_id, country_id, commodity_id, peri
 | `vessel_weight_observed_count` | `TINYINT UNSIGNED` | 否 | 無；必須提供 | 船運重量非 NULL 的國家數；零值也算觀測 |
 | `air_weight_observed_count` | `TINYINT UNSIGNED` | 否 | 無；必須提供 | 空運重量非 NULL 的國家數；零值也算觀測 |
 | `container_weight_observed_count` | `TINYINT UNSIGNED` | 否 | 無；必須提供 | 貨櫃重量非 NULL 的國家數；零值也算觀測 |
-| `refreshed_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 彙總更新時間（UTC） |
+| `refreshed_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 彙總更新時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
@@ -427,6 +429,18 @@ CONSTRAINT uq_monthly_business_key UNIQUE (port_id, commodity_id, period_id),
         vessel_weight_observed_count <= observed_country_count
         AND air_weight_observed_count <= observed_country_count
         AND container_weight_observed_count <= observed_country_count
+    ),
+    CONSTRAINT chk_monthly_vessel_observation CHECK (
+        (vessel_weight_observed_count = 0 AND total_vessel_shipping_weight_kg IS NULL)
+        OR (vessel_weight_observed_count > 0 AND total_vessel_shipping_weight_kg IS NOT NULL)
+    ),
+    CONSTRAINT chk_monthly_air_observation CHECK (
+        (air_weight_observed_count = 0 AND total_air_shipping_weight_kg IS NULL)
+        OR (air_weight_observed_count > 0 AND total_air_shipping_weight_kg IS NOT NULL)
+    ),
+    CONSTRAINT chk_monthly_container_observation CHECK (
+        (container_weight_observed_count = 0 AND total_containerized_vessel_shipping_weight_kg IS NULL)
+        OR (container_weight_observed_count > 0 AND total_containerized_vessel_shipping_weight_kg IS NOT NULL)
     )
 ```
 
@@ -443,7 +457,7 @@ CONSTRAINT uq_monthly_business_key UNIQUE (port_id, commodity_id, period_id),
 | `predicted_value` | `DECIMAL(24, 2)` | 否 | 無；必須提供 | 月度一般進口金額預測（USD，兩位小數） |
 | `prediction_lower_bound` | `DECIMAL(24, 2)` | 是 | 未明訂（可空欄位為 NULL） | 預測區間下界（USD，兩位小數） |
 | `prediction_upper_bound` | `DECIMAL(24, 2)` | 是 | 未明訂（可空欄位為 NULL） | 預測區間上界（USD，兩位小數） |
-| `scored_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 預測／異常評分時間（UTC） |
+| `scored_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 預測／異常評分時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
@@ -472,7 +486,7 @@ CONSTRAINT uq_forecast_summary_model UNIQUE (summary_id, model_version),
 | `anomaly_score` | `DOUBLE` | 否 | 無；必須提供 | 異常分數；定義及尺度由模型版本說明，DDL 未限制正負 |
 | `direction` | `ENUM('high', 'low', 'normal')` | 否 | 無；必須提供 | high／low／normal；方向判定由模型規則定義 |
 | `is_anomaly` | `BOOLEAN` | 否 | 無；必須提供 | 是否異常（0 或 1） |
-| `scored_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 預測／異常評分時間（UTC） |
+| `scored_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 預測／異常評分時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
@@ -485,6 +499,12 @@ CONSTRAINT uq_anomaly_forecast UNIQUE (forecast_id),
     CONSTRAINT chk_anomaly_direction CHECK (
         (is_anomaly = 0 AND direction = 'normal')
         OR (is_anomaly = 1 AND direction IN ('high', 'low'))
+    ),
+    -- A normal observation may have a nonzero residual below the model threshold.
+    CONSTRAINT chk_anomaly_residual_direction CHECK (
+        direction = 'normal'
+        OR (direction = 'high' AND residual > 0)
+        OR (direction = 'low' AND residual < 0)
     )
 ```
 
@@ -502,14 +522,16 @@ CONSTRAINT uq_anomaly_forecast UNIQUE (forecast_id),
 | `status` | `ENUM('pass', 'warning', 'fail')` | 否 | 無；必須提供 | 狀態；合法值見型別 |
 | `affected_rows` | `BIGINT UNSIGNED` | 否 | 0 | 受影響列數 |
 | `details` | `TEXT` | 是 | 未明訂（可空欄位為 NULL） | 檢查細節 |
-| `checked_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 檢查時間（UTC） |
+| `checked_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 檢查時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
 ```sql
 PRIMARY KEY (quality_result_id),
 CONSTRAINT fk_quality_run FOREIGN KEY (run_id) REFERENCES pipeline_runs (run_id),
-    CONSTRAINT fk_quality_source FOREIGN KEY (source_file_id) REFERENCES source_files (source_file_id)
+    -- NULL source_file_id still permits checks covering an entire valid run.
+    CONSTRAINT fk_quality_source_run FOREIGN KEY (source_file_id, run_id)
+        REFERENCES source_files (source_file_id, run_id)
 ```
 
 
@@ -523,7 +545,7 @@ CONSTRAINT fk_quality_run FOREIGN KEY (run_id) REFERENCES pipeline_runs (run_id)
 | `source_file_id` | `BIGINT UNSIGNED` | 否 | 無；必須提供 | 來源檔案識別碼 |
 | `raw_record` | `JSON` | 否 | 無；必須提供 | 被拒收資料的原始 JSON |
 | `rejection_reason` | `TEXT` | 否 | 無；必須提供 | 拒收原因 |
-| `rejected_at` | `DATETIME(6)` | 否 | CURRENT_TIMESTAMP(6) | 拒收時間（UTC） |
+| `rejected_at` | `DATETIME(6)` | 否 | (UTC_TIMESTAMP(6)) | 拒收時間（UTC） |
 
 約束（逐字取自建表 SQL）：
 
@@ -536,14 +558,19 @@ CONSTRAINT fk_rejected_source FOREIGN KEY (source_file_id) REFERENCES source_fil
 ### 載入與彙總契約
 
 - `trade_flows` 的一列是月度彙總觀測，不是逐筆進口交易。以四個維度 ID 的組合防止重複。
-- `port_commodity_monthly` 由有效貿易觀測按港口、HS2、月份彙總，與 `trade_flows` 沒有直接外鍵。缺少國家組合不補零；重量全缺時保留 NULL，並記錄各重量的有效國家數。
+- `port_commodity_monthly` 由有效貿易觀測按港口、HS2、月份彙總，與 `trade_flows` 沒有直接外鍵。缺少國家組合不補零。各重量觀測數為 0 時總重必須為 NULL；大於 0 時總重必須非 NULL，已報告零值仍算有效觀測。三種重量皆由 CHECK 約束驗證。
 - `flow_forecasts.summary_id` 連到目標月份彙總；要對尚無實際金額的未來月份預測，目前 NOT NULL 的彙總金額設計需要先協議調整，不能為了建目標列而填入假零。本次僅記錄此待決事項，未修改 SQL。
-- `data_quality_results.source_file_id` 可為 NULL，用於整次執行的檢查；若有來源檔案，程式須確認它屬於相同 run_id，現有兩個獨立外鍵不會驗證這一點。
+- `data_quality_results.source_file_id` 可為 NULL，用於整次執行的檢查；若有來源檔案，複合外鍵 (source_file_id, run_id) 強制它屬於相同執行。source_files 的 uq_source_id_run 提供對應唯一鍵。
 - `source_files` 記錄來源 LAST_UPDATE；`trade_flows` 透過 source_file_id 保留來源。CSV 的 quality_flags 應轉為品質檢查結果；CSV scope_version／scope_sha256 對應執行紀錄。尚未實作載入程式。
-- `flow_anomalies` 每筆預測至多一筆評分；residual 與方向的一致性須由程式驗證。
+- `flow_anomalies` 每筆預測至多一筆評分。CHECK 強制 high 的 residual > 0、low 的 residual < 0；normal 可有未超過模型門檻的非零 residual。Phase 9 程式仍須計算 actual_value_snapshot - predicted_value，並依模型版本的分數與門檻決定是否異常。
 - staging 若後續使用，是暫存／操作用途，不算第 13 張永久概念表。
 
 
 ### 目前驗證紀錄
 
-使用者回傳的約束數量與本版 12 張表設計一致。已觀察月份 13 被 `chk_time_month` 拒絕（3819），重複年月被 `uq_time_year_month` 拒絕（1062）。其餘外鍵、JSON、預測／異常與彙總邊界測試尚未回傳結果；不宣稱 Phase 3 全部驗證完成。ER 圖與正規化說明另行完成。
+以 MySQL Community Server 8.4.11 的獨立暫存實例驗證全新建表與舊版遷移；測試涵蓋 NULL／零重量、執行與來源一致性、異常方向、非 UTC 連線下的預設時間、既有資料保留及原有唯一鍵／外鍵／JSON 約束。執行方式見 database/README.md；未改動使用者現有資料庫。ER 圖與正規化說明仍需另行完成。
+
+
+### Existing databases
+
+Use `database/Migrations/001_phase3_preflight.sql` to check an original Phase 3 database before applying `001_phase3_integrity.sql` once. Fresh databases use the corrected CREATE files only. The migration preserves stored values; it does not reinterpret historical timestamp zones. See [database setup and upgrade instructions](database/README.md).

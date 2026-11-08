@@ -17,7 +17,9 @@ CREATE TABLE data_quality_results (
     status ENUM('pass', 'warning', 'fail') NOT NULL,
     affected_rows BIGINT UNSIGNED NOT NULL DEFAULT 0,
     details TEXT NULL,
-    checked_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    checked_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     CONSTRAINT fk_quality_run FOREIGN KEY (run_id) REFERENCES pipeline_runs (run_id),
-    CONSTRAINT fk_quality_source FOREIGN KEY (source_file_id) REFERENCES source_files (source_file_id)
+    -- NULL source_file_id still permits checks covering an entire valid run.
+    CONSTRAINT fk_quality_source_run FOREIGN KEY (source_file_id, run_id)
+        REFERENCES source_files (source_file_id, run_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

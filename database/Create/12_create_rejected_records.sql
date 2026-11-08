@@ -14,6 +14,6 @@ CREATE TABLE rejected_records (
     source_file_id BIGINT UNSIGNED NOT NULL,
     raw_record JSON NOT NULL,
     rejection_reason TEXT NOT NULL,
-    rejected_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    rejected_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     CONSTRAINT fk_rejected_source FOREIGN KEY (source_file_id) REFERENCES source_files (source_file_id)
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

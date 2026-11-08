@@ -24,7 +24,7 @@ CREATE TABLE port_commodity_monthly (
     vessel_weight_observed_count TINYINT UNSIGNED NOT NULL,
     air_weight_observed_count TINYINT UNSIGNED NOT NULL,
     container_weight_observed_count TINYINT UNSIGNED NOT NULL,
-    refreshed_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    refreshed_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     CONSTRAINT uq_monthly_business_key UNIQUE (port_id, commodity_id, period_id),
     CONSTRAINT fk_monthly_port FOREIGN KEY (port_id) REFERENCES ports (port_id),
     CONSTRAINT fk_monthly_commodity FOREIGN KEY (commodity_id) REFERENCES commodities (commodity_id),
@@ -38,5 +38,17 @@ CREATE TABLE port_commodity_monthly (
         vessel_weight_observed_count <= observed_country_count
         AND air_weight_observed_count <= observed_country_count
         AND container_weight_observed_count <= observed_country_count
+    ),
+    CONSTRAINT chk_monthly_vessel_observation CHECK (
+        (vessel_weight_observed_count = 0 AND total_vessel_shipping_weight_kg IS NULL)
+        OR (vessel_weight_observed_count > 0 AND total_vessel_shipping_weight_kg IS NOT NULL)
+    ),
+    CONSTRAINT chk_monthly_air_observation CHECK (
+        (air_weight_observed_count = 0 AND total_air_shipping_weight_kg IS NULL)
+        OR (air_weight_observed_count > 0 AND total_air_shipping_weight_kg IS NOT NULL)
+    ),
+    CONSTRAINT chk_monthly_container_observation CHECK (
+        (container_weight_observed_count = 0 AND total_containerized_vessel_shipping_weight_kg IS NULL)
+        OR (container_weight_observed_count > 0 AND total_containerized_vessel_shipping_weight_kg IS NOT NULL)
     )
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;

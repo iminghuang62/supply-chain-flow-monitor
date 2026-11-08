@@ -14,7 +14,7 @@ CREATE TABLE pipeline_runs (
     pipeline_name VARCHAR(100) NOT NULL,
     scope_version VARCHAR(30) NOT NULL,
     scope_sha256 CHAR(64) NOT NULL,
-    started_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    started_at DATETIME(6) NOT NULL DEFAULT (UTC_TIMESTAMP(6)),
     finished_at DATETIME(6) NULL,
     status ENUM('running', 'success', 'failed') NOT NULL DEFAULT 'running',
     error_message TEXT NULL,
