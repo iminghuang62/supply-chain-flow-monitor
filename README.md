@@ -30,7 +30,8 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Document all Census value/weight measures, units, periods, and separate mode-specific weights.
 - [x] Enforce frozen scope in monthly API requests and validate all returned records before saving.
 - [x] Verify that current required data are public/free and required third-party software is free/open source.
-- [ ] Execute and review the complete 2019–2025 monthly extraction (one live pilot batch verified).
+- [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records; MySQL loading pending).
+- [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 ## Project layout
 
@@ -516,8 +517,13 @@ python -m pipeline.extract_mvp --execute --limit 1
 ```
 
 The first batch is January 2019, port `2704`, all 20 selected HS2 groups and
-15 countries. The verified pilot returned **259 valid rows**. To explicitly
-start or resume the full historical extraction:
+15 countries. This batch returned **259 valid rows**. The completed Phase 4.3
+pilot covers nine month-port batches and **2,234 unique records**; see the
+[verification report](reports/phase4_extraction_verification.md) for the exact
+pilot commands, validation results and file hashes. MySQL pilot loading and
+database rerun checks are still pending before the full extraction.
+
+To explicitly start or resume the full historical extraction when ready:
 
 ```bash
 python -m pipeline.extract_mvp --execute

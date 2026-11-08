@@ -1,0 +1,795 @@
+{
+  "phase": "4.3",
+  "status": "complete",
+  "verified_at_utc": "2026-11-08T06:36:23.184427+00:00",
+  "extractor_commit": "39fe7c7b1591500be33ae866056c5ac6dd011647",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "selected_hs2_codes": [
+    "84",
+    "85",
+    "87",
+    "30",
+    "27",
+    "71",
+    "90",
+    "98",
+    "39",
+    "94",
+    "29",
+    "61",
+    "73",
+    "95",
+    "62",
+    "40",
+    "64",
+    "22",
+    "72",
+    "76"
+  ],
+  "selected_country_codes": [
+    "5700",
+    "2010",
+    "1220",
+    "4280",
+    "5880",
+    "5520",
+    "5330",
+    "4419",
+    "4190",
+    "5830",
+    "5800",
+    "4759",
+    "5490",
+    "4120",
+    "5570"
+  ],
+  "monthly_measures": {
+    "GEN_VAL_MO": "USD",
+    "VES_WGT_MO": "kg",
+    "AIR_WGT_MO": "kg",
+    "CNT_WGT_MO": "kg"
+  },
+  "batch_count": 9,
+  "cached_batches": 1,
+  "downloaded_batches": 8,
+  "total_raw_rows": 2234,
+  "total_clean_rows": 2234,
+  "duplicate_business_keys": 0,
+  "excluded_rows": 0,
+  "rejected_rows": 0,
+  "quality_flagged_rows": 0,
+  "quality_flags": {},
+  "measure_profiles": {
+    "general_import_value_usd": {
+      "missing": 0,
+      "reported_zero": 204,
+      "positive": 2030
+    },
+    "vessel_shipping_weight_kg": {
+      "missing": 0,
+      "reported_zero": 1470,
+      "positive": 764
+    },
+    "air_shipping_weight_kg": {
+      "missing": 0,
+      "reported_zero": 1329,
+      "positive": 905
+    },
+    "containerized_vessel_shipping_weight_kg": {
+      "missing": 0,
+      "reported_zero": 1479,
+      "positive": 755
+    }
+  },
+  "http_response_bytes": null,
+  "http_request_latency_seconds": null,
+  "http_attempt_count": null,
+  "measurement_note": "File sizes are saved-file bytes, not original HTTP response sizes. HTTP latency and attempt counts were not instrumented.",
+  "full_mvp_complete": false,
+  "mysql_loaded": false,
+  "batches": [
+    {
+      "period": "2019-01",
+      "port_code": "2704",
+      "http_status": 200,
+      "source": "cache",
+      "raw_rows": 259,
+      "clean_rows": 259,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2019",
+        "MONTH": "01",
+        "PORT": "2704",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-10-26T06:10:00.484886+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063444514884Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2019-01/2704_all_hs2.json",
+          "sha256": "7f720a8d76a3ad1d6d4b1b32206f13172deba5ac6512bd8222849597f3031154",
+          "file_bytes": 76751
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2019-01/2704_all_hs2.meta.json",
+          "sha256": "4a6e1a83de7689464d4086e6df1115ee43a63335b09f79beb72c96fd6d1da57a",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2019-01/2704_all_hs2.csv",
+          "sha256": "80d5d67d82d5dc53f4e0a884759a77b4bc3d98782b98d58c57fee00d0dfe6067",
+          "file_bytes": 55575
+        }
+      }
+    },
+    {
+      "period": "2019-01",
+      "port_code": "1012",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 254,
+      "clean_rows": 254,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2019",
+        "MONTH": "01",
+        "PORT": "1012",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:45.264464+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063444522988Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2019-01/1012_all_hs2.json",
+          "sha256": "69e9accd1cb15b53d6212f0001efb492ef61b6a24b2b18a257b441e1260e68e0",
+          "file_bytes": 77475
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2019-01/1012_all_hs2.meta.json",
+          "sha256": "5ce868b2c03d213ce6fa1fd8ce41694112bc27c74a045691d1531726e968847a",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2019-01/1012_all_hs2.csv",
+          "sha256": "210b0b1525fb1a3adcf5ddebb19268af469471c0c68451b3da8fa5981224b2c6",
+          "file_bytes": 56694
+        }
+      }
+    },
+    {
+      "period": "2019-01",
+      "port_code": "2304",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 170,
+      "clean_rows": 170,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2019",
+        "MONTH": "01",
+        "PORT": "2304",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:45.589746+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063445270763Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2019-01/2304_all_hs2.json",
+          "sha256": "334da9bbbbd87b786ed578226094adf0198f50be42a7af7b7d83e70a65190c88",
+          "file_bytes": 48175
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2019-01/2304_all_hs2.meta.json",
+          "sha256": "68db022a7d48466618dcb6e82717445d7f33e767c5e8f98af22c0526336ce073",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2019-01/2304_all_hs2.csv",
+          "sha256": "bdf38803e0fe7c4081bd6089ac7fdf8898bd9b037c5615f626eca0b9c48005d9",
+          "file_bytes": 34242
+        }
+      }
+    },
+    {
+      "period": "2020-04",
+      "port_code": "2704",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 275,
+      "clean_rows": 275,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2020",
+        "MONTH": "04",
+        "PORT": "2704",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:45.915721+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063445593881Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2020-04/2704_all_hs2.json",
+          "sha256": "64b0a2722d64d48158ce2373b3ec7c550660c3f440cb2401807d940b27d08e68",
+          "file_bytes": 81013
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2020-04/2704_all_hs2.meta.json",
+          "sha256": "a3a06621e5f58ad5fffaec957a15e25f515dd1f94ff9a5e07e93c5d5d44ac3f2",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2020-04/2704_all_hs2.csv",
+          "sha256": "d5641e1195b8f3c222a774d0137bb6b98b53e1fb13078cd7e858cdfba460368d",
+          "file_bytes": 58527
+        }
+      }
+    },
+    {
+      "period": "2020-04",
+      "port_code": "1012",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 273,
+      "clean_rows": 273,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2020",
+        "MONTH": "04",
+        "PORT": "1012",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:46.286807+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063445920493Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2020-04/1012_all_hs2.json",
+          "sha256": "d4ef614831e93275a7f345b71e53a046a29c47237e607b14f06bf74af69b2453",
+          "file_bytes": 82485
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2020-04/1012_all_hs2.meta.json",
+          "sha256": "67db4b2e81f25d286304d8faffae87fc2cda0eccbc29b73d48726ab6da6a607f",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2020-04/1012_all_hs2.csv",
+          "sha256": "4318a9f09baec9d3c6eff3ec2fe0b0e39f6d66dcde7be04b9a07b9568277adba",
+          "file_bytes": 60155
+        }
+      }
+    },
+    {
+      "period": "2020-04",
+      "port_code": "2304",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 198,
+      "clean_rows": 198,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2020",
+        "MONTH": "04",
+        "PORT": "2304",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:46.755710+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063446291636Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2020-04/2304_all_hs2.json",
+          "sha256": "d05bf3c5be3b4bc6e8dc41e8875ece547dd08174ea15a89760c5784ea5bf079f",
+          "file_bytes": 55333
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2020-04/2304_all_hs2.meta.json",
+          "sha256": "27fd2402e58983bde198e1a87cc90785abccb54296889a0ba0236f541372c199",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2020-04/2304_all_hs2.csv",
+          "sha256": "c27a7f13a45e45c4766df80f4203f318f464bbb1e8a86713b53cc101d164bee9",
+          "file_bytes": 39100
+        }
+      }
+    },
+    {
+      "period": "2025-12",
+      "port_code": "2704",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 289,
+      "clean_rows": 289,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2025",
+        "MONTH": "12",
+        "PORT": "2704",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:47.270638+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063446763730Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2025-12/2704_all_hs2.json",
+          "sha256": "a65136da89b060b23bfad109d36e1046cc0643339d4836d46c44678b57c7aa61",
+          "file_bytes": 85023
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2025-12/2704_all_hs2.meta.json",
+          "sha256": "05749b7ef1c916fa0ac1e9155f83c677638871abccf6aed19c54da6981999e37",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2025-12/2704_all_hs2.csv",
+          "sha256": "0f55a88c859284bc911b8c38ce32fd2c4195aae4a4db5afa26e67cc87106cbd9",
+          "file_bytes": 61393
+        }
+      }
+    },
+    {
+      "period": "2025-12",
+      "port_code": "1012",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 286,
+      "clean_rows": 286,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2025",
+        "MONTH": "12",
+        "PORT": "1012",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:47.783694+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063447275963Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2025-12/1012_all_hs2.json",
+          "sha256": "90c30f56d370cf2211abf97c4be35cfff73968038b406f96f2b22d1c90d33c09",
+          "file_bytes": 86281
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2025-12/1012_all_hs2.meta.json",
+          "sha256": "a59dd7d69bab42e0518ae6b343739cc8963cfd4c0b0bb5e540769b0879f2aaf0",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2025-12/1012_all_hs2.csv",
+          "sha256": "2e06a1e75507dc73f9bd0609b80da327b6315d273902eb22a622e81373398443",
+          "file_bytes": 62890
+        }
+      }
+    },
+    {
+      "period": "2025-12",
+      "port_code": "2304",
+      "http_status": 200,
+      "source": "download",
+      "raw_rows": 230,
+      "clean_rows": 230,
+      "excluded_rows": 0,
+      "rejected_rows": 0,
+      "quality_flagged_rows": 0,
+      "quality_flags": {},
+      "request": {
+        "get": "PORT,PORT_NAME,CTY_CODE,CTY_NAME,I_COMMODITY,I_COMMODITY_LDESC,GEN_VAL_MO,VES_WGT_MO,AIR_WGT_MO,CNT_WGT_MO,LAST_UPDATE",
+        "YEAR": "2025",
+        "MONTH": "12",
+        "PORT": "2304",
+        "I_COMMODITY": [
+          "84",
+          "85",
+          "87",
+          "30",
+          "27",
+          "71",
+          "90",
+          "98",
+          "39",
+          "94",
+          "29",
+          "61",
+          "73",
+          "95",
+          "62",
+          "40",
+          "64",
+          "22",
+          "72",
+          "76"
+        ],
+        "CTY_CODE": [
+          "5700",
+          "2010",
+          "1220",
+          "4280",
+          "5880",
+          "5520",
+          "5330",
+          "4419",
+          "4190",
+          "5830",
+          "5800",
+          "4759",
+          "5490",
+          "4120",
+          "5570"
+        ],
+        "COMM_LVL": "HS2",
+        "SUMMARY_LVL": "DET"
+      },
+      "retrieved_at_utc": "2026-11-08T06:34:48.190186+00:00",
+      "execution_report": "reports/generated/mvp_extraction/run_20261108T063447788248Z.json",
+      "files": {
+        "raw_json": {
+          "path": "data/raw/mvp_v1/2025-12/2304_all_hs2.json",
+          "sha256": "3d7186a615405f5e54f8fe5e4ba405ef991e515ed4845338dcc9896b19616778",
+          "file_bytes": 64064
+        },
+        "metadata_json": {
+          "path": "data/raw/mvp_v1/2025-12/2304_all_hs2.meta.json",
+          "sha256": "3cc659d84cd5590e24205525d73e97caf10bc692232f0dfc43949aa73154d51d",
+          "file_bytes": 1178
+        },
+        "processed_csv": {
+          "path": "data/processed/mvp_v1/2025-12/2304_all_hs2.csv",
+          "sha256": "ac0a99b745a26defb2d5a04c657ac795a5956156e674bdd10d7f3a5ffebd121e",
+          "file_bytes": 45227
+        }
+      }
+    }
+  ]
+}

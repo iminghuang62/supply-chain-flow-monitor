@@ -1,7 +1,7 @@
 Phase 4 representative pilot plan
 
 Phase 4.2 status: COMPLETE (scope and batch planning only)
-Phase 4.3 status: PARTIAL (one cached batch; eight pending extraction)
+Phase 4.3 status: COMPLETE (nine batches; 2,234 unique validated records)
 MySQL loading, reconciliation and rerun checks: PENDING
 
 Frozen scope:
@@ -27,17 +27,26 @@ One month and one port per batch, including all selected commodities and
 countries. Total: 3 months x 3 ports = 9 batches before retries.
 Use SUMMARY_LVL=DET and COMM_LVL=HS2 with explicit frozen country/HS2 filters.
 
-Batch list and availability at planning completion:
+Batch list and availability at Phase 4.3 completion:
 Batch | Month   | Port | Source status
-1     | 2019-01 | 2704 | Cached; 259 records verified
-2     | 2019-01 | 1012 | Pending extraction
-3     | 2019-01 | 2304 | Pending extraction
-4     | 2020-04 | 2704 | Pending extraction
-5     | 2020-04 | 1012 | Pending extraction
-6     | 2020-04 | 2304 | Pending extraction
-7     | 2025-12 | 2704 | Pending extraction
-8     | 2025-12 | 1012 | Pending extraction
-9     | 2025-12 | 2304 | Pending extraction
+1     | 2019-01 | 2704 | Cache reused; 259 records verified
+2     | 2019-01 | 1012 | Downloaded; 254 records verified
+3     | 2019-01 | 2304 | Downloaded; 170 records verified
+4     | 2020-04 | 2704 | Downloaded; 275 records verified
+5     | 2020-04 | 1012 | Downloaded; 273 records verified
+6     | 2020-04 | 2304 | Downloaded; 198 records verified
+7     | 2025-12 | 2704 | Downloaded; 289 records verified
+8     | 2025-12 | 1012 | Downloaded; 286 records verified
+9     | 2025-12 | 2304 | Downloaded; 230 records verified
+
+Extraction evidence:
+reports/phase4_extraction_verification.md
+reports/phase4_extraction_results.json
+Raw JSON, metadata and processed CSVs agree for all nine batches. There are
+0 duplicate business keys, 0 excluded/rejected source rows and 0 quality flags.
+All measures are present in these observations; reported zeros are retained.
+HTTP response bytes, per-request latency and attempt counts remain unmeasured.
+This verifies extraction, not database loading or database rejection auditing.
 
 Starting files for loader development:
 data/raw/mvp_v1/2019-01/2704_all_hs2.json
@@ -51,21 +60,19 @@ The historical 65-record January 2025 sample stays archival evidence.
 
 Execution order for the remaining Phase 4 work:
 1. Develop and test the loader with the cached 2019-01 / 2704 batch.
-2. Retrieve the remaining eight batches using pipeline.extract_mvp, with exact
-   month/port selectors. Reuse verified caches to avoid unnecessary API calls.
-3. Validate all nine batch outcomes and load accepted records through staging
+2. Reuse the nine validated batches and load accepted records through staging
    into the agreed Phase 3 dimensions and trade facts, including integrity
    fixes, source references, UTC timestamps and a transaction per batch.
-4. Reconcile source, excluded, rejected, staging and fact counts; explain
+3. Reconcile source, excluded, rejected, staging and fact counts; explain
    failures and no-data responses without treating failed requests as empty.
-5. Reload the same files. Verify unchanged fact keys and measure values with
+4. Reload the same files. Verify unchanged fact keys and measure values with
    no duplicates; audit records may increase.
-6. Record quality, loading, rerun results, basic measurements and rough
+5. Record quality, loading, rerun results, basic measurements and rough
    full-run estimates in one short pilot report.
 
 Complete the nine-batch pilot before starting Phase 5's full extraction.
-Phase 4.2 completion records the plan; it does not complete these later steps.
-No additional API requests or database loads were performed to finalize 4.2.
+Phase 4.2 records the plan; Phase 4.3 records the validated extraction outputs.
+Neither completes MySQL loading, reconciliation or database rerun checks.
 
 Limits and completion evidence:
 At most 300 possible records per batch and 2,700 across the pilot, not an

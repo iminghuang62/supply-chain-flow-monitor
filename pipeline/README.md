@@ -125,8 +125,11 @@ Missing observations are not fabricated as zero-valued records.
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
 `reports/generated/mvp_extraction/` distinguish partial runs from full-MVP
-completion. A verified January 2019 pilot returned 259 rows; the full historical
-run is pending. Database loading remains future work.
+completion. The January 2019 Los Angeles batch has 259 rows. Phase 4.3 completed
+the nine-batch pilot with 2,234 unique records; see the
+[extraction verification](../reports/phase4_extraction_verification.md) for
+results and exact scoped rerun commands. The full historical run is pending.
+Database loading remains future work.
 
 The root sample now wraps the same bounded extractor for January 2025,
 port `2704`, HS2 `84`, and the 15 frozen countries:
