@@ -56,6 +56,13 @@ an assumption-based scenario because HTTP latency was not measured. Historical
 step reports remain unchanged; their pending flags describe earlier checkpoints.
 Phase 4 is complete. Full extraction is not executed by this report.
 
+Phase 5.1 is complete in [phase5_request_manifest.json](phase5_request_manifest.json)
+and [phase5_manifest_verification.md](phase5_manifest_verification.md). The manifest
+records all 1,260 requests with shared filters and 3,780 distinct output paths.
+It contains no download outcomes or secrets. Regenerate offline with
+`python -m pipeline.plan_extraction`; use `--check` for a read-only byte comparison
+against the current verified frozen scope. Actual full extraction is still pending.
+
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.
 

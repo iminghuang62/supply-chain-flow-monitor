@@ -36,11 +36,19 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
 - [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
 - [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
+- [x] Complete Phase 5.1: verify frozen scope and save the deterministic 1,260-batch request manifest.
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
 for evidence, estimates, limitations and the Phase 5 handoff. The full historical
 extraction has not been started.
+
+**Phase 5.1 is complete.** The [full request manifest](reports/phase5_request_manifest.json)
+lists every month-port batch and output path, with shared frozen filters. Generate it
+offline using `python -m pipeline.plan_extraction`, or verify existing bytes using
+`python -m pipeline.plan_extraction --check`. See the
+[manifest verification](reports/phase5_manifest_verification.md). Planning does not
+download data or connect to MySQL; Phase 5.2-5.7 remain pending.
 
 ## Project layout
 

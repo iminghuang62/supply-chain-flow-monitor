@@ -103,6 +103,24 @@ contain only the chosen origin countries. Record `scope.scope_version` and
 `scope.sha256` with extraction results. These helpers do not run full extraction
 or modeling themselves.
 
+`plan_extraction.py` completes Phase 5.1 using the existing batch, parameter and
+filename helpers. It verifies the frozen snapshot and current source selections,
+then saves all 1,260 month-port batches in
+`reports/phase5_request_manifest.json`. Generate or verify it offline:
+
+```bash
+python -m pipeline.plan_extraction
+python -m pipeline.plan_extraction --check
+```
+
+The complete public request is the union of `shared_request_parameters` and each
+batch's `request_parameters`. Shared filters contain all 20 HS2 groups, 15 countries
+and DET/HS2 detail levels. Each entry records its month, port, unique batch ID and
+raw/metadata/CSV paths. No timestamp, host path, credential or cache status affects
+the manifest bytes. `--check` rejects a missing or edited manifest without writing.
+Neither mode reads `.env`, downloads data or connects to MySQL. This is a checklist,
+not evidence that any full-run batch was downloaded.
+
 `extract_mvp.py` implements monthly extraction and cleaning. Preview offline,
 execute one pilot batch, or explicitly start/resume the full run:
 
