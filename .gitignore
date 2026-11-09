@@ -48,6 +48,8 @@ htmlcov/
 *.ibdata*
 *.dump
 *.sql.gz
+# Local database/user setup script containing private credentials.
+/supplychain.sql
 /database/local/
 /database/dumps/
 
