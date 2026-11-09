@@ -128,7 +128,18 @@ and staging records. Source LAST_UPDATE text (including `0`) is preserved.
 This loader validates batches as a whole. Invalid inputs fail before loading;
 unexpected SQL errors roll back that batch. It does not silently filter rows
 or invent row-level rejection records for a batch that never committed.
-SQL rejection auditing and detailed reconciliation remain Phase 4.5 work.
+Persisted row-level rejections, when present, are checked by the separate
+reconciliation command below.
+
+Phase 4.5 reconciliation is implemented separately by
+`python -m pipeline.reconcile_pilot`; see the
+[completed reconciliation report](../reports/phase4_reconciliation.md).
+It verifies files, staging, fact keys/values and audits in a consistent
+read-only snapshot. No rejection rows occurred in this pilot. Whole-batch
+validation failures and rolled-back SQL batches are distinct from persisted
+row-level rejections; unexplained rejection rows or failed run audits fail
+reconciliation and require investigation. Full project-pilot reload comparison
+remains Phase 4.6 work.
 
 Per-execution reports go under ignored `reports/generated/phase4/mysql_load/`.
 SQL quality results include raw file sizes, source-update tokens and flags.

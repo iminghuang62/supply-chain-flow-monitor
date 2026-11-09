@@ -33,6 +33,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Verify that current required data are public/free and required third-party software is free/open source.
 - [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records).
 - [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts; full pilot reload comparison pending).
+- [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 ## Project layout
@@ -523,8 +524,9 @@ The first batch is January 2019, port `2704`, all 20 selected HS2 groups and
 pilot covers nine month-port batches and **2,234 unique records**; see the
 [verification report](reports/phase4_extraction_verification.md) for the exact
 pilot commands, validation results and file hashes. Phase 4.4 also completed
-the [local MySQL pilot load](reports/phase4_load_verification.md). Detailed
-reconciliation and database rerun checks remain before the full extraction.
+the [local MySQL pilot load](reports/phase4_load_verification.md). Phase 4.5's
+[read-only reconciliation](reports/phase4_reconciliation.md) also passed.
+The full pilot's database reload comparison remains before the full extraction.
 
 To explicitly start or resume the full historical extraction when ready:
 

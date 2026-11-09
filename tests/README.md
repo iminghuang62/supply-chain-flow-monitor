@@ -82,6 +82,14 @@ When the local ignored Phase 4 cache is available, it also loads the actual
 measure to the reviewed inputs. That real-cache test is skipped when those
 local files are absent; synthetic transaction tests remain available.
 
+`test_database_reconciliation.py` tests independent Phase 4.5 checks for
+same-count value corruption, NULL/zero substitution, missing/unexpected/duplicate
+fact keys, altered staging rows, wrong-run references, misleading counters,
+source mismatches, failed runs and unexplained rejections. Its isolated MySQL
+test revokes write privileges after loading fixtures, then reconciles with a
+SELECT-only user and compares all database rows before and after. No project
+data is modified by these tests.
+
 `smoke_test.py` is a separate manual setup check that connects to local MySQL:
 
 ```bash
