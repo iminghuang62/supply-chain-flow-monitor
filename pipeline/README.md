@@ -140,6 +140,22 @@ saved. Raw JSON with scope/request/hash metadata is cached under
 are ignored. Cache reuse verifies hashes, request parameters, and all rows.
 Missing observations are not fabricated as zero-valued records.
 
+Phase 5.2 verifies the existing request safeguards and adds `Retry-After` handling.
+Fresh downloads require a private key; validated caches need none. Each request
+uses a 60-second connect/read timeout with redirects disabled and at most three
+attempts. Connection failures, timeouts and HTTP 429/500/502/503/504 use one- then
+two-second backoff unless a valid `Retry-After` asks for a longer wait. Both
+integer seconds and timezone-aware HTTP dates are supported; date delays round
+up to avoid an early retry. Automatic waits are limited to 60 seconds. A longer
+server wait stops extraction; resume only after its waiting period, rather than
+retrying early. Missing or malformed retry headers use the existing backoff.
+Authentication/client errors, redirects, invalid JSON and JSON error objects stop
+without saving a valid batch. Errors omit private bodies/URLs, and plain or
+JSON-escaped key echoes are rejected before saving. See the
+[request safety evidence](../reports/phase5_request_safety_verification.md).
+This timeout is not a total wall-clock deadline, and bounded retries cannot
+guarantee that a future request will succeed.
+
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
 `reports/generated/mvp_extraction/` distinguish partial runs from full-MVP

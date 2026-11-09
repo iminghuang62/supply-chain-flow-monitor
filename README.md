@@ -37,6 +37,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
 - [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
 - [x] Complete Phase 5.1: verify frozen scope and save the deterministic 1,260-batch request manifest.
+- [x] Complete Phase 5.2: verify scoped requests, private key handling and bounded failure/retry behavior offline.
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
@@ -48,7 +49,15 @@ lists every month-port batch and output path, with shared frozen filters. Genera
 offline using `python -m pipeline.plan_extraction`, or verify existing bytes using
 `python -m pipeline.plan_extraction --check`. See the
 [manifest verification](reports/phase5_manifest_verification.md). Planning does not
-download data or connect to MySQL; Phase 5.2-5.7 remain pending.
+download data or connect to MySQL.
+
+**Phase 5.2 is complete.** The
+[request safety verification](reports/phase5_request_safety_verification.md) records
+offline authentication, request-filter and failure checks. Requests retain three
+attempts and a 60-second connect/read timeout. Retry-After seconds or HTTP dates
+are honored within a 60-second automatic wait; longer waits stop without an early
+retry. Full extraction and live-key verification were not performed. Phase 5.3-5.7
+remain pending.
 
 ## Project layout
 

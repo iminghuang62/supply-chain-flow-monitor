@@ -63,6 +63,14 @@ It contains no download outcomes or secrets. Regenerate offline with
 `python -m pipeline.plan_extraction`; use `--check` for a read-only byte comparison
 against the current verified frozen scope. Actual full extraction is still pending.
 
+Phase 5.2 is recorded in
+[phase5_request_safety_verification.md](phase5_request_safety_verification.md).
+All 22 focused extraction tests passed using simulated responses; the full suite
+reported 83 tests with six database integration classes skipped. The report covers
+private key handling, frozen request filters, timeouts, retry bounds, Retry-After,
+error pages and refusal to save invalid/secret-bearing payloads. No actual API key
+or project database was accessed. Phase 5.3-5.7 remain pending.
+
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.
 

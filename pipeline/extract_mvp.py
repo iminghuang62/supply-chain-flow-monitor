@@ -5,17 +5,23 @@ import csv
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import tempfile
 import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 
 from pipeline.scope import ROOT, FrozenScope, load_frozen_scope
 
 API_URL = "https://api.census.gov/data/timeseries/intltrade/imports/porths"
+REQUEST_TIMEOUT_SECONDS = 60
+MAX_REQUEST_ATTEMPTS = 3
+MAX_RETRY_WAIT_SECONDS = 60
+RETRYABLE_HTTP_STATUSES = (429, 500, 502, 503, 504)
 MEASURES = {
     "GEN_VAL_MO": "general_import_value_usd",
     "VES_WGT_MO": "vessel_shipping_weight_kg",
@@ -124,19 +130,47 @@ def parse_payload(payload, scope: FrozenScope, batch: Batch, *, status=200):
     return result
 
 
+def retry_delay(response, attempt):
+    """Honor Retry-After without shortening server waits or sleeping indefinitely."""
+    delay = 2 ** attempt
+    value = response.headers.get("Retry-After")
+    if isinstance(value, str):
+        value = value.strip()
+        if re.fullmatch(r"[0-9]+", value):
+            digits = value.lstrip("0") or "0"
+            # Avoid converting an arbitrarily large server-supplied integer.
+            seconds = (MAX_RETRY_WAIT_SECONDS + 1 if len(digits) > len(str(MAX_RETRY_WAIT_SECONDS))
+                       else int(digits))
+            delay = max(delay, seconds)
+        else:
+            try:
+                retry_at = parsedate_to_datetime(value)
+                if retry_at.tzinfo is not None:
+                    delay = max(delay, math.ceil((retry_at - datetime.now(timezone.utc)).total_seconds()))
+            except (ValueError, TypeError, OverflowError):
+                pass  # Missing or malformed dates use the existing exponential backoff.
+    if delay > MAX_RETRY_WAIT_SECONDS:
+        raise ValueError("Census requested a longer Retry-After wait; stopped without an early retry. "
+                         "Resume only after the server's waiting period.")
+    return delay
+
+
 def fetch_payload(session, params, key):
     """Never expose authenticated URLs, response bodies, or keys in errors."""
     import requests
-    for attempt in range(3):
+    if not isinstance(key, str) or not key.strip():
+        raise ValueError("Set your own CENSUS_API_KEY before downloading.")
+    for attempt in range(MAX_REQUEST_ATTEMPTS):
         try:
-            response = session.get(API_URL, params={**params, "key": key}, timeout=60, allow_redirects=False)
+            response = session.get(API_URL, params={**params, "key": key},
+                                   timeout=REQUEST_TIMEOUT_SECONDS, allow_redirects=False)
         except requests.RequestException:
-            if attempt < 2:
+            if attempt < MAX_REQUEST_ATTEMPTS - 1:
                 time.sleep(2 ** attempt)
                 continue
             raise ValueError("Census request failed after three attempts.") from None
-        if response.status_code in (429, 500, 502, 503, 504) and attempt < 2:
-            time.sleep(2 ** attempt)
+        if response.status_code in RETRYABLE_HTTP_STATUSES and attempt < MAX_REQUEST_ATTEMPTS - 1:
+            time.sleep(retry_delay(response, attempt))
             continue
         if response.status_code not in (200, 204):
             raise ValueError(f"Census request failed (HTTP {response.status_code}); private details omitted.")
@@ -145,9 +179,13 @@ def fetch_payload(session, params, key):
         if key in response.text:
             raise ValueError("Response contains private request details; it will not be saved.")
         try:
-            return response.json(), 200
+            payload = response.json()
         except ValueError:
             raise ValueError("Census did not return valid JSON; private details omitted.") from None
+        # JSON escape sequences may hide a key from the raw-text check above.
+        if key in json.dumps(payload, ensure_ascii=False):
+            raise ValueError("Response contains private request details; it will not be saved.")
+        return payload, 200
 
 
 def json_bytes(value):

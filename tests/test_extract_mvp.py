@@ -5,12 +5,15 @@ import csv
 import hashlib
 import io
 import json
+import os
 import runpy
 import tempfile
 import unittest
 from contextlib import redirect_stdout
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import Mock, call, patch
 
 import requests
 
@@ -42,8 +45,8 @@ class ExtractMVPTests(unittest.TestCase):
         row = {**self.row, **changes}
         return [self.header, [row[name] for name in self.header]]
 
-    def response(self, payload=None, status=200):
-        response = Mock(status_code=status)
+    def response(self, payload=None, status=200, headers=None):
+        response = Mock(status_code=status, headers=headers or {})
         response.text = json.dumps(payload)
         response.json.return_value = payload
         return response
@@ -228,6 +231,134 @@ class ExtractMVPTests(unittest.TestCase):
             payload, status = extractor.fetch_payload(session, {}, "fake-secret")
         self.assertEqual(status, 200)
         self.assertEqual(payload, self.payload())
+
+    def test_missing_key_stops_fresh_download_before_session_creation(self):
+        for value in ("", "   "):
+            with self.subTest(value=value), patch.dict(os.environ, {"CENSUS_API_KEY": value}, clear=True), \
+                    patch("dotenv.load_dotenv") as load, \
+                    patch("requests.Session", side_effect=AssertionError("network session")), \
+                    self.assertRaises(ValueError):
+                self.quiet_run(execute=True, limit=1)
+            load.assert_called_once_with(self.root / ".env", override=False)
+        self.assertFalse((self.root / "data").exists())
+        session = Mock()
+        for value in (None, "", "   "):
+            with self.assertRaises(ValueError):
+                extractor.fetch_payload(session, {}, value)
+        session.get.assert_not_called()
+
+    def test_environment_key_is_private_and_frozen_parameters_reach_transport(self):
+        session = Mock()
+        session.get.return_value = self.response(self.payload())
+        output = io.StringIO()
+        with patch.dict(os.environ, {"CENSUS_API_KEY": "  fake-secret  "}, clear=True), \
+                patch("dotenv.load_dotenv") as load, redirect_stdout(output):
+            extractor.run(root=self.root, scope=self.scope, execute=True, limit=1, session=session)
+        load.assert_called_once_with(self.root / ".env", override=False)
+        session.get.assert_called_once_with(extractor.API_URL,
+            params={**extractor.request_params(self.scope, self.batch), "key": "fake-secret"},
+            timeout=60, allow_redirects=False)
+        self.assertNotIn("fake-secret", output.getvalue())
+        for file in self.root.rglob("*"):
+            if file.is_file():
+                self.assertNotIn("fake-secret", file.read_text())
+
+    def test_authentication_client_errors_and_redirects_stop_without_retry_or_save(self):
+        for status in (400, 401, 403, 302):
+            session = Mock()
+            response = self.response({"error": "private fake-secret"}, status=status)
+            session.get.return_value = response
+            with self.subTest(status=status), patch("pipeline.extract_mvp.time.sleep") as sleep, \
+                    self.assertRaises(ValueError) as error:
+                self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+            self.assertEqual(session.get.call_count, 1)
+            sleep.assert_not_called()
+            response.json.assert_not_called()
+            self.assertNotIn("fake-secret", str(error.exception))
+        self.assertFalse((self.root / "data").exists())
+        for file in self.root.rglob("*.json"):
+            self.assertNotIn("fake-secret", file.read_text())
+
+    def test_timeouts_and_retryable_statuses_have_exact_attempt_and_wait_limits(self):
+        for failure in (requests.Timeout("private fake-secret"), 429, 500, 502, 503, 504):
+            session = Mock()
+            if isinstance(failure, Exception):
+                session.get.side_effect = failure
+            else:
+                session.get.return_value = self.response(status=failure)
+            with self.subTest(failure=type(failure).__name__ if isinstance(failure, Exception) else failure), \
+                    patch("pipeline.extract_mvp.time.sleep") as sleep, self.assertRaises(ValueError) as error:
+                extractor.process_batch(self.root, self.scope, self.batch, session, "fake-secret")
+            self.assertEqual(session.get.call_count, 3)
+            self.assertEqual(sleep.call_args_list, [call(1), call(2)])
+            self.assertTrue(all(c.kwargs["timeout"] == 60 for c in session.get.call_args_list))
+            self.assertNotIn("fake-secret", str(error.exception))
+        self.assertFalse((self.root / "data").exists())
+
+    def test_retry_after_seconds_and_http_date_are_honored_before_recovery(self):
+        now = datetime(2030, 1, 1, 0, 0, 0, 500000, tzinfo=timezone.utc)
+        http_date = format_datetime(now + timedelta(seconds=7.5), usegmt=True)
+        for status, header, wait in ((429, "7", 7), (503, "0", 1),
+                                     (503, "00060", 60), (429, http_date, 8)):
+            session = Mock()
+            session.get.side_effect = [self.response(status=status, headers={"Retry-After": header}),
+                                       self.response(self.payload())]
+            with self.subTest(header=header), patch("pipeline.extract_mvp.datetime") as clock, \
+                    patch("pipeline.extract_mvp.time.sleep") as sleep:
+                clock.now.return_value = now
+                payload, returned_status = extractor.fetch_payload(session, {}, "fake-secret")
+            self.assertEqual((payload, returned_status), (self.payload(), 200))
+            self.assertEqual(session.get.call_count, 2)
+            sleep.assert_called_once_with(wait)
+
+    def test_bad_retry_after_uses_backoff_and_long_wait_stops_without_early_retry(self):
+        for header in ("", "-1", "1.5", "not-a-date", "private fake-secret"):
+            session = Mock()
+            session.get.side_effect = [self.response(status=429, headers={"Retry-After": header}),
+                                       self.response(self.payload())]
+            with self.subTest(header=header), patch("pipeline.extract_mvp.time.sleep") as sleep:
+                extractor.fetch_payload(session, {}, "fake-secret")
+            sleep.assert_called_once_with(1)
+        future = format_datetime(datetime(2099, 1, 1, tzinfo=timezone.utc), usegmt=True)
+        for header in ("61", "000120", "9" * 5000, future):
+            session = Mock()
+            session.get.return_value = self.response(status=429, headers={"Retry-After": header})
+            with self.subTest(header=header[:40]), patch("pipeline.extract_mvp.time.sleep") as sleep, \
+                    self.assertRaises(ValueError) as error:
+                extractor.process_batch(self.root, self.scope, self.batch, session, "fake-secret")
+            self.assertEqual(session.get.call_count, 1)
+            sleep.assert_not_called()
+            self.assertIn("stopped without an early retry", str(error.exception))
+        self.assertFalse((self.root / "data").exists())
+
+    def test_invalid_json_html_and_json_error_objects_are_not_saved(self):
+        responses = [self.response(), self.response({"error": "API rejected this request"})]
+        responses[0].text = "<html>API error page</html>"
+        responses[0].json.side_effect = ValueError("private fake-secret")
+        for response in responses:
+            session = Mock()
+            session.get.return_value = response
+            with patch("pipeline.extract_mvp.time.sleep") as sleep, self.assertRaises(ValueError) as error:
+                self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+            self.assertNotIn("fake-secret", str(error.exception))
+            self.assertEqual(session.get.call_count, 1)
+            sleep.assert_not_called()
+        self.assertFalse((self.root / "data").exists())
+        for path in (self.root / "reports/generated/mvp_extraction").glob("run_*.json"):
+            report = json.loads(path.read_bytes())
+            self.assertEqual((report["status"], report["full_mvp_complete"], report["batches"]),
+                             ("failed", False, []))
+
+    def test_json_escaped_key_echo_is_rejected_before_any_data_is_saved(self):
+        response = self.response(self.payload(PORT_NAME="fake-secret"))
+        response.text = response.text.replace("fake-secret", "\\u0066ake-secret")
+        self.assertNotIn("fake-secret", response.text)
+        session = Mock()
+        session.get.return_value = response
+        with self.assertRaises(ValueError) as error:
+            extractor.process_batch(self.root, self.scope, self.batch, session, "fake-secret")
+        self.assertNotIn("fake-secret", str(error.exception))
+        self.assertFalse((self.root / "data").exists())
 
     def test_legacy_entrypoint_uses_the_bounded_production_runner(self):
         with patch("pipeline.extract_mvp.main") as main:
