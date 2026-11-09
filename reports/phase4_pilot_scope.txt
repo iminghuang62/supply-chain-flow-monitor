@@ -4,7 +4,8 @@ Phase 4.2 status: COMPLETE (scope and batch planning only)
 Phase 4.3 status: COMPLETE (nine batches; 2,234 unique validated records)
 Phase 4.4 status: COMPLETE (2,234 unique facts loaded into local MySQL)
 Phase 4.5 status: COMPLETE (nine batches reconcile; zero unexplained differences)
-Phase 4.6 project-database rerun checks: PENDING
+Phase 4.6 status: COMPLETE (run 3: 0 inserted, 2,234 unchanged; exact snapshots match)
+Phase 4.7 consolidated pilot report and full-run estimates: PENDING
 
 Frozen scope:
 Use config/frozen_scope_v1.json and config/frozen_scope_v1.sha256 unchanged.
@@ -61,9 +62,7 @@ cache separately or retrieve that exact batch using the existing extractor.
 The historical 65-record January 2025 sample stays archival evidence.
 
 Execution order for the remaining Phase 4 work:
-1. Reload the same nine files. Verify unchanged fact keys and measure values with
-   no duplicates; audit records may increase.
-2. Record quality, loading, rerun results, basic measurements and rough
+1. Record quality, loading, rerun results, basic measurements and rough
    full-run estimates in one short pilot report.
 
 Complete the nine-batch pilot before starting Phase 5's full extraction.
@@ -91,6 +90,19 @@ run, quality and rejection audits. Run 2: 2,234 raw = 2,234 accepted + 0 exclude
 measures, wrong-run references or unexplained differences were found. Staging
 retains 2,493 rows across runs 1 and 2 because the first 259 records were staged
 twice. Reconciliation performed no database writes or reloads.
+
+Phase 4.6 full reload evidence:
+reports/phase4_rerun_verification.md
+reports/phase4_rerun_results.json
+Run 3 reloaded all nine saved batches: 0 inserted, 2,234 unchanged, 0 rejected.
+Full fact snapshots match exactly, including business keys, four measures,
+dimension IDs, flow IDs, source references and loaded_at timestamps. Dimension
+rows and all prior audit rows are unchanged. Audits increased as expected:
+pipeline_runs 2 -> 3; source_files 10 -> 19; staging 2,493 -> 4,727;
+quality results 20 -> 38; rejection rows remain 0; facts remain 2,234.
+Both original and new-run reconciliation passed with zero unexplained
+differences. No API calls or schema changes were made. Full snapshots are
+ignored local artifacts under reports/generated/phase4/rerun/.
 
 Limits and completion evidence:
 At most 300 possible records per batch and 2,700 across the pilot, not an

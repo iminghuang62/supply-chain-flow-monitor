@@ -151,6 +151,16 @@ results and a nonzero exit status. Run 2 is the main nine-batch baseline and
 run 1 explains its 259 unchanged facts; source IDs alone are not used to match
 unchanged facts. Later audit runs are not merged into this fixed checkpoint.
 
+`verify_pilot_reload.py` implements Phase 4.6. Preview offline with
+`python -m pipeline.verify_pilot_reload`; add `--execute` to capture snapshots,
+reload all nine batches through the existing loader and compare exact fact
+rows, dimension rows, prior audit rows and expected new-run audit growth.
+It reuses reconciliation for the original and newly created run. Unknown
+response sizes remain NULL. Saved snapshots retain exact decimals and timestamp
+microseconds under ignored `reports/generated/phase4/rerun/`. Public evidence
+is in `reports/phase4_rerun_verification.md` and `phase4_rerun_results.json`.
+A repeat with `--execute` is a new database load, not a read-only check.
+
 The root sample now wraps the same bounded extractor for January 2025,
 port `2704`, HS2 `84`, and the 15 frozen countries:
 

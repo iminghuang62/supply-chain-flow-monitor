@@ -20,8 +20,8 @@ batches, totaling 2,234 validated unique records; see
 [phase4_extraction_verification.md](phase4_extraction_verification.md) and
 [phase4_extraction_results.json](phase4_extraction_results.json) for counts,
 profiles, request metadata and file hashes. MySQL loading is complete as recorded
-below; reconciliation is also complete. The full pilot's database rerun checks
-remain pending before Phase 5's full extraction.
+below; reconciliation and the full pilot's database reload comparison are also
+complete. Phase 4.7's consolidated pilot report remains before full extraction.
 The generated cache is not included in a Git clone.
 
 [phase4_load_verification.md](phase4_load_verification.md) records the Phase 4.4
@@ -36,7 +36,15 @@ checkpoint files; their pending flags describe that earlier checkpoint.
 the completed Phase 4.5 checks: all nine batches reconcile with zero unexplained
 differences. Reproduce using `python -m pipeline.reconcile_pilot`. The command
 uses a MySQL read-only consistent snapshot and writes only local reports.
-The entire pilot's database reload comparison remains Phase 4.6 work.
+Those files describe the Phase 4.5 checkpoint and remain unchanged.
+
+[phase4_rerun_verification.md](phase4_rerun_verification.md) and
+[phase4_rerun_results.json](phase4_rerun_results.json) record completed Phase 4.6:
+run 3 reloaded all nine batches with 0 inserted and 2,234 unchanged facts.
+Exact before/after fact fingerprints match, including source IDs and load
+timestamps; dimensions and prior audit rows are unchanged. New-run lineage
+and audit growth reconcile. Full local snapshots and the new execution report
+are ignored under `generated/phase4/rerun/`, with hashes in the public results.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

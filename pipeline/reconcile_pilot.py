@@ -44,7 +44,7 @@ def load_checkpoint(root, scope, manifest_digest):
     return checkpoint, hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def read_snapshot(connection, run_ids, items):
+def read_snapshot(connection, run_ids, items, *, include_dimensions=False):
     """Take one consistent repeatable-read snapshot, enforced read-only by MySQL."""
     placeholders = ",".join(["%s"] * len(run_ids))
     snapshot = {}
@@ -84,6 +84,12 @@ def read_snapshot(connection, run_ids, items):
                 cursor.execute(f"SELECT COUNT(*) AS rows_in_table FROM {table}")
                 counts[table] = cursor.fetchone()["rows_in_table"]
             snapshot["global_table_counts"] = counts
+            if include_dimensions:
+                dimensions = {}
+                for table in ("ports", "countries", "commodities", "time_periods"):
+                    cursor.execute(f"SELECT * FROM {table}")
+                    dimensions[table] = cursor.fetchall()
+                snapshot["dimensions"] = dimensions
         return snapshot
     finally:
         connection.rollback()  # End the read-only snapshot even after an error.

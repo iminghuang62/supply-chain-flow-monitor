@@ -32,8 +32,9 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Enforce frozen scope in monthly API requests and validate all returned records before saving.
 - [x] Verify that current required data are public/free and required third-party software is free/open source.
 - [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records).
-- [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts; full pilot reload comparison pending).
+- [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts).
 - [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
+- [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 ## Project layout
@@ -526,7 +527,9 @@ pilot covers nine month-port batches and **2,234 unique records**; see the
 pilot commands, validation results and file hashes. Phase 4.4 also completed
 the [local MySQL pilot load](reports/phase4_load_verification.md). Phase 4.5's
 [read-only reconciliation](reports/phase4_reconciliation.md) also passed.
-The full pilot's database reload comparison remains before the full extraction.
+The [full pilot reload comparison](reports/phase4_rerun_verification.md) passed
+in run 3 with zero inserted facts and 2,234 unchanged facts. The consolidated
+pilot report and full-run estimates remain Phase 4.7 work before full extraction.
 
 To explicitly start or resume the full historical extraction when ready:
 

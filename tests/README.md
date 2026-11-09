@@ -90,6 +90,13 @@ test revokes write privileges after loading fixtures, then reconciles with a
 SELECT-only user and compares all database rows before and after. No project
 data is modified by these tests.
 
+`test_database_reload.py` tests Phase 4.6 comparisons for exact decimals,
+NULL/zero substitutions, changed values/IDs/source references/timestamp
+microseconds, dimension/audit changes, unexpected audit growth and failed or
+inserting reloads. Preview is checked to avoid credentials and database access.
+Its isolated MySQL test performs a complete nine-batch reload with the existing
+loader and checks preserved fact fingerprints plus new-run reconciliation.
+
 `smoke_test.py` is a separate manual setup check that connects to local MySQL:
 
 ```bash

@@ -138,8 +138,18 @@ It verifies files, staging, fact keys/values and audits in a consistent
 read-only snapshot. No rejection rows occurred in this pilot. Whole-batch
 validation failures and rolled-back SQL batches are distinct from persisted
 row-level rejections; unexplained rejection rows or failed run audits fail
-reconciliation and require investigation. Full project-pilot reload comparison
-remains Phase 4.6 work.
+reconciliation and require investigation.
+
+Phase 4.6's [full pilot reload comparison](../reports/phase4_rerun_verification.md)
+passed on the configured local database. Reproduce the offline preview with
+`python -m pipeline.verify_pilot_reload`. Adding `--execute` performs another
+real nine-batch reload and creates new audit records. It captures exact fact
+and dimension snapshots, verifies the baseline, uses the existing loader, then
+compares all fact columns (including IDs, source references and loaded_at),
+dimensions and retained audit rows. It reconciles the newly created run as
+well as the original baseline. Stop other writers during this comparison.
+Snapshots and reload logs stay under ignored `reports/generated/phase4/rerun/`;
+the small public report records their hashes and outcomes.
 
 Per-execution reports go under ignored `reports/generated/phase4/mysql_load/`.
 SQL quality results include raw file sizes, source-update tokens and flags.
