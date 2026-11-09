@@ -1,0 +1,115 @@
+{
+  "phase": "4.7",
+  "status": "complete",
+  "reviewed_date": "2026-11-08",
+  "review_timezone": "America/Los_Angeles",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "extraction_manifest_sha256": "5d25769c9ebdc6b5d467498191e437b1dd1be4c4040ebc324018d17a9e9446e6",
+  "full_scope": {
+    "months": 84,
+    "ports": 15,
+    "hs2_groups": 20,
+    "countries": 15,
+    "planned_batches_before_retries": 1260,
+    "possible_keys_per_batch": 300,
+    "possible_key_ceiling": 378000
+  },
+  "pilot": {
+    "batches": 9,
+    "unique_rows": 2234,
+    "minimum_batch_rows": 170,
+    "maximum_batch_rows": 289,
+    "mean_batch_rows_fraction": "2234/9"
+  },
+  "verified_production_cache_batches": 9,
+  "additional_download_batches_if_cache_unchanged": 1251,
+  "row_estimates": {
+    "mean_scaled_rows": 312760,
+    "observed_min_scaled_rows": 214200,
+    "observed_max_scaled_rows": 364140,
+    "interpretation": "Illustrative scaling of nine nonrandom pilot batches; not confidence bounds or guaranteed limits."
+  },
+  "saved_file_bytes": {
+    "raw_json": {
+      "pilot_total": 656600,
+      "mean_scaled_full_total": 91924000
+    },
+    "metadata_json": {
+      "pilot_total": 10602,
+      "mean_scaled_full_total": 1484280
+    },
+    "processed_csv": {
+      "pilot_total": 473803,
+      "mean_scaled_full_total": 66332420
+    }
+  },
+  "combined_saved_file_bytes": {
+    "pilot_total": 1141005,
+    "mean_scaled_full_total": 159740700,
+    "observed_min_scaled_full_total": 105329700,
+    "observed_max_scaled_full_total": 189439740
+  },
+  "runtime_scenario": {
+    "assumed_seconds_per_fresh_batch": [
+      1,
+      3
+    ],
+    "all_batches_request_minutes": [
+      21.0,
+      63.0
+    ],
+    "remaining_batches_request_minutes": [
+      20.85,
+      62.55
+    ],
+    "measured": false,
+    "excludes": [
+      "cache checks",
+      "validation",
+      "file writes",
+      "retries",
+      "rate-limit delays",
+      "MySQL loading"
+    ]
+  },
+  "unmeasured": [
+    "original HTTP response sizes",
+    "per-request latency",
+    "HTTP attempt counts",
+    "full-run runtime",
+    "MySQL/index/backup storage"
+  ],
+  "units": {
+    "MB": "1,000,000 bytes",
+    "GEN_VAL_MO": "USD",
+    "VES_WGT_MO": "kg",
+    "AIR_WGT_MO": "kg",
+    "CNT_WGT_MO": "kg"
+  },
+  "estimation_assumptions": [
+    "Same scope, fields, pretty-printed JSON, CSV and metadata formats as pilot",
+    "Pilot row density and saved-file sizes are illustrative for other months and ports",
+    "Generated snapshots, logs, databases, indexes and backups excluded from saved-file totals",
+    "Cache eligibility must be rechecked when Phase 5 starts"
+  ],
+  "decision": "GO for Phase 5 with current month-port batching, frozen lists, validation, cache reuse and bounded retries",
+  "full_extraction_started_by_phase4_7": false,
+  "evidence_files": {
+    "reports/phase4_sample_verification.md": "a9f0dbb2ca6b580598019d998f1fe6ec17ca7116ff549b49211df49cbf4a0015",
+    "reports/phase4_sample_checksums.csv": "e48251e098150f8fed035e0d96529ccb1bf09737f9298cded7047cc43097b450",
+    "reports/phase4_extraction_results.json": "5d25769c9ebdc6b5d467498191e437b1dd1be4c4040ebc324018d17a9e9446e6",
+    "reports/phase4_load_results.json": "01f224859010ee5572c9e457707b0ad2979d7e041b4d1620f704d49351bab500",
+    "reports/phase4_reconciliation_results.json": "bf7c9b958b1e89685159e0195c6a6e633e8f5b3042fa18475446db60fe585e38",
+    "reports/phase4_rerun_results.json": "0d74f9beace9240ff6103447db6726206a65dff589ab6fe23957ec3fab19c126"
+  },
+  "formulas": {
+    "full_batches": "84 * 15 = 1260",
+    "mean_scaled_rows": "2234 / 9 * 1260 = 312760",
+    "illustrative_row_range": "[170 * 1260, 289 * 1260] = [214200, 364140]",
+    "combined_saved_file_mean_bytes": "1141005 / 9 * 1260 = 159740700",
+    "combined_saved_file_illustrative_range_bytes": "[83595 * 1260, 150349 * 1260] = [105329700, 189439740]",
+    "remaining_download_batches": "1260 - 9 = 1251",
+    "assumed_request_minutes_all_fresh": "[1260 * 1 / 60, 1260 * 3 / 60] = [21, 63]"
+  }
+}

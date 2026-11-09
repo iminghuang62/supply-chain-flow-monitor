@@ -21,7 +21,7 @@ batches, totaling 2,234 validated unique records; see
 [phase4_extraction_results.json](phase4_extraction_results.json) for counts,
 profiles, request metadata and file hashes. MySQL loading is complete as recorded
 below; reconciliation and the full pilot's database reload comparison are also
-complete. Phase 4.7's consolidated pilot report remains before full extraction.
+complete. The consolidated Phase 4 report and estimates are linked below.
 The generated cache is not included in a Git clone.
 
 [phase4_load_verification.md](phase4_load_verification.md) records the Phase 4.4
@@ -45,6 +45,16 @@ Exact before/after fact fingerprints match, including source IDs and load
 timestamps; dimensions and prior audit rows are unchanged. New-run lineage
 and audit growth reconcile. Full local snapshots and the new execution report
 are ignored under `generated/phase4/rerun/`, with hashes in the public results.
+
+[phase4_pilot_report.md](phase4_pilot_report.md) consolidates Phase 4.1-4.7
+evidence and records the GO decision for Phase 5. Its companion
+[phase4_full_run_estimates.json](phase4_full_run_estimates.json) contains exact
+calculations, assumptions and evidence hashes. The nine revalidated caches
+leave 1,251 downloads out of 1,260 planned batches before retries. Mean-scaled
+estimates are 312,760 rows and 159.7 MB of saved files; runtime is explicitly
+an assumption-based scenario because HTTP latency was not measured. Historical
+step reports remain unchanged; their pending flags describe earlier checkpoints.
+Phase 4 is complete. Full extraction is not executed by this report.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

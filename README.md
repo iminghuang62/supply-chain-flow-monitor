@@ -35,7 +35,12 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts).
 - [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
 - [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
+- [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
+
+**Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
+for evidence, estimates, limitations and the Phase 5 handoff. The full historical
+extraction has not been started.
 
 ## Project layout
 
@@ -528,8 +533,10 @@ pilot commands, validation results and file hashes. Phase 4.4 also completed
 the [local MySQL pilot load](reports/phase4_load_verification.md). Phase 4.5's
 [read-only reconciliation](reports/phase4_reconciliation.md) also passed.
 The [full pilot reload comparison](reports/phase4_rerun_verification.md) passed
-in run 3 with zero inserted facts and 2,234 unchanged facts. The consolidated
-pilot report and full-run estimates remain Phase 4.7 work before full extraction.
+in run 3 with zero inserted facts and 2,234 unchanged facts. The
+[completed pilot report](reports/phase4_pilot_report.md) records the Phase 4.7
+GO decision and rough full-run estimates; starting the full extraction remains
+a separate Phase 5 action.
 
 To explicitly start or resume the full historical extraction when ready:
 

@@ -5,7 +5,8 @@ Phase 4.3 status: COMPLETE (nine batches; 2,234 unique validated records)
 Phase 4.4 status: COMPLETE (2,234 unique facts loaded into local MySQL)
 Phase 4.5 status: COMPLETE (nine batches reconcile; zero unexplained differences)
 Phase 4.6 status: COMPLETE (run 3: 0 inserted, 2,234 unchanged; exact snapshots match)
-Phase 4.7 consolidated pilot report and full-run estimates: PENDING
+Phase 4.7 status: COMPLETE (consolidated report, estimates and GO decision)
+Phase 4 status: COMPLETE; full Phase 5 extraction has not been started
 
 Frozen scope:
 Use config/frozen_scope_v1.json and config/frozen_scope_v1.sha256 unchanged.
@@ -61,9 +62,18 @@ Git; do not assume they are included in a teammate's clone. Share the verified
 cache separately or retrieve that exact batch using the existing extractor.
 The historical 65-record January 2025 sample stays archival evidence.
 
-Execution order for the remaining Phase 4 work:
-1. Record quality, loading, rerun results, basic measurements and rough
-   full-run estimates in one short pilot report.
+Phase 4.7 consolidated report and Phase 5 handoff:
+reports/phase4_pilot_report.md
+reports/phase4_full_run_estimates.json
+GO for Phase 5 using existing month-port batching, frozen lists, validation,
+cache reuse and bounded retries. Full plan: 1,260 batches before retries;
+9 production caches revalidated, leaving 1,251 additional downloads if caches
+remain valid. Illustrative mean-scaled estimates: 312,760 rows and 159.7 MB
+saved raw JSON/CSV/metadata; possible-key ceiling: 378,000. Runtime scenario:
+assumed 1-3 seconds per fresh request gives 21-63 minutes for 1,260 fresh
+requests, excluding other processing/delays. These are rough assumptions,
+not statistical bounds or measured HTTP/end-to-end performance. Record real
+request measurements during Phase 5; full extraction is not executed here.
 
 Complete the nine-batch pilot before starting Phase 5's full extraction.
 Phase 4.2 records the plan; Phase 4.3 records the validated extraction outputs.
