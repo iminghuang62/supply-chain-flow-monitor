@@ -40,6 +40,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 5.2: verify scoped requests, private key handling and bounded failure/retry behavior offline.
 - [x] Complete Phase 5.3: add extraction run IDs, attempt measurements, batch outcomes and saved progress; verify offline.
 - [x] Complete Phase 5.4: extract all 1,260 frozen batches and verify the saved files and counts (325,287 records).
+- [x] Complete Phase 5.5: verify a full cached rerun, interrupted recovery and damaged-cache handling without HTTP requests.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
 for evidence, estimates, limitations and the Phase 5 handoff.
@@ -71,7 +72,13 @@ batches and 325,287 records: 1,251 fresh downloads plus nine verified caches.
 The 3,780 expected raw/metadata/CSV files occupy 165.1 MB and remain local and
 ignored. The completed run had no retries, failures or quality flags and took
 11.45 minutes. These files have not been loaded into MySQL by this step.
-Phase 5.5-5.7, full-dataset quality auditing and database loading remain pending.
+**Phase 5.5 is complete.** The
+[resume verification](reports/phase5_resume_verification.md) and
+[results](reports/phase5_resume_results.json) record a full offline rerun:
+1,260 cached batches, 325,287 records, zero HTTP calls and no changed dataset
+bytes. Temporary fixtures verified interrupted recovery, five damaged-cache
+failures and rebuilding a missing CSV from valid raw data. Phase 5.6-5.7,
+full-dataset quality auditing and database loading remain pending.
 
 ## Project layout
 
@@ -215,7 +222,7 @@ five selection years. Each December all-country total and its country-detail
 sum must match the corresponding sum of 12 saved monthly `GEN_VAL_MO` values.
 This validates 1,500 annual port–HS2 totals against the 18,000-observation
 monthly baseline. The monthly extractor below retrieves country-level facts;
-the complete historical run remains pending.
+the complete selected historical download was completed in Phase 5.4.
 
 The coverage denominator is **$6,865,285,646,084**, the all-country value within
 the selected port/HS2 scope, rather than nationwide imports. Successful runs

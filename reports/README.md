@@ -87,7 +87,17 @@ completed all 1,260 batches: 1,251 downloads and nine caches, totaling 325,287
 records with no retries or quality flags. The reviewed inventory includes the
 paths, hashes, sizes and counts for all 3,780 expected output files. Extracts
 remain local and ignored. The earlier restricted-network failure is explained
-separately from the successful run. Phase 5.5-5.7 and MySQL full loading are pending.
+separately from the successful run. That report describes the Phase 5.4 checkpoint.
+
+Phase 5.5 is complete in
+[phase5_resume_verification.md](phase5_resume_verification.md) and
+[phase5_resume_results.json](phase5_resume_results.json). The full rerun reused
+all 1,260 cached batches, with 325,287 records, no HTTP attempts and identical
+fingerprints for all 3,780 files. Temporary fixtures verified interrupted
+recovery, five safe damaged-cache failures and exact CSV rebuilding from valid
+raw cache. The four new safeguard tests passed; the suite reported 98 tests
+with six database integration classes skipped. No credentials or database
+were accessed. Phase 5.6-5.7 and full MySQL loading remain pending.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

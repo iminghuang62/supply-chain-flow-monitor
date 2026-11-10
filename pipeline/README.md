@@ -186,8 +186,8 @@ time. See the [metrics verification](../reports/phase5_request_metrics_verificat
 and [simulated example](../reports/phase5_request_metrics_example.json).
 A hard process kill or unwritable disk can leave only the last checkpoint;
 it does not guarantee a finalized report or an in-flight attempt measurement.
-The completed Phase 5.4 extraction is recorded below; full-dataset Phase 5.5
-resume verification remains pending.
+The completed Phase 5.4 extraction and Phase 5.5 offline resume verification
+are recorded below.
 
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
@@ -203,7 +203,37 @@ files exist and their hashes/counts match the manifest and run evidence; see
 the [full extraction verification](../reports/phase5_extraction_verification.md)
 and [file inventory](../reports/phase5_extraction_results.json). Downloads remain
 ignored under data/raw and data/processed; execution reports remain local.
-Phase 5.5-5.7 and full-dataset validation/loading remain pending.
+Phase 5.6-5.7 and full-dataset validation/loading remain pending.
+
+`verify_extraction_resume.py` completes Phase 5.5. Preview verifies all 3,780
+file hashes and sizes against the Phase 5.4 inventory, without writes or reruns:
+
+```bash
+python -m pipeline.verify_extraction_resume
+```
+
+An explicit repeat reprocesses all cached files with HTTP, Python sockets,
+environment-file reads and new network sessions blocked:
+
+```bash
+python -m pipeline.verify_extraction_resume --execute
+```
+
+The completed offline run reused 1,260 caches and produced 325,287 records,
+with zero HTTP attempts or downloads and identical before/after fingerprints
+for all raw, metadata and CSV files. Raw and metadata files are not rewritten;
+processed CSVs are regenerated with identical bytes. A new ignored execution
+report records this rerun. Existing retrieval timestamps, source run references
+and unknown historical measurements remain intact.
+
+The verifier also creates three temporary mock batches, interrupts after the
+first is saved, and resumes only the two unfinished requests. Temporary damaged
+raw/metadata cases stop safely; a missing temporary CSV is rebuilt from valid
+raw cache without HTTP. No production file is removed for these cases.
+Results are [recorded here](../reports/phase5_resume_verification.md).
+This command requires the matching local Phase 5.4 snapshot; Git alone does
+not provide ignored caches. Missing or changed production files stop preflight
+without downloading replacements. No MySQL operation is performed.
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then
