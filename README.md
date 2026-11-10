@@ -42,6 +42,14 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 5.4: extract all 1,260 frozen batches and verify the saved files and counts (325,287 records).
 - [x] Complete Phase 5.5: verify a full cached rerun, interrupted recovery and damaged-cache handling without HTTP requests.
 - [x] Complete Phase 5.6: independently reconcile all 1,260 saved batch outcomes, file contents and counts against the manifest and original execution.
+- [x] Complete Phase 5.7: consolidate the extraction report, verified inventory and Phase 6 handoff instructions.
+
+**Phase 5 is complete.** Start with the
+[final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
+and [verified handoff results](reports/phase5_handoff_results.json). The selected
+dataset is saved locally: 1,260 batches, 325,287 records and 3,780 files. Detailed
+quality auditing follows in Phase 6 and full MySQL loading in Phase 7. Git does
+not include the ignored extracts; the handoff explains separate dataset transfer.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
 for evidence, estimates, limitations and the Phase 5 handoff.
@@ -86,8 +94,8 @@ failures and rebuilding a missing CSV from valid raw data.
 1,260 saved batches, 3,780 files and 325,287 raw/processed records against the
 manifest, metadata, inventory and original execution report. All 84 months have
 15 validated port outcomes, with no missing or unexplained batches. The audit
-made no HTTP requests or data changes. Phase 5.7, full-dataset quality auditing
-and database loading remain pending.
+made no HTTP requests or data changes. Phase 5.7's consolidated handoff is linked
+above; full-dataset quality auditing and database loading remain pending.
 
 ## Project layout
 

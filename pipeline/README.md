@@ -203,8 +203,9 @@ files exist and their hashes/counts match the manifest and run evidence; see
 the [full extraction verification](../reports/phase5_extraction_verification.md)
 and [file inventory](../reports/phase5_extraction_results.json). Downloads remain
 ignored under data/raw and data/processed; execution reports remain local.
-Phase 5.6's completeness audit is described below. Phase 5.7 and full-dataset
-validation/loading remain pending.
+Phase 5.6's completeness audit is described below. Phase 5.7's
+[final extraction report and handoff](../reports/phase5_extraction_report.md)
+complete Phase 5; full-dataset validation/loading remain pending.
 
 `verify_extraction_resume.py` completes Phase 5.5. Preview verifies all 3,780
 file hashes and sizes against the Phase 5.4 inventory, without writes or reruns:
@@ -254,8 +255,18 @@ Only [the completeness report](../reports/phase5_completeness_verification.md)
 and its JSON results are written. Failed data checks produce issues and a
 nonzero exit; invalid manifest/reference files stop before replacing reports.
 The matching local caches and original ignored execution report are required.
-No API key, downloads, MySQL connection or automatic repairs are used. Phase
-5.7 and the detailed Phase 6 audit/full MySQL load remain pending.
+No API key, downloads, MySQL connection or automatic repairs are used.
+
+Phase 5.7 consolidates the completed extraction in
+[the final report](../reports/phase5_extraction_report.md) and
+[handoff results](../reports/phase5_handoff_results.json). A fresh read-only
+audit matched the same 1,260 batches and dataset fingerprint without rewriting
+earlier evidence. The report separates successful extraction, earlier failed
+execution and cached verification measurements, explains ignored-file transfer,
+and provides read-only verification commands for the receiving teammate.
+The existing Phase 5.4 inventory remains authoritative; original raw data,
+metadata, run identities and unknown historical measurements are preserved.
+Phase 6 quality auditing and Phase 7 full MySQL loading remain pending.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

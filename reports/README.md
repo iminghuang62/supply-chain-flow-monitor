@@ -109,7 +109,19 @@ zero failed/unexplained batches and zero no-data batches. Source bytes remain
 unchanged. Seven new tests cover missing/corrupt/mismatched files, duplicates,
 execution inconsistencies, confirmed empty responses, missing weights versus
 zeros, private-path rejection and failed-audit reporting. No API, credentials
-or MySQL access is needed. Phase 5.7 and full-dataset quality/loading remain pending.
+or MySQL access is needed. That report describes the Phase 5.6 checkpoint.
+
+**Phase 5 is complete.** Phase 5.7's
+[final extraction report and Phase 6 handoff](phase5_extraction_report.md) and
+[handoff results](phase5_handoff_results.json) consolidate the completed work.
+A fresh read-only audit matched all 1,260 batches, 325,287 records, 3,780 files
+and the Phase 5.5/5.6 dataset fingerprint. Evidence hashes connect the original
+successful and failed runs, cached verification, inventory and current snapshot.
+The report explains separate transfer of ignored data, reproduction commands,
+preserved unknown measurements and remaining Phase 6/7 work. It does not claim
+that the teammate has already received the data or that the full dataset is
+loaded into MySQL. Earlier checkpoint reports and their historical pending
+flags remain unchanged.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.
