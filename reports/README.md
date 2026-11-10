@@ -61,7 +61,7 @@ and [phase5_manifest_verification.md](phase5_manifest_verification.md). The mani
 records all 1,260 requests with shared filters and 3,780 distinct output paths.
 It contains no download outcomes or secrets. Regenerate offline with
 `python -m pipeline.plan_extraction`; use `--check` for a read-only byte comparison
-against the current verified frozen scope. Actual full extraction is still pending.
+against the current verified frozen scope. Completed extraction is recorded below.
 
 Phase 5.2 is recorded in
 [phase5_request_safety_verification.md](phase5_request_safety_verification.md).
@@ -78,7 +78,16 @@ responses and a mock clock; it is not a download result or runtime estimate.
 All 33 focused extractor tests passed; the full suite reported 94 tests with six
 database integration classes skipped. New ignored execution reports record run
 IDs, per-attempt byte/time metrics, outcomes and progress checkpoints. Historical
-reports and caches remain unchanged. Phase 5.4-5.7 are pending.
+reports and caches remain unchanged. That report describes the Phase 5.3 checkpoint.
+
+Phase 5.4 is complete in
+[phase5_extraction_verification.md](phase5_extraction_verification.md) and
+[phase5_extraction_results.json](phase5_extraction_results.json). The real run
+completed all 1,260 batches: 1,251 downloads and nine caches, totaling 325,287
+records with no retries or quality flags. The reviewed inventory includes the
+paths, hashes, sizes and counts for all 3,780 expected output files. Extracts
+remain local and ignored. The earlier restricted-network failure is explained
+separately from the successful run. Phase 5.5-5.7 and MySQL full loading are pending.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

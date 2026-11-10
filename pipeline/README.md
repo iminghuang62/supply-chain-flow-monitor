@@ -186,7 +186,8 @@ time. See the [metrics verification](../reports/phase5_request_metrics_verificat
 and [simulated example](../reports/phase5_request_metrics_example.json).
 A hard process kill or unwritable disk can leave only the last checkpoint;
 it does not guarantee a finalized report or an in-flight attempt measurement.
-Full extraction and Phase 5.5 resume verification remain pending.
+The completed Phase 5.4 extraction is recorded below; full-dataset Phase 5.5
+resume verification remains pending.
 
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
@@ -194,7 +195,15 @@ no key in plans, caches, or reports. Execution reports under
 completion. The January 2019 Los Angeles batch has 259 rows. Phase 4.3 completed
 the nine-batch pilot with 2,234 unique records; see the
 [extraction verification](../reports/phase4_extraction_verification.md) for
-results and exact scoped rerun commands. The full historical run is pending.
+results and exact scoped rerun commands. Phase 5.4 completed the full frozen
+2019-2025 extraction: 1,260 batches and 325,287 records, using 1,251 fresh
+downloads and nine unchanged caches. The completed execution report records
+687.100285 seconds elapsed, with no retries or quality flags. All 3,780 expected
+files exist and their hashes/counts match the manifest and run evidence; see
+the [full extraction verification](../reports/phase5_extraction_verification.md)
+and [file inventory](../reports/phase5_extraction_results.json). Downloads remain
+ignored under data/raw and data/processed; execution reports remain local.
+Phase 5.5-5.7 and full-dataset validation/loading remain pending.
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then
