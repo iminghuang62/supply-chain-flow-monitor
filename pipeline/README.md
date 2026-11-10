@@ -266,7 +266,28 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6 quality auditing and Phase 7 full MySQL loading remain pending.
+Phase 6.1 input verification is complete as described below; remaining row-level
+quality work and Phase 7 full MySQL loading remain pending.
+
+`verify_quality_inputs.py` implements Phase 6.1:
+
+```bash
+python -m pipeline.verify_quality_inputs
+```
+
+It verifies frozen selections, the manifest and baseline bindings against the
+Phase 5 handoff, then reads every approved raw/metadata/CSV file. Checks include
+sizes and SHA-256 hashes, metadata requests/provenance, the 15 distinct raw
+fields, consistent repeated columns, row widths, processed headers and
+structural counts. Valid 204/null and header-only 200 outcomes are supported.
+A second hash pass checks that inputs did not change during verification.
+No raw values are converted or filtered, and no extraction rerun, credential
+read, API call or MySQL connection occurs. Only the
+[Phase 6.1 report](../reports/phase6_input_verification.md) and JSON results are
+written. Invalid data produces issues and nonzero exit; invalid references stop
+before replacing reports. Matching ignored caches and the original extraction
+report are required. Phase 6.2-6.7 must still apply the row-level quality and
+database compatibility policies before approving records for Phase 7.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

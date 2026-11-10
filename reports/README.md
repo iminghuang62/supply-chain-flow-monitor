@@ -6,8 +6,8 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 is complete. Phase 6's detailed quality audit and Phase 7's full MySQL
-load remain pending. Earlier step reports are historical checkpoints; their
+Phase 5 and Phase 6.1 input verification are complete. Phase 6.2-6.7 and Phase
+7's full MySQL load remain pending. Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
 ## Scope selection and schema
@@ -52,6 +52,17 @@ The complete selected dataset has 1,260 batches, 325,287 records and 3,780
 raw/metadata/CSV files. Use only the manifest-listed files for Phase 6.
 JSON results and CSV evidence support verification; they are not duplicates
 of the readable reports. Preserve files referenced by hashes or pipeline code.
+
+## Phase 6 evidence
+
+| Step | Report | Structured evidence |
+| --- | --- | --- |
+| 6.1 Input integrity and schema | [Verification](phase6_input_verification.md) | [Results](phase6_input_results.json) |
+
+All 1,260 batches and 3,780 files passed without input changes. Required fields,
+agreeing repeated columns, metadata bindings, CSV structure and structural counts
+were verified. Ten focused tests passed; the full suite reported 115 tests with
+six database integration skips. This does not complete row-level quality approval.
 
 ## Other references and generated files
 

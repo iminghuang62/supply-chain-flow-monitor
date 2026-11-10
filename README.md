@@ -43,6 +43,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 5.5: verify a full cached rerun, interrupted recovery and damaged-cache handling without HTTP requests.
 - [x] Complete Phase 5.6: independently reconcile all 1,260 saved batch outcomes, file contents and counts against the manifest and original execution.
 - [x] Complete Phase 5.7: consolidate the extraction report, verified inventory and Phase 6 handoff instructions.
+- [x] Complete Phase 6.1: verify all saved input files, metadata bindings and raw/CSV response structures without changing data.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -95,7 +96,17 @@ failures and rebuilding a missing CSV from valid raw data.
 manifest, metadata, inventory and original execution report. All 84 months have
 15 validated port outcomes, with no missing or unexplained batches. The audit
 made no HTTP requests or data changes. Phase 5.7's consolidated handoff is linked
-above; full-dataset quality auditing and database loading remain pending.
+above; the remaining Phase 6 row-level quality audit and database loading remain pending.
+
+**Phase 6.1 is complete.** The
+[input verification](reports/phase6_input_verification.md) and
+[results](reports/phase6_input_results.json) confirm all 1,260 batches and 3,780
+files match the Phase 5 snapshot. Required raw fields, agreeing repeated Census
+columns, metadata bindings and CSV structure passed, with 325,287 raw/processed
+rows. Inputs remained unchanged; no credentials were read and no API or MySQL
+calls were made.
+Phase 6.2-6.7 still determine row-level acceptance, exclusions/rejections and
+the approved loading inputs; Phase 7's full MySQL load remains pending.
 
 ## Project layout
 
