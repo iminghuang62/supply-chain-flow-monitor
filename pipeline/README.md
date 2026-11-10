@@ -156,6 +156,38 @@ JSON-escaped key echoes are rejected before saving. See the
 This timeout is not a total wall-clock deadline, and bounded retries cannot
 guarantee that a future request will succeed.
 
+Phase 5.3 adds schema-2 execution reports named
+`run_UTCSTAMP_EXTRACTION_RUN_ID.json` under `reports/generated/mvp_extraction/`.
+Each accepted execution creates a UUID run ID and an initial report before key
+loading or session setup. Previews do not create execution reports. Reports are
+saved atomically after each completed batch and finalized on ordinary failure
+or Ctrl+C. Completed batches remain in `batches`; a failed/interrupted batch is
+recorded separately in `failed_batch`. Run status may be `running`, `complete`,
+`failed` or `interrupted`; CLI interruption exits with code 130.
+
+Each batch records public parameters, output paths, raw/processed counts, flags,
+source provenance and `request_attempts`. Attempts record HTTP status, decoded
+response-body bytes, monotonic request duration, requested/actual retry waits
+and safe failure categories. Requests without a response have unknown status
+and body size, rather than zero. Retries count additional attempts actually
+started; an interrupted wait alone does not count as a retry. Totals separate
+completed downloads and cache hits; no-data batches are a subset of completed
+batches. Known byte sums include error responses and report unknown-attempt
+counts separately. Saved JSON/CSV sizes are distinct from response-body bytes;
+neither represents compressed wire traffic or database storage.
+
+New downloads add their run ID and final successful attempt's byte/time metrics
+to source metadata. Cached raw JSON and metadata are never rewritten to add
+measurements. Their original retrieval time and source run remain intact;
+older unmeasured history remains unknown. A cache hit has zero current HTTP
+attempts and a null batch request duration. Run-level request time is the sum
+of measured current attempts, separate from retry waits and total execution
+time. See the [metrics verification](../reports/phase5_request_metrics_verification.md)
+and [simulated example](../reports/phase5_request_metrics_example.json).
+A hard process kill or unwritable disk can leave only the last checkpoint;
+it does not guarantee a finalized report or an in-flight attempt measurement.
+Full extraction and Phase 5.5 resume verification remain pending.
+
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
 `reports/generated/mvp_extraction/` distinguish partial runs from full-MVP

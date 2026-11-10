@@ -14,6 +14,7 @@ from dataclasses import dataclass
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
+from uuid import uuid4
 
 from pipeline.scope import ROOT, FrozenScope, load_frozen_scope
 
@@ -155,35 +156,76 @@ def retry_delay(response, attempt):
     return delay
 
 
-def fetch_payload(session, params, key):
+def wait_before_retry(attempt, delay):
+    attempt["retry_wait_requested_seconds"] = delay
+    started = time.perf_counter()
+    try:
+        time.sleep(delay)
+    except KeyboardInterrupt:
+        attempt["failure_category"] = "interrupted"
+        raise
+    finally:
+        attempt["retry_wait_seconds"] = round(time.perf_counter() - started, 6)
+
+
+def fetch_payload(session, params, key, *, attempts=None):
     """Never expose authenticated URLs, response bodies, or keys in errors."""
     import requests
     if not isinstance(key, str) or not key.strip():
         raise ValueError("Set your own CENSUS_API_KEY before downloading.")
+    attempts = attempts if attempts is not None else []
     for attempt in range(MAX_REQUEST_ATTEMPTS):
+        measured = {"attempt_number": attempt + 1, "http_status": None,
+                    "request_duration_seconds": None, "response_body_bytes": None,
+                    "failure_category": None, "retry_wait_requested_seconds": 0,
+                    "retry_wait_seconds": 0}
+        attempts.append(measured)
+        started = time.perf_counter()
         try:
             response = session.get(API_URL, params={**params, "key": key},
                                    timeout=REQUEST_TIMEOUT_SECONDS, allow_redirects=False)
-        except requests.RequestException:
+        except KeyboardInterrupt:
+            measured["failure_category"] = "interrupted"
+            raise
+        except requests.RequestException as error:
+            measured["failure_category"] = "timeout" if isinstance(error, requests.Timeout) else "request_error"
+            measured["request_duration_seconds"] = round(time.perf_counter() - started, 6)
             if attempt < MAX_REQUEST_ATTEMPTS - 1:
-                time.sleep(2 ** attempt)
+                wait_before_retry(measured, 2 ** attempt)
                 continue
             raise ValueError("Census request failed after three attempts.") from None
+        finally:
+            if measured["request_duration_seconds"] is None:
+                measured["request_duration_seconds"] = round(time.perf_counter() - started, 6)
+        measured["http_status"] = response.status_code
+        # requests.content is the decoded response body, not compressed wire traffic.
+        if isinstance(response.content, (bytes, bytearray)):
+            measured["response_body_bytes"] = len(response.content)
         if response.status_code in RETRYABLE_HTTP_STATUSES and attempt < MAX_REQUEST_ATTEMPTS - 1:
-            time.sleep(retry_delay(response, attempt))
+            measured["failure_category"] = "http_error"
+            try:
+                delay = retry_delay(response, attempt)
+            except ValueError:
+                measured["failure_category"] = "retry_after_limit"
+                raise
+            wait_before_retry(measured, delay)
             continue
         if response.status_code not in (200, 204):
+            measured["failure_category"] = "redirect" if 300 <= response.status_code < 400 else "http_error"
             raise ValueError(f"Census request failed (HTTP {response.status_code}); private details omitted.")
         if response.status_code == 204:
             return None, 204
         if key in response.text:
+            measured["failure_category"] = "secret_echo"
             raise ValueError("Response contains private request details; it will not be saved.")
         try:
             payload = response.json()
         except ValueError:
+            measured["failure_category"] = "invalid_json"
             raise ValueError("Census did not return valid JSON; private details omitted.") from None
         # JSON escape sequences may hide a key from the raw-text check above.
         if key in json.dumps(payload, ensure_ascii=False):
+            measured["failure_category"] = "secret_echo"
             raise ValueError("Response contains private request details; it will not be saved.")
         return payload, 200
 
@@ -211,39 +253,110 @@ def cache_paths(root, scope, batch):
     return raw, raw.with_suffix(".meta.json"), Path(root) / "data/processed" / relative.with_suffix(".csv")
 
 
-def process_batch(root, scope, batch, session, key):
+def process_batch(root, scope, batch, session, key, *, outcome=None, extraction_run_id=None):
     params = request_params(scope, batch)
     raw, meta, processed = cache_paths(root, scope, batch)
     cached = raw.exists() or meta.exists()
-    if cached:
-        if not raw.is_file() or not meta.is_file():
-            raise ValueError("Incomplete cache; review/remove the incomplete pair before retrying.")
-        content = raw.read_bytes()
-        metadata = json.loads(meta.read_text(encoding="utf-8"))
-        if (metadata.get("scope_sha256") != scope.sha256 or metadata.get("request") != params
-                or metadata.get("payload_sha256") != hashlib.sha256(content).hexdigest()):
-            raise ValueError("Cached batch does not match its scope, request, or checksum.")
-        payload, status = json.loads(content), metadata.get("http_status")
-    else:
-        payload, status = fetch_payload(session, params, key)
-    records = parse_payload(payload, scope, batch, status=status)
-    if not cached:
-        content = json_bytes(payload)
-        metadata = {"scope_version": scope.scope_version, "scope_sha256": scope.sha256,
-                    "endpoint": API_URL, "request": params, "http_status": status,
-                    "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
-                    "payload_sha256": hashlib.sha256(content).hexdigest(), "row_count": len(records),
-                    "data_status": "observed_rows" if records else "no_data"}
-        atomic_write(raw, content)
-        atomic_write(meta, json_bytes(metadata))
-    output = io.StringIO(newline="")
-    writer = csv.DictWriter(output, fieldnames=OUTPUT_FIELDS)
-    writer.writeheader()
-    writer.writerows(records)
-    atomic_write(processed, output.getvalue().encode("utf-8"))
-    return {"period": batch.period, "port_code": batch.port_code, "hs2_codes": list(batch.hs2_codes),
-            "rows": len(records), "cached": cached, "data_status": "observed_rows" if records else "no_data",
-            "quality_flagged_rows": sum(bool(row["quality_flags"]) for row in records)}
+    summary = outcome if outcome is not None else {}
+    summary.update(batch_id=f"{batch.period}_{raw.stem}",
+                   period=batch.period, port_code=batch.port_code, hs2_codes=list(batch.hs2_codes),
+                   cached=cached, status="running", data_status=None, raw_rows=None,
+                   rows=0, processed_rows=0, quality_flagged_rows=None, request_attempts=[],
+                   failure_category=None, raw_file_bytes=None, processed_file_bytes=None,
+                   request_parameters=params,
+                   files=dict(zip(("raw_json", "metadata_json", "processed_csv"),
+                                  (p.relative_to(root).as_posix() for p in (raw, meta, processed)))))
+    stage = "cache_error" if cached else "request_error"
+    try:
+        if cached:
+            if not raw.is_file() or not meta.is_file():
+                raise ValueError("Incomplete cache; review/remove the incomplete pair before retrying.")
+            content = raw.read_bytes()
+            metadata = json.loads(meta.read_text(encoding="utf-8"))
+            if (metadata.get("scope_sha256") != scope.sha256 or metadata.get("request") != params
+                    or metadata.get("payload_sha256") != hashlib.sha256(content).hexdigest()):
+                raise ValueError("Cached batch does not match its scope, request, or checksum.")
+            payload, status = json.loads(content), metadata.get("http_status")
+        else:
+            payload, status = fetch_payload(session, params, key, attempts=summary["request_attempts"])
+        summary["raw_rows"] = (0 if status == 204 else len(payload) - 1
+                               if isinstance(payload, list) and payload and isinstance(payload[0], list) else None)
+        stage = "validation_error"
+        records = parse_payload(payload, scope, batch, status=status)
+        summary["quality_flagged_rows"] = sum(bool(row["quality_flags"]) for row in records)
+        stage = "file_error"
+        if not cached:
+            content = json_bytes(payload)
+            final_attempt = summary["request_attempts"][-1]
+            metadata = {"scope_version": scope.scope_version, "scope_sha256": scope.sha256,
+                        "endpoint": API_URL, "request": params, "http_status": status,
+                        "retrieved_at_utc": datetime.now(timezone.utc).isoformat(),
+                        "payload_sha256": hashlib.sha256(content).hexdigest(), "row_count": len(records),
+                        "data_status": "observed_rows" if records else "no_data",
+                        "extraction_run_id": extraction_run_id,
+                        "retrieval_measurements": {
+                            "response_body_bytes": final_attempt["response_body_bytes"],
+                            "request_duration_seconds": final_attempt["request_duration_seconds"],
+                            "http_attempts": len(summary["request_attempts"]),
+                            "retries": len(summary["request_attempts"]) - 1}}
+            atomic_write(raw, content)
+            atomic_write(meta, json_bytes(metadata))
+        summary["raw_file_bytes"] = len(content)
+        summary["source"] = {"retrieved_at_utc": metadata.get("retrieved_at_utc"),
+                             "extraction_run_id": metadata.get("extraction_run_id"),
+                             "payload_sha256": metadata["payload_sha256"], "http_status": status,
+                             "retrieval_measurements": metadata.get("retrieval_measurements"),
+                             "source_last_update_values": sorted({str(row["source_last_update"])
+                                 for row in records if row["source_last_update"] is not None})}
+        output = io.StringIO(newline="")
+        writer = csv.DictWriter(output, fieldnames=OUTPUT_FIELDS)
+        writer.writeheader()
+        writer.writerows(records)
+        csv_content = output.getvalue().encode("utf-8")
+        atomic_write(processed, csv_content)
+        summary.update(rows=len(records), processed_rows=len(records), processed_file_bytes=len(csv_content),
+                       data_status="observed_rows" if records else "no_data", status="complete")
+        return summary
+    except KeyboardInterrupt:
+        summary.update(status="interrupted", failure_category="interrupted")
+        raise
+    except Exception:
+        attempts = summary["request_attempts"]
+        failure = attempts[-1]["failure_category"] if stage == "request_error" and attempts else None
+        summary.update(status="failed", failure_category=failure or stage)
+        raise
+    finally:
+        attempts = summary["request_attempts"]
+        summary["http_attempts"] = len(attempts)
+        summary["retries"] = max(0, len(attempts) - 1)
+        summary["request_duration_seconds"] = (round(sum(a["request_duration_seconds"] or 0 for a in attempts), 6)
+                                                if attempts else None)
+
+
+def run_totals(report):
+    completed = report["batches"]
+    other = report.get("failed_batch") or report.get("active_batch")
+    outcomes = completed + ([other] if other else [])
+    attempts = [a for b in outcomes for a in b.get("request_attempts", [])]
+    return {"planned_batches": report["plan"]["planned_batches"],
+            "completed_batches": len(completed),
+            "downloaded_batches": sum(not b["cached"] for b in completed),
+            "cached_batches": sum(b["cached"] for b in completed),
+            "no_data_batches": sum(b["data_status"] == "no_data" for b in completed),
+            "failed_batches": sum(b["status"] == "failed" for b in outcomes),
+            "interrupted_batches": sum(b["status"] == "interrupted" for b in outcomes),
+            "not_started_batches": report["plan"]["planned_batches"] - len(outcomes),
+            "http_attempts": len(attempts), "retries": sum(b.get("retries", 0) for b in outcomes),
+            "raw_rows_known_total": sum(b["raw_rows"] for b in outcomes if b.get("raw_rows") is not None),
+            "raw_rows_unknown_batches": sum(b.get("raw_rows") is None for b in outcomes),
+            "processed_rows": sum(b.get("processed_rows", 0) for b in outcomes),
+            "quality_flagged_rows": sum(b.get("quality_flagged_rows") or 0 for b in completed),
+            "response_body_bytes_known_total": sum(a["response_body_bytes"] for a in attempts
+                                                   if a["response_body_bytes"] is not None),
+            "response_body_bytes_unknown_attempts": sum(a["response_body_bytes"] is None for a in attempts),
+            "request_duration_seconds": round(sum(a["request_duration_seconds"] or 0 for a in attempts), 6),
+            "retry_wait_requested_seconds": sum(a["retry_wait_requested_seconds"] for a in attempts),
+            "retry_wait_seconds": round(sum(a["retry_wait_seconds"] for a in attempts), 6)}
 
 
 def make_plan(scope, batches):
@@ -271,40 +384,77 @@ def run(*, execute=False, month=None, port=None, hs2=None, limit=None,
     if not execute:
         print("Preview only: no API or database access. Use --execute to download this plan.")
         return plan
-    # Secrets are needed only for a cache miss; cached runs need no key.
-    needs_key = any(not cache_paths(root, scope, batch)[0].is_file() for batch in batches)
-    if key is None and needs_key:
-        from dotenv import load_dotenv
-        load_dotenv(Path(root) / ".env", override=False)
-        key = os.getenv("CENSUS_API_KEY", "").strip()
-    if not key and needs_key:
-        raise ValueError("Set your own CENSUS_API_KEY in the ignored .env before downloading.")
-    owned_session = session is None
-    if owned_session:
-        import requests
-        session = requests.Session()
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
-    report_path = Path(root) / "reports/generated/mvp_extraction" / f"run_{stamp}.json"
-    report = {"plan": plan, "started_at_utc": datetime.now(timezone.utc).isoformat(),
-              "status": "running", "full_mvp_complete": False, "batches": []}
+    run_id = uuid4().hex
+    report_path = Path(root) / "reports/generated/mvp_extraction" / f"run_{stamp}_{run_id}.json"
+    report = {"report_schema_version": 2, "extraction_run_id": run_id, "plan": plan,
+              "started_at_utc": datetime.now(timezone.utc).isoformat(), "finished_at_utc": None,
+              "status": "running", "full_mvp_complete": False, "failure_category": None,
+              "execution_duration_seconds": None, "batches": [], "active_batch": None,
+              "failed_batch": None}
+    started = time.perf_counter()
+    owned_session = session is None
+
+    def checkpoint():
+        report["totals"] = run_totals(report)
+        atomic_write(report_path, json_bytes(report))
+
+    checkpoint()
+    stage = "authentication"
     try:
+        # Secrets are needed only for a cache miss; cached runs need no key.
+        needs_key = any(not cache_paths(root, scope, batch)[0].is_file() for batch in batches)
+        if key is None and needs_key:
+            from dotenv import load_dotenv
+            load_dotenv(Path(root) / ".env", override=False)
+            key = os.getenv("CENSUS_API_KEY", "").strip()
+        if needs_key:
+            if not isinstance(key, str) or not key.strip():
+                raise ValueError("Set your own CENSUS_API_KEY in the ignored .env before downloading.")
+            key = key.strip()
+        stage = "session_setup"
+        if owned_session:
+            import requests
+            session = requests.Session()
+        stage = "batch_error"
         for index, batch in enumerate(batches, 1):
-            summary = process_batch(root, scope, batch, session, key)
+            summary = {}
+            report["active_batch"] = summary
+            process_batch(root, scope, batch, session, key, outcome=summary, extraction_run_id=run_id)
             report["batches"].append(summary)
+            report["active_batch"] = None
+            checkpoint()
             print(f"[{index}/{len(batches)}] {batch.period} port {batch.port_code}: "
                   f"{summary['rows']} rows ({'cache' if summary['cached'] else 'download'}).")
         report["status"] = "complete"
         report["full_mvp_complete"] = (len(batches) == len(scope.months) * len(scope.ports)
                                         and all(b.hs2_codes == scope.hs2_codes for b in batches))
         return report
+    except KeyboardInterrupt:
+        report["status"] = "interrupted"
+        report["failure_category"] = "interrupted"
+        raise
     except Exception:
         report["status"] = "failed"
+        report["failure_category"] = ((report["active_batch"] or {}).get("failure_category") or stage)
         raise
     finally:
+        if report["active_batch"] is not None:
+            active = report["active_batch"]
+            if active.get("status") == "complete":
+                if not any(batch is active for batch in report["batches"]):
+                    report["batches"].append(active)
+            else:
+                active.update(status=report["status"], failure_category=report["failure_category"])
+                report["failed_batch"] = active
+            report["active_batch"] = None
         report["finished_at_utc"] = datetime.now(timezone.utc).isoformat()
-        atomic_write(report_path, json_bytes(report))
-        if owned_session:
-            session.close()
+        report["execution_duration_seconds"] = round(time.perf_counter() - started, 6)
+        try:
+            checkpoint()
+        finally:
+            if owned_session and session is not None:
+                session.close()
         print(f"Run evidence: {report_path.relative_to(root)}")
 
 
@@ -318,6 +468,9 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         return run(**vars(args))
+    except KeyboardInterrupt:
+        print("INTERRUPTED: Extraction stopped; check the saved run report and verified caches before resuming.")
+        raise SystemExit(130) from None
     except (ValueError, OSError):
         print("FAIL: Extraction stopped. Check scope, cache integrity, configuration, and network access; "
               "private error details omitted. No unvalidated batch was saved.")

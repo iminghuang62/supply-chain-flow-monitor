@@ -48,12 +48,19 @@ class ExtractMVPTests(unittest.TestCase):
     def response(self, payload=None, status=200, headers=None):
         response = Mock(status_code=status, headers=headers or {})
         response.text = json.dumps(payload)
+        response.content = b"" if status == 204 else response.text.encode("utf-8")
         response.json.return_value = payload
         return response
 
     def quiet_run(self, **kwargs):
         with redirect_stdout(io.StringIO()):
             return extractor.run(root=self.root, scope=self.scope, **kwargs)
+
+    def saved_run(self, run_id=None):
+        pattern = f"run_*_{run_id}.json" if run_id else "run_*.json"
+        paths = list((self.root / "reports/generated/mvp_extraction").glob(pattern))
+        self.assertEqual(len(paths), 1)
+        return json.loads(paths[0].read_bytes())
 
     def test_complete_plan_has_only_explicit_frozen_filters(self):
         batches = extractor.plan_batches(self.scope)
@@ -359,6 +366,186 @@ class ExtractMVPTests(unittest.TestCase):
             extractor.process_batch(self.root, self.scope, self.batch, session, "fake-secret")
         self.assertNotIn("fake-secret", str(error.exception))
         self.assertFalse((self.root / "data").exists())
+
+    def test_success_metrics_have_real_byte_counts_monotonic_timing_and_run_lineage(self):
+        session = Mock()
+        response = self.response(self.payload())
+        session.get.return_value = response
+        with patch("pipeline.extract_mvp.time.perf_counter", side_effect=[0, 1, 3, 10]):
+            report = self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        batch = report["batches"][0]
+        self.assertEqual((report["report_schema_version"], len(report["extraction_run_id"])), (2, 32))
+        self.assertEqual(report, self.saved_run(report["extraction_run_id"]))
+        self.assertIsNotNone(report["finished_at_utc"])
+        self.assertEqual(report["execution_duration_seconds"], 10)
+        self.assertEqual((batch["http_attempts"], batch["retries"], batch["request_duration_seconds"]), (1, 0, 2))
+        attempt = batch["request_attempts"][0]
+        self.assertEqual((attempt["http_status"], attempt["response_body_bytes"], attempt["failure_category"]),
+                         (200, len(response.content), None))
+        self.assertEqual((batch["raw_rows"], batch["processed_rows"]), (1, 1))
+        self.assertEqual(batch["raw_file_bytes"], (self.root / batch["files"]["raw_json"]).stat().st_size)
+        metadata = json.loads((self.root / batch["files"]["metadata_json"]).read_bytes())
+        self.assertEqual(metadata["extraction_run_id"], report["extraction_run_id"])
+        self.assertEqual(metadata["retrieval_measurements"]["response_body_bytes"], len(response.content))
+        self.assertEqual(batch["source"]["source_last_update_values"], ["2026-10-01"])
+        self.assertNotIn("fake-secret", json.dumps(report))
+
+    def test_cached_legacy_input_keeps_unknown_history_and_original_files_unchanged(self):
+        session = Mock()
+        session.get.return_value = self.response(self.payload())
+        first = self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        raw, meta, processed = extractor.cache_paths(self.root, self.scope, self.batch)
+        legacy = json.loads(meta.read_bytes())
+        legacy.pop("extraction_run_id")
+        legacy.pop("retrieval_measurements")
+        meta.write_bytes(extractor.json_bytes(legacy))
+        originals = {p: p.read_bytes() for p in (raw, meta, processed)}
+        session.reset_mock()
+        with patch("dotenv.load_dotenv", side_effect=AssertionError("secret access")):
+            report = self.quiet_run(execute=True, limit=1, session=session)
+        session.get.assert_not_called()
+        self.assertNotEqual(first["extraction_run_id"], report["extraction_run_id"])
+        batch = report["batches"][0]
+        self.assertEqual((batch["http_attempts"], batch["retries"], batch["request_attempts"]), (0, 0, []))
+        self.assertIsNone(batch["request_duration_seconds"])
+        self.assertIsNone(batch["source"]["retrieval_measurements"])
+        self.assertIsNone(batch["source"]["extraction_run_id"])
+        self.assertEqual(batch["source"]["retrieved_at_utc"], legacy["retrieved_at_utc"])
+        self.assertEqual((report["totals"]["cached_batches"], report["totals"]["http_attempts"]), (1, 0))
+        self.assertTrue(all(p.read_bytes() == content for p, content in originals.items()))
+
+    def test_retry_metrics_separate_attempt_time_wait_time_and_all_response_bytes(self):
+        session = Mock()
+        responses = [self.response(status=503), self.response(self.payload())]
+        session.get.side_effect = responses
+        with patch("pipeline.extract_mvp.time.perf_counter", side_effect=[0, 1, 3, 4, 5, 6, 9, 12]), \
+                patch("pipeline.extract_mvp.time.sleep"):
+            report = self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        totals = report["totals"]
+        self.assertEqual((totals["http_attempts"], totals["retries"], totals["completed_batches"]), (2, 1, 1))
+        self.assertEqual((totals["request_duration_seconds"], totals["retry_wait_seconds"],
+                          report["execution_duration_seconds"]), (5, 1, 12))
+        self.assertEqual(totals["response_body_bytes_known_total"], sum(len(r.content) for r in responses))
+        self.assertEqual(totals["response_body_bytes_unknown_attempts"], 0)
+        self.assertEqual([a["http_status"] for a in report["batches"][0]["request_attempts"]], [503, 200])
+
+    def test_timeout_exhaustion_is_recorded_with_unknown_status_and_body_sizes(self):
+        session = Mock()
+        session.get.side_effect = requests.Timeout("https://private/?key=fake-secret")
+        with patch("pipeline.extract_mvp.time.perf_counter", side_effect=range(100)), \
+                patch("pipeline.extract_mvp.time.sleep"), self.assertRaises(ValueError):
+            self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        report = self.saved_run()
+        failed = report["failed_batch"]
+        self.assertEqual((report["status"], report["failure_category"], report["batches"]), ("failed", "timeout", []))
+        self.assertEqual((failed["http_attempts"], failed["retries"], failed["processed_rows"]), (3, 2, 0))
+        self.assertTrue(all(a["http_status"] is None and a["response_body_bytes"] is None
+                            for a in failed["request_attempts"]))
+        self.assertEqual(report["totals"]["response_body_bytes_unknown_attempts"], 3)
+        self.assertEqual(report["totals"]["request_duration_seconds"], 3)
+        self.assertEqual(report["totals"]["retry_wait_requested_seconds"], 3)
+        self.assertNotIn("fake-secret", json.dumps(report))
+        self.assertFalse((self.root / "data").exists())
+
+    def test_missing_key_still_produces_a_failed_execution_report_without_requests(self):
+        with patch.dict(os.environ, {}, clear=True), patch("dotenv.load_dotenv"), \
+                patch("requests.Session", side_effect=AssertionError("network session")), \
+                self.assertRaises(ValueError):
+            self.quiet_run(execute=True, limit=1)
+        report = self.saved_run()
+        self.assertEqual((report["status"], report["failure_category"]), ("failed", "authentication"))
+        self.assertEqual((report["totals"]["http_attempts"], report["totals"]["not_started_batches"]), (0, 1))
+        self.assertIsNone(report["failed_batch"])
+        self.assertIsNotNone(report["finished_at_utc"])
+
+    def test_no_data_metrics_do_not_confuse_empty_http_body_with_saved_null_json(self):
+        session = Mock()
+        session.get.return_value = self.response(status=204)
+        report = self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        batch = report["batches"][0]
+        self.assertEqual((batch["raw_rows"], batch["processed_rows"], batch["data_status"]), (0, 0, "no_data"))
+        self.assertEqual(batch["request_attempts"][0]["response_body_bytes"], 0)
+        self.assertEqual(batch["raw_file_bytes"], len(b"null\n"))
+        self.assertEqual((report["totals"]["no_data_batches"], report["totals"]["downloaded_batches"]), (1, 1))
+
+    def test_invalid_json_metrics_keep_bytes_but_no_raw_row_claim_or_private_body(self):
+        session = Mock()
+        response = self.response()
+        response.text = "<html>API error</html>"
+        response.content = response.text.encode()
+        response.json.side_effect = ValueError("private fake-secret")
+        session.get.return_value = response
+        with self.assertRaises(ValueError):
+            self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        report = self.saved_run()
+        self.assertEqual(report["failure_category"], "invalid_json")
+        self.assertIsNone(report["failed_batch"]["raw_rows"])
+        self.assertEqual(report["totals"]["response_body_bytes_known_total"], len(response.content))
+        self.assertNotIn("fake-secret", json.dumps(report))
+
+    def test_completed_batch_is_checkpointed_before_a_later_batch_fails(self):
+        session = Mock()
+        observed_checkpoints = []
+        def respond(*args, **kwargs):
+            if session.get.call_count == 1:
+                return self.response(self.payload())
+            observed_checkpoints.append(self.saved_run())
+            raise requests.Timeout("private fake-secret")
+        session.get.side_effect = respond
+        with patch("pipeline.extract_mvp.time.sleep"), self.assertRaises(ValueError):
+            self.quiet_run(execute=True, limit=2, session=session, key="fake-secret")
+        self.assertTrue(observed_checkpoints)
+        self.assertTrue(all(r["status"] == "running" and len(r["batches"]) == 1
+                            and r["totals"]["completed_batches"] == 1 for r in observed_checkpoints))
+        report = self.saved_run()
+        self.assertEqual((report["totals"]["completed_batches"], report["totals"]["failed_batches"]), (1, 1))
+        self.assertEqual((report["totals"]["http_attempts"], report["totals"]["retries"]), (4, 2))
+        self.assertEqual(report["totals"]["processed_rows"], 1)
+        self.assertFalse(report["full_mvp_complete"])
+
+    def test_interruption_saves_attempt_and_run_status_and_closes_owned_session(self):
+        session = Mock()
+        session.get.side_effect = KeyboardInterrupt()
+        with patch("requests.Session", return_value=session), self.assertRaises(KeyboardInterrupt):
+            self.quiet_run(execute=True, limit=1, key="fake-secret")
+        report = self.saved_run()
+        self.assertEqual((report["status"], report["failed_batch"]["status"]), ("interrupted", "interrupted"))
+        self.assertEqual((report["totals"]["interrupted_batches"], report["totals"]["http_attempts"]), (1, 1))
+        self.assertFalse(report["full_mvp_complete"])
+        session.close.assert_called_once()
+        with patch("pipeline.extract_mvp.run", side_effect=KeyboardInterrupt()), \
+                redirect_stdout(io.StringIO()), self.assertRaises(SystemExit) as error:
+            extractor.main(["--execute", "--limit", "1"])
+        self.assertEqual(error.exception.code, 130)
+
+    def test_interrupted_retry_wait_records_actual_wait_without_claiming_a_retry(self):
+        session = Mock()
+        session.get.return_value = self.response(status=429, headers={"Retry-After": "7"})
+        with patch("pipeline.extract_mvp.time.perf_counter", side_effect=[0, 1, 2, 3, 3.25, 4]), \
+                patch("pipeline.extract_mvp.time.sleep", side_effect=KeyboardInterrupt()), \
+                self.assertRaises(KeyboardInterrupt):
+            self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        report = self.saved_run()
+        self.assertEqual(report["status"], "interrupted")
+        self.assertEqual((report["totals"]["http_attempts"], report["totals"]["retries"]), (1, 0))
+        self.assertEqual((report["totals"]["retry_wait_requested_seconds"],
+                          report["totals"]["retry_wait_seconds"]), (7, 0.25))
+
+    def test_csv_write_failure_is_not_counted_as_a_completed_batch(self):
+        session = Mock()
+        session.get.return_value = self.response(self.payload())
+        original_write = extractor.atomic_write
+        def fail_csv(path, content):
+            if path.suffix == ".csv":
+                raise OSError("private fake-secret")
+            return original_write(path, content)
+        with patch("pipeline.extract_mvp.atomic_write", side_effect=fail_csv), self.assertRaises(OSError):
+            self.quiet_run(execute=True, limit=1, session=session, key="fake-secret")
+        report = self.saved_run()
+        self.assertEqual(report["failure_category"], "file_error")
+        self.assertEqual((report["totals"]["completed_batches"], report["totals"]["processed_rows"]), (0, 0))
+        self.assertEqual(report["totals"]["raw_rows_known_total"], 1)
+        self.assertNotIn("fake-secret", json.dumps(report))
 
     def test_legacy_entrypoint_uses_the_bounded_production_runner(self):
         with patch("pipeline.extract_mvp.main") as main:

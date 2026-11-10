@@ -69,7 +69,16 @@ All 22 focused extraction tests passed using simulated responses; the full suite
 reported 83 tests with six database integration classes skipped. The report covers
 private key handling, frozen request filters, timeouts, retry bounds, Retry-After,
 error pages and refusal to save invalid/secret-bearing payloads. No actual API key
-or project database was accessed. Phase 5.3-5.7 remain pending.
+or project database was accessed. That report describes the Phase 5.2 checkpoint.
+
+Phase 5.3 is complete in
+[phase5_request_metrics_verification.md](phase5_request_metrics_verification.md).
+The [simulated execution report](phase5_request_metrics_example.json) uses mock
+responses and a mock clock; it is not a download result or runtime estimate.
+All 33 focused extractor tests passed; the full suite reported 94 tests with six
+database integration classes skipped. New ignored execution reports record run
+IDs, per-attempt byte/time metrics, outcomes and progress checkpoints. Historical
+reports and caches remain unchanged. Phase 5.4-5.7 are pending.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

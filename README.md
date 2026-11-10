@@ -38,6 +38,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
 - [x] Complete Phase 5.1: verify frozen scope and save the deterministic 1,260-batch request manifest.
 - [x] Complete Phase 5.2: verify scoped requests, private key handling and bounded failure/retry behavior offline.
+- [x] Complete Phase 5.3: add extraction run IDs, attempt measurements, batch outcomes and saved progress; verify offline.
 - [ ] Execute and review the complete 2019–2025 monthly extraction.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
@@ -56,8 +57,15 @@ download data or connect to MySQL.
 offline authentication, request-filter and failure checks. Requests retain three
 attempts and a 60-second connect/read timeout. Retry-After seconds or HTTP dates
 are honored within a 60-second automatic wait; longer waits stop without an early
-retry. Full extraction and live-key verification were not performed. Phase 5.3-5.7
-remain pending.
+retry. Full extraction and live-key verification were not performed.
+
+**Phase 5.3 is complete.** The
+[metrics verification](reports/phase5_request_metrics_verification.md) and
+[simulated report example](reports/phase5_request_metrics_example.json) document
+run IDs, request attempts, decoded response-body bytes, timings, cache use and
+failed/interrupted outcomes. Progress is saved after each completed batch.
+The example uses mock responses and timings; it is not Census download evidence.
+Phase 5.4-5.7 remain pending.
 
 ## Project layout
 
