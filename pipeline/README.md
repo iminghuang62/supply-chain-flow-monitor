@@ -266,7 +266,7 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6.1 input verification is complete as described below; remaining row-level
+Phase 6.1-6.2 input/scope verification is complete as described below; remaining row-level
 quality work and Phase 7 full MySQL loading remain pending.
 
 `verify_quality_inputs.py` implements Phase 6.1:
@@ -286,8 +286,30 @@ read, API call or MySQL connection occurs. Only the
 [Phase 6.1 report](../reports/phase6_input_verification.md) and JSON results are
 written. Invalid data produces issues and nonzero exit; invalid references stop
 before replacing reports. Matching ignored caches and the original extraction
-report are required. Phase 6.2-6.7 must still apply the row-level quality and
-database compatibility policies before approving records for Phase 7.
+report are required. The separate scope audit follows below; Phase 6.3-6.7
+must still complete the remaining quality/database policies and final approval.
+
+`verify_quality_scope.py` implements Phase 6.2:
+
+```bash
+python -m pipeline.verify_quality_scope
+```
+
+It rechecks 6.1 in memory without replacing prior evidence, then classifies raw
+rows as scope_pass, excluded or rejected. It requires exact requested month/port,
+frozen membership, string code formats and DET/HS2 levels. Partition and level
+failures precede aggregate handling; only the confirmed CTY_CODE='-' total is
+excludable. Unknown codes and non-DET groupings are rejected for review, never
+guessed as harmless aggregates. Numeric values and duplicates are not approved
+by this step. Every batch reconciles raw = scope-passing + excluded + rejected;
+one row can have several reasons but only one disposition.
+
+Only [scope reports](../reports/phase6_scope_verification.md) and a unique ignored
+JSONL exception artifact are written. Empty artifacts record zero exceptions.
+Nonempty artifacts retain raw records, row positions, reasons and source bindings;
+scope rejections cause nonzero exit after evidence is saved. Changed/unusable
+inputs stop before publishing scope approval. The complete input fingerprint
+must remain unchanged; no credentials, API, MySQL or CSV rewrites are used.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

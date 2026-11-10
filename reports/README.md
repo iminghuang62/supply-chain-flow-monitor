@@ -6,7 +6,7 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 and Phase 6.1 input verification are complete. Phase 6.2-6.7 and Phase
+Phase 5 and Phase 6.1-6.2 input/scope verification are complete. Phase 6.3-6.7 and Phase
 7's full MySQL load remain pending. Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
@@ -58,11 +58,14 @@ of the readable reports. Preserve files referenced by hashes or pipeline code.
 | Step | Report | Structured evidence |
 | --- | --- | --- |
 | 6.1 Input integrity and schema | [Verification](phase6_input_verification.md) | [Results](phase6_input_results.json) |
+| 6.2 Scope and reporting levels | [Verification](phase6_scope_verification.md) | [Results](phase6_scope_results.json) |
 
-All 1,260 batches and 3,780 files passed without input changes. Required fields,
-agreeing repeated columns, metadata bindings, CSV structure and structural counts
-were verified. Ten focused tests passed; the full suite reported 115 tests with
-six database integration skips. This does not complete row-level quality approval.
+Input and scope checks passed across all 1,260 batches and 3,780 unchanged files.
+All 325,287 raw rows passed scope checks, with zero exclusions/rejections and
+reconciled batch counts. The scope report documents aggregate precedence and the
+ignored exception artifact; these outcomes do not approve numeric values or
+duplicates. Eleven focused scope tests passed; the latest full suite reported
+126 tests with six database integration skips. Phase 6.3-6.7 remain pending.
 
 ## Other references and generated files
 
