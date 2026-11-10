@@ -266,7 +266,7 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6.1-6.3 input/scope/value verification is complete as described below; remaining row-level
+Phase 6.1-6.4 input/scope/value/duplicate verification is complete as described below; remaining row-level
 quality work and Phase 7 full MySQL loading remain pending.
 
 `verify_quality_inputs.py` implements Phase 6.1:
@@ -333,6 +333,23 @@ An ignored JSONL artifact retains exceptions with raw rows and source references
 Changed inputs stop publication; quality failures save evidence then exit nonzero.
 No credentials, API, MySQL, historical-report updates or input rewrites are used.
 Phase 6.4-6.7 still handle duplicates, final dispositions and the loading handoff.
+
+`verify_quality_duplicates.py` implements Phase 6.4:
+
+```bash
+python -m pipeline.verify_quality_duplicates
+```
+
+The checker revalidates 6.1-6.3 and compares all value-passing rows by the
+month-port-country-HS2 business key. Exact fact measures and dimension labels
+must agree for an identical duplicate. The first row in manifest and source
+order is canonical; extra identical rows are explicitly excluded. If any copy
+conflicts, every row with that key is quarantined and rejected for review.
+The [duplicate report](../reports/phase6_duplicate_verification.md) and JSON
+results show per-batch outcomes, key counts and observed occupancy of the frozen
+scope. Absent combinations are not zero-valued facts. Local ignored JSONL retains
+any duplicate raw records and source references. No credentials, API or MySQL
+access is used. Phase 6.5-6.7 still produce final approved evidence and handoff.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

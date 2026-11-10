@@ -46,6 +46,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.1: verify all saved input files, metadata bindings and raw/CSV response structures without changing data.
 - [x] Complete Phase 6.2: classify every raw row against frozen scope, requested partitions and detailed HS2 reporting levels.
 - [x] Complete Phase 6.3: verify exact numeric values, SQL field limits, missingness and saved CSV agreement.
+- [x] Complete Phase 6.4: audit business-key duplicates and observed coverage across the frozen scope.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -124,6 +125,15 @@ follow in the completed 6.3 audit below; duplicate and final approval remain pen
 across all 1,260 batches, with zero new rejections, warnings or CSV discrepancies.
 Exact integer limits, required labels and missing/zero policies passed; all
 3,780 input files are unchanged. Phase 6.4-6.7 still determine final acceptance.
+
+**Phase 6.4 is complete.** The
+[duplicate and coverage verification](reports/phase6_duplicate_verification.md)
+and [results](reports/phase6_duplicate_results.json) find 325,287 distinct
+month-port-country-HS2 keys, no identical or conflicting duplicates, and
+86.05% occupancy of the 378,000 possible frozen combinations. The other
+52,713 combinations have no observed row; they are not reported zeros. All
+batch counts reconcile and the input fingerprint is unchanged. Phase 6.5-6.7
+still prepare final evidence and loading approval.
 
 ## Project layout
 
