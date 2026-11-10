@@ -655,7 +655,7 @@ do not use it as frozen-scope modeling input. It also predates `CNT_WGT_MO`.
 Inspect the archived sample metrics without credentials or API access:
 
 ```bash
-python -m json.tool reports/sample_metrics.json
+python -m json.tool sample_metrics.json
 ```
 
 ## Create and publish the shared GitHub repository
