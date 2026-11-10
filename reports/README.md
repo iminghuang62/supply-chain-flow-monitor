@@ -59,13 +59,14 @@ of the readable reports. Preserve files referenced by hashes or pipeline code.
 | --- | --- | --- |
 | 6.1 Input integrity and schema | [Verification](phase6_input_verification.md) | [Results](phase6_input_results.json) |
 | 6.2 Scope and reporting levels | [Verification](phase6_scope_verification.md) | [Results](phase6_scope_results.json) |
+| 6.3 Numeric values and SQL limits | [Verification](phase6_value_verification.md) | [Results](phase6_value_results.json) |
 
-Input and scope checks passed across all 1,260 batches and 3,780 unchanged files.
-All 325,287 raw rows passed scope checks, with zero exclusions/rejections and
-reconciled batch counts. The scope report documents aggregate precedence and the
-ignored exception artifact; these outcomes do not approve numeric values or
-duplicates. Eleven focused scope tests passed; the latest full suite reported
-126 tests with six database integration skips. Phase 6.3-6.7 remain pending.
+Input, scope and value checks passed for all 325,287 rows across 1,260 batches.
+All 3,780 input files are unchanged; exclusions, rejections, warnings and CSV
+mismatches are zero. The reports retain policies and ignored evidence references.
+Thirteen focused value tests passed; the full suite reported 139 tests with six
+database integration skips. Phase 6.4-6.7 remain pending, including duplicates
+and final loading approval.
 
 ## Other references and generated files
 

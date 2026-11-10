@@ -266,7 +266,7 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6.1-6.2 input/scope verification is complete as described below; remaining row-level
+Phase 6.1-6.3 input/scope/value verification is complete as described below; remaining row-level
 quality work and Phase 7 full MySQL loading remain pending.
 
 `verify_quality_inputs.py` implements Phase 6.1:
@@ -286,8 +286,8 @@ read, API call or MySQL connection occurs. Only the
 [Phase 6.1 report](../reports/phase6_input_verification.md) and JSON results are
 written. Invalid data produces issues and nonzero exit; invalid references stop
 before replacing reports. Matching ignored caches and the original extraction
-report are required. The separate scope audit follows below; Phase 6.3-6.7
-must still complete the remaining quality/database policies and final approval.
+report are required. The completed scope and value audits follow below;
+Phase 6.4-6.7 must still complete duplicate checks and final quality approval.
 
 `verify_quality_scope.py` implements Phase 6.2:
 
@@ -310,6 +310,29 @@ Nonempty artifacts retain raw records, row positions, reasons and source binding
 scope rejections cause nonzero exit after evidence is saved. Changed/unusable
 inputs stop before publishing scope approval. The complete input fingerprint
 must remain unchanged; no credentials, API, MySQL or CSV rewrites are used.
+
+`verify_quality_values.py` implements Phase 6.3:
+
+```bash
+python -m pipeline.verify_quality_values
+```
+
+It rechecks the saved 6.1/6.2 evidence in memory, then checks only scope-passing
+rows. Measures use exact integers in the range 0 <= value < 10^20, with USD and
+three kg fields kept separate. Missing required import values are rejected;
+empty/null weights remain missing with warnings. Reported zeros stay zero.
+Required labels must be nonblank and fit their SQL character/byte limits;
+LAST_UPDATE remains source text. Container weight above vessel weight is a
+warning, not a reason to alter either value. No source strings are repaired.
+
+All processed fields, including flags and NULL/zero representation, are compared
+against raw-derived values in source order. CSV discrepancies block approval
+separately from raw-row rejections. The [value report](../reports/phase6_value_verification.md)
+and JSON results retain batch reconciliation, profiles and the input fingerprint.
+An ignored JSONL artifact retains exceptions with raw rows and source references.
+Changed inputs stop publication; quality failures save evidence then exit nonzero.
+No credentials, API, MySQL, historical-report updates or input rewrites are used.
+Phase 6.4-6.7 still handle duplicates, final dispositions and the loading handoff.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

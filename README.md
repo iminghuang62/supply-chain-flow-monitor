@@ -45,6 +45,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 5.7: consolidate the extraction report, verified inventory and Phase 6 handoff instructions.
 - [x] Complete Phase 6.1: verify all saved input files, metadata bindings and raw/CSV response structures without changing data.
 - [x] Complete Phase 6.2: classify every raw row against frozen scope, requested partitions and detailed HS2 reporting levels.
+- [x] Complete Phase 6.3: verify exact numeric values, SQL field limits, missingness and saved CSV agreement.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -114,8 +115,15 @@ inputs; Phase 7's full MySQL load remains pending.
 [results](reports/phase6_scope_results.json) record 325,287 scope-passing rows
 across all 1,260 batches, with zero excluded or rejected rows. Frozen membership,
 exact batch month/port, code formats and DET/HS2 levels passed. Per-file counts
-reconcile and the dataset fingerprint is unchanged. Scope-passing rows still
-require Phase 6.3-6.7 numeric, database, duplicate and final quality checks.
+reconcile and the dataset fingerprint is unchanged. Numeric and SQL checks
+follow in the completed 6.3 audit below; duplicate and final approval remain pending.
+
+**Phase 6.3 is complete.** The
+[value verification](reports/phase6_value_verification.md) and
+[results](reports/phase6_value_results.json) record 325,287 value-passing rows
+across all 1,260 batches, with zero new rejections, warnings or CSV discrepancies.
+Exact integer limits, required labels and missing/zero policies passed; all
+3,780 input files are unchanged. Phase 6.4-6.7 still determine final acceptance.
 
 ## Project layout
 
