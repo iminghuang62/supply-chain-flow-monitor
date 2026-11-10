@@ -1,35 +1,132 @@
 # Database
 
-Put versioned MySQL schema definitions and migrations here. Keep local server
-files in `local/` and database dumps in `dumps/`; both paths are ignored.
+The 12 MySQL 8.4 CREATE scripts are under `Create/`. Execute them in numeric
+order using an administrator or migration account after creating `supplychain`.
+The restricted `scfm_app` account is for application data access, not schema
+changes. Local server files and dumps stay in the ignored `local/` and `dumps/`
+folders. Creating tables does not load the historical dataset.
 
-The user's working local server was confirmed as MySQL 8.4.11 by the smoke
-test. A client version can differ from the connected server. Verify your own
-local project connection with:
+## Fresh database
+
+Create the empty `supplychain` database, then run `01_create_ports.sql` through
+`12_create_rejected_records.sql`. The scripts deliberately fail if tables
+already exist. Do not rerun them against an existing schema or run the upgrade
+migration after these corrected CREATE scripts.
+
+The schema keeps the agreed 12 permanent tables. Temporary/operational staging
+is separate and will be implemented with the Phase 4 loader. The ER diagram
+and normalization notes remain separate outstanding Phase 3 deliverables.
+
+## Upgrade an original Phase 3 database
+
+This branch includes a one-time upgrade for the original schema from commit
+`fa2f6a0`. It has not been applied to your existing local database.
+
+1. Back up the database and pause writing processes.
+2. Run the read-only preflight and require all three `inconsistent_rows` counts
+   to be zero:
 
 ```bash
-mysql --protocol=TCP -h 127.0.0.1 -u scfm_app -p supplychain -e 'SELECT VERSION();'
+mysql --protocol=TCP -h 127.0.0.1 -u root -p < database/Migrations/001_phase3_preflight.sql
 ```
 
-The local project account and driver have been set up, but project table DDL
-and migrations are not implemented yet. Use an administrator or an appropriate
-migration account for schema changes.
+3. If a check finds inconsistent records, investigate their source and correct
+   the data deliberately before proceeding. Do not invent zero weights or
+   remove audit records just to satisfy a constraint.
+4. Apply the upgrade once using your migration/admin account:
 
-## Measure contract for upcoming tables
+```bash
+mysql --protocol=TCP -h 127.0.0.1 -u root -p < database/Migrations/001_phase3_integrity.sql
+```
 
-Follow [the shared data dictionary](../DATA_DICTIONARY.md) for source units and
-proposed fact names:
+MySQL DDL commits implicitly. If an upgrade statement fails, inspect the
+current `SHOW CREATE TABLE` definitions before retrying; prior successful
+statements are not rolled back. If your tables were manually changed from the
+original scripts, compare them before using this migration. Existing stored
+values and timestamps are preserved. Historical timestamps recorded in a
+non-UTC zone require a separately reviewed correction based on their origin;
+this migration does not guess their zone.
 
-| Proposed monthly column | Unit | Proposed exact type |
-| --- | --- | --- |
-| `general_import_value_usd` | USD | `DECIMAL(20,0)` |
-| `vessel_shipping_weight_kg` | kg | `DECIMAL(20,0)` |
-| `air_shipping_weight_kg` | kg | `DECIMAL(20,0)` |
-| `containerized_vessel_shipping_weight_kg` | kg | `DECIMAL(20,0)` |
+## Integrity rules
 
-Keep missing values as `NULL` or reject/flag them under an explicit rule, and
-validate nonnegativity. Store mode-specific weights separately; do not add
-containerized-vessel weight to vessel weight. Aggregate each measure
-independently across the frozen countries in the port-HS2-month mart.
-Review numeric precision for aggregate destination columns. These are schema
-instructions; no tables are created by this documentation update.
+- Each weight total is NULL exactly when its observed-weight count is zero.
+  A reported numeric zero is a valid observed weight and requires a positive
+  count. Counts cannot exceed the number of observed countries.
+- Quality checks with a source file must use that source's run ID. The composite
+  foreign key references the explicit unique parent pair `(source_file_id,
+  run_id)`. A NULL source ID still supports checks for a whole run. These
+  constraint-supporting indexes are part of the Phase 11 baseline.
+- Anomalies marked `high` require a positive residual; `low` requires a negative
+  residual. `normal` may have a nonzero residual below the scoring threshold.
+  The Phase 9 application must still calculate residual as actual minus the
+  stored prediction and apply its documented model-specific thresholds. No
+  constraint assumes that the anomaly score itself must be nonnegative.
+- Automatic DATETIME defaults explicitly use `(UTC_TIMESTAMP(6))`, so they
+  produce UTC even when a client uses a different session timezone.
+
+## Writing connections and supplied timestamps
+
+Future loaders and scoring jobs should use the shared connection helper.
+The caller loads their own ignored `.env`; importing this module reads no
+credentials and opens no connection.
+
+```python
+from datetime import datetime, timezone
+from dotenv import load_dotenv
+from pipeline.mysql_connection import connect_project_database, mysql_utc
+
+load_dotenv()  # Run from the project root, or pass its explicit .env path.
+with connect_project_database() as connection:
+    try:
+        with connection.cursor() as cursor:
+            # Supply real parameterized INSERT/UPDATE statements here.
+            retrieved_at = mysql_utc(datetime.now(timezone.utc))
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+```
+
+The helper establishes `time_zone='+00:00'`, disables autocommit, and validates
+required settings without printing their values. Use `mysql_utc()` for externally
+supplied timezone-aware datetimes; it converts them to UTC for DATETIME storage
+and rejects naive inputs. Retain source LAST_UPDATE tokens such as `0` as text
+in `source_files`; do not pass them to the datetime conversion helper.
+
+## Verification
+
+Offline tests, including connection/timestamp conversion checks:
+
+```bash
+python -m unittest discover -s tests -p 'test_*.py'
+```
+
+The database integration classes are skipped in an ordinary offline run.
+To test both a fresh schema and the one-time upgrade using an isolated MySQL
+8.4 server:
+
+```bash
+python tests/run_database_checks.py --mysqld /usr/local/mysql/bin/mysqld
+```
+
+Choose the path to your MySQL 8.4 binary on other installations. The runner
+initializes a temporary data directory and a private Unix socket with TCP and
+MySQL X networking disabled. It does not read `.env` or connect to your project
+server. Temporary databases use unique names, and the server/data directory are
+removed after the tests. The legacy SQL fixture is frozen solely to verify
+migration behavior; it must not be used to initialize a new project database.
+
+The suite tests all three weight/count pairs, same-run lineage on inserts and
+updates, whole-run quality checks, anomaly directions including normal nonzero
+residuals, UTC defaults for every audit table under a non-UTC session, real
+connection initialization, aware-datetime round trips, preservation of existing
+rows during upgrade, and the original uniqueness/foreign-key/JSON safeguards.
+
+See [the data dictionary](../DATA_DICTIONARY.md) for all column types, units,
+nullability, and defaults. Value is USD; separate transport weights are kg.
+Containerized-vessel weight overlaps vessel weight and must not be added to it.
+
+References: [MySQL default expressions](https://dev.mysql.com/doc/refman/8.4/en/data-type-defaults.html),
+[foreign keys](https://dev.mysql.com/doc/refman/8.4/en/create-table-foreign-keys.html),
+[CHECK constraints](https://dev.mysql.com/doc/refman/8.4/en/create-table-check-constraints.html),
+and [session timezones](https://dev.mysql.com/doc/refman/8.4/en/time-zone-support.html).
