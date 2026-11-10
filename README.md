@@ -41,6 +41,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 5.3: add extraction run IDs, attempt measurements, batch outcomes and saved progress; verify offline.
 - [x] Complete Phase 5.4: extract all 1,260 frozen batches and verify the saved files and counts (325,287 records).
 - [x] Complete Phase 5.5: verify a full cached rerun, interrupted recovery and damaged-cache handling without HTTP requests.
+- [x] Complete Phase 5.6: independently reconcile all 1,260 saved batch outcomes, file contents and counts against the manifest and original execution.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
 for evidence, estimates, limitations and the Phase 5 handoff.
@@ -77,8 +78,16 @@ ignored. The completed run had no retries, failures or quality flags and took
 [results](reports/phase5_resume_results.json) record a full offline rerun:
 1,260 cached batches, 325,287 records, zero HTTP calls and no changed dataset
 bytes. Temporary fixtures verified interrupted recovery, five damaged-cache
-failures and rebuilding a missing CSV from valid raw data. Phase 5.6-5.7,
-full-dataset quality auditing and database loading remain pending.
+failures and rebuilding a missing CSV from valid raw data.
+
+**Phase 5.6 is complete.** The
+[completeness verification](reports/phase5_completeness_verification.md) and
+[results](reports/phase5_completeness_results.json) independently reconcile all
+1,260 saved batches, 3,780 files and 325,287 raw/processed records against the
+manifest, metadata, inventory and original execution report. All 84 months have
+15 validated port outcomes, with no missing or unexplained batches. The audit
+made no HTTP requests or data changes. Phase 5.7, full-dataset quality auditing
+and database loading remain pending.
 
 ## Project layout
 

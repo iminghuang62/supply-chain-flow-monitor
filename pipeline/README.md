@@ -203,7 +203,8 @@ files exist and their hashes/counts match the manifest and run evidence; see
 the [full extraction verification](../reports/phase5_extraction_verification.md)
 and [file inventory](../reports/phase5_extraction_results.json). Downloads remain
 ignored under data/raw and data/processed; execution reports remain local.
-Phase 5.6-5.7 and full-dataset validation/loading remain pending.
+Phase 5.6's completeness audit is described below. Phase 5.7 and full-dataset
+validation/loading remain pending.
 
 `verify_extraction_resume.py` completes Phase 5.5. Preview verifies all 3,780
 file hashes and sizes against the Phase 5.4 inventory, without writes or reruns:
@@ -234,6 +235,28 @@ Results are [recorded here](../reports/phase5_resume_verification.md).
 This command requires the matching local Phase 5.4 snapshot; Git alone does
 not provide ignored caches. Missing or changed production files stop preflight
 without downloading replacements. No MySQL operation is performed.
+
+`verify_extraction_completeness.py` completes Phase 5.6 without rerunning
+extraction or rewriting dataset files:
+
+```bash
+python -m pipeline.verify_extraction_completeness
+```
+
+It independently reads each manifest-listed raw/metadata/CSV set, compares
+every CSV field with the parsed raw rows using the established extraction
+validation rules, and reconciles counts, checksums, source references and
+the original execution report. It requires a validated response or confirmed
+no-data outcome for each batch and every frozen port in each month. Missing
+files do not count as no-data; absent country/HS2 observations are not filled
+with zeros. A second hash pass detects input changes during the audit.
+Only [the completeness report](../reports/phase5_completeness_verification.md)
+and its JSON results are written. Failed data checks produce issues and a
+nonzero exit; invalid manifest/reference files stop before replacing reports.
+The matching local caches and original ignored execution report are required.
+No API key, downloads, MySQL connection or automatic repairs are used. Phase
+5.7 and the detailed Phase 6 audit/full MySQL load remain pending.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then
