@@ -6,7 +6,7 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 and Phase 6.1-6.5 are complete. Phase 6.6-6.7 and Phase 7's full
+Phase 5 and Phase 6.1-6.6 are complete. Phase 6.7 and Phase 7's full
 MySQL load remain pending. Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
@@ -62,14 +62,15 @@ of the readable reports. Preserve files referenced by hashes or pipeline code.
 | 6.3 Numeric values and SQL limits | [Verification](phase6_value_verification.md) | [Results](phase6_value_results.json) |
 | 6.4 Duplicates and observed coverage | [Verification](phase6_duplicate_verification.md) | [Results](phase6_duplicate_results.json) |
 | 6.5 Candidate input and quality evidence | [Handoff](phase6_handoff_verification.md) | [Manifest](phase6_candidate_input_manifest.json), [results](phase6_handoff_results.json) |
+| 6.6 Source-row reconciliation | [Verification](phase6_reconciliation_verification.md) | [Per-batch results](phase6_reconciliation_results.json) |
 
 All 325,287 rows are candidate inputs across 1,260 verified batches, with
 3,780 source files unchanged. The 13,860 quality-rule records all passed;
 excluded and rejected counts are zero. The handoff references ignored local
 rule and row-evidence files that must travel with the matching snapshot.
-Nine focused handoff tests passed; the full suite reported 158 tests with six
-database integration skips. Phase 6.6-6.7 remain pending, so the candidate
-manifest is not yet final MySQL loading approval.
+Every batch also passed the independent 6.6 row-outcome reconciliation:
+325,287 raw = 325,287 accepted + 0 excluded + 0 rejected. Phase 6.7 remains
+pending, so the candidate manifest is not yet final MySQL loading approval.
 
 ## Other references and generated files
 

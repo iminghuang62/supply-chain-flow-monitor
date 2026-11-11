@@ -48,6 +48,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.3: verify exact numeric values, SQL field limits, missingness and saved CSV agreement.
 - [x] Complete Phase 6.4: audit business-key duplicates and observed coverage across the frozen scope.
 - [x] Complete Phase 6.5: bind verified candidate files and local quality-rule evidence for the loading handoff.
+- [x] Complete Phase 6.6: reconcile every raw row to one accepted, excluded or rejected outcome per batch and overall.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -144,6 +145,13 @@ unchanged files to 325,287 candidate rows. All 13,860 per-batch quality-rule
 results passed; excluded and rejected counts are zero. Row evidence remains
 linked by source path and checksum. Phase 6.6 reconciliation and 6.7 final
 approval are still required before loading the full dataset into MySQL.
+
+**Phase 6.6 is complete.** The [reconciliation report](reports/phase6_reconciliation_verification.md)
+and [per-batch results](reports/phase6_reconciliation_results.json) independently
+account for every raw row: 325,287 raw = 325,287 accepted + 0 excluded + 0
+rejected. All 1,260 batches balance, source files and local evidence remain
+unchanged, and warnings are kept separate from final row outcomes. Phase 6.7
+must still approve the candidate inputs before the full MySQL load.
 
 ## Project layout
 

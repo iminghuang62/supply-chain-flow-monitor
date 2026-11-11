@@ -367,6 +367,19 @@ and JSON results point to every artifact. The candidate manifest is not the
 final loading approval: 6.6 reconciliation and 6.7 review still follow.
 No processed CSV copies, credentials, API calls or MySQL writes are involved.
 
+`reconcile_quality.py` implements Phase 6.6:
+
+```bash
+python -m pipeline.reconcile_quality
+```
+
+It rechecks the Phase 6.5 manifest, audit chain, rule records and all source
+hashes, then independently assigns one final outcome to every raw position.
+Excluded/rejected positions must appear exactly once in local row evidence;
+the other positions are candidates. It compares per-batch and overall counts
+to the handoff and saves a reconciliation report. Warnings remain separate.
+No MySQL approval is issued until Phase 6.7 review.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then

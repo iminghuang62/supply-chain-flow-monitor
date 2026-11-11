@@ -58,6 +58,10 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 This pattern excludes the manually invoked MySQL smoke test.
 
+`test_quality_reconciliation.py` checks Phase 6.6 final row outcomes, warnings,
+no-data responses, altered source files, missing or repeated row evidence, and
+incorrect candidate counts. Fixtures run offline and never write to MySQL.
+
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes
 are skipped in the ordinary offline run. To test fresh CREATE scripts and an
