@@ -49,6 +49,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.4: audit business-key duplicates and observed coverage across the frozen scope.
 - [x] Complete Phase 6.5: bind verified candidate files and local quality-rule evidence for the loading handoff.
 - [x] Complete Phase 6.6: reconcile every raw row to one accepted, excluded or rejected outcome per batch and overall.
+- [x] Complete Phase 6.7: review quality, approve the SHA-bound Phase 7 input manifest and document the loading handoff.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -143,15 +144,22 @@ still prepare final evidence and loading approval.
 [results](reports/phase6_handoff_results.json) bind 1,260 batches and 3,780
 unchanged files to 325,287 candidate rows. All 13,860 per-batch quality-rule
 results passed; excluded and rejected counts are zero. Row evidence remains
-linked by source path and checksum. Phase 6.6 reconciliation and 6.7 final
-approval are still required before loading the full dataset into MySQL.
+linked by source path and checksum. The later 6.6 and 6.7 checks complete the
+loading-input approval; the full MySQL load remains Phase 7 work.
 
 **Phase 6.6 is complete.** The [reconciliation report](reports/phase6_reconciliation_verification.md)
 and [per-batch results](reports/phase6_reconciliation_results.json) independently
 account for every raw row: 325,287 raw = 325,287 accepted + 0 excluded + 0
 rejected. All 1,260 batches balance, source files and local evidence remain
-unchanged, and warnings are kept separate from final row outcomes. Phase 6.7
-must still approve the candidate inputs before the full MySQL load.
+unchanged, and warnings are kept separate from final row outcomes. The 6.7
+approval decision is recorded below.
+
+**Phase 6.7 is complete.** The [final quality report](reports/phase6_quality_report.md)
+and [approved input manifest](reports/phase6_approved_input_manifest.json)
+approve 325,287 accepted rows in 1,260 batches for Phase 7. All prior quality
+and reconciliation evidence passed, with zero unresolved rejections or failed
+rules. The manifest binds the candidate list and source snapshot by checksum;
+Phase 7 must recheck those files and implement the full MySQL load.
 
 ## Project layout
 

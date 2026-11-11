@@ -62,6 +62,10 @@ This pattern excludes the manually invoked MySQL smoke test.
 no-data responses, altered source files, missing or repeated row evidence, and
 incorrect candidate counts. Fixtures run offline and never write to MySQL.
 
+`test_quality_approval.py` checks Phase 6.7 input approval, warning handling,
+rejection gates, changed audit evidence, changed source files and no-data
+batches. Its temporary fixtures use no credentials, API or MySQL.
+
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes
 are skipped in the ordinary offline run. To test fresh CREATE scripts and an

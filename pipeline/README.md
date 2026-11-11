@@ -380,6 +380,19 @@ the other positions are candidates. It compares per-batch and overall counts
 to the handoff and saves a reconciliation report. Warnings remain separate.
 No MySQL approval is issued until Phase 6.7 review.
 
+`approve_quality.py` implements Phase 6.7:
+
+```bash
+python -m pipeline.approve_quality
+```
+
+It recomputes Phase 6.6 against the saved snapshot, checks 6.1-6.5 evidence,
+rejects unresolved source rows, CSV mismatches, conflicting keys or failed
+rules, and writes the final quality report and SHA-bound approved input
+manifest. The manifest references the candidate batch list rather than copying
+processed CSVs. Phase 7 must verify its references and build/run the full MySQL
+loader; this approval does not load any records.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then
