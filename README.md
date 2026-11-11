@@ -47,6 +47,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.2: classify every raw row against frozen scope, requested partitions and detailed HS2 reporting levels.
 - [x] Complete Phase 6.3: verify exact numeric values, SQL field limits, missingness and saved CSV agreement.
 - [x] Complete Phase 6.4: audit business-key duplicates and observed coverage across the frozen scope.
+- [x] Complete Phase 6.5: bind verified candidate files and local quality-rule evidence for the loading handoff.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -134,6 +135,15 @@ month-port-country-HS2 keys, no identical or conflicting duplicates, and
 52,713 combinations have no observed row; they are not reported zeros. All
 batch counts reconcile and the input fingerprint is unchanged. Phase 6.5-6.7
 still prepare final evidence and loading approval.
+
+**Phase 6.5 is complete.** The
+[candidate input manifest](reports/phase6_candidate_input_manifest.json),
+[handoff report](reports/phase6_handoff_verification.md) and
+[results](reports/phase6_handoff_results.json) bind 1,260 batches and 3,780
+unchanged files to 325,287 candidate rows. All 13,860 per-batch quality-rule
+results passed; excluded and rejected counts are zero. Row evidence remains
+linked by source path and checksum. Phase 6.6 reconciliation and 6.7 final
+approval are still required before loading the full dataset into MySQL.
 
 ## Project layout
 

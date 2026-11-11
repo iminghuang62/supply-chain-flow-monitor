@@ -6,8 +6,8 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 and Phase 6.1-6.4 verification are complete. Phase 6.5-6.7 and
-Phase 7's full MySQL load remain pending. Earlier step reports are historical checkpoints; their
+Phase 5 and Phase 6.1-6.5 are complete. Phase 6.6-6.7 and Phase 7's full
+MySQL load remain pending. Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
 ## Scope selection and schema
@@ -61,13 +61,15 @@ of the readable reports. Preserve files referenced by hashes or pipeline code.
 | 6.2 Scope and reporting levels | [Verification](phase6_scope_verification.md) | [Results](phase6_scope_results.json) |
 | 6.3 Numeric values and SQL limits | [Verification](phase6_value_verification.md) | [Results](phase6_value_results.json) |
 | 6.4 Duplicates and observed coverage | [Verification](phase6_duplicate_verification.md) | [Results](phase6_duplicate_results.json) |
+| 6.5 Candidate input and quality evidence | [Handoff](phase6_handoff_verification.md) | [Manifest](phase6_candidate_input_manifest.json), [results](phase6_handoff_results.json) |
 
-Input, scope, value and duplicate checks passed across all 1,260 batches.
-The 325,287 rows have distinct business keys and occupy 86.05% of possible
-frozen combinations. No duplicate rows were excluded or rejected. The reports
-retain the unchanged input fingerprint and ignored evidence references. Ten
-focused duplicate tests passed; the full suite reported 149 tests with six
-database integration skips. Phase 6.5-6.7 remain pending.
+All 325,287 rows are candidate inputs across 1,260 verified batches, with
+3,780 source files unchanged. The 13,860 quality-rule records all passed;
+excluded and rejected counts are zero. The handoff references ignored local
+rule and row-evidence files that must travel with the matching snapshot.
+Nine focused handoff tests passed; the full suite reported 158 tests with six
+database integration skips. Phase 6.6-6.7 remain pending, so the candidate
+manifest is not yet final MySQL loading approval.
 
 ## Other references and generated files
 

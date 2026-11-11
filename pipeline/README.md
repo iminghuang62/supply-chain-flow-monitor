@@ -266,7 +266,7 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6.1-6.4 input/scope/value/duplicate verification is complete as described below; remaining row-level
+Phase 6.1-6.5 verification and candidate handoff are complete as described below; remaining row-level
 quality work and Phase 7 full MySQL loading remain pending.
 
 `verify_quality_inputs.py` implements Phase 6.1:
@@ -350,6 +350,22 @@ results show per-batch outcomes, key counts and observed occupancy of the frozen
 scope. Absent combinations are not zero-valued facts. Local ignored JSONL retains
 any duplicate raw records and source references. No credentials, API or MySQL
 access is used. Phase 6.5-6.7 still produce final approved evidence and handoff.
+
+`prepare_quality_handoff.py` implements Phase 6.5:
+
+```bash
+python -m pipeline.prepare_quality_handoff
+```
+
+It rechecks 6.1-6.4 and the source-file fingerprints, then writes a candidate
+input manifest with batch IDs, raw/metadata/CSV paths and hashes, and expected
+row counts. It also saves 11 rule results per batch in an ignored JSONL file,
+with rule name, pass/warning/fail status, affected rows, UTC time and source
+reference. Existing 6.2-6.4 row artifacts are hash-linked and checked against
+original raw rows. The [handoff report](../reports/phase6_handoff_verification.md)
+and JSON results point to every artifact. The candidate manifest is not the
+final loading approval: 6.6 reconciliation and 6.7 review still follow.
+No processed CSV copies, credentials, API calls or MySQL writes are involved.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
