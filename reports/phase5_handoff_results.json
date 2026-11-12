@@ -1,0 +1,266 @@
+{
+  "phase": "5.7",
+  "status": "complete",
+  "phase5_complete": true,
+  "prepared_at_utc": "2026-11-10T08:14:37.014796+00:00",
+  "prepared_date_los_angeles": "2026-11-10",
+  "reviewed_commit": "7023128557b15c75f27b9482723e205ec38661cc",
+  "scope": {
+    "version": "v1",
+    "sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+    "start_month": "2019-01",
+    "end_month": "2025-12",
+    "months": 84,
+    "ports": 15,
+    "hs2_groups": 20,
+    "countries": 15,
+    "possible_keys_ceiling": 378000
+  },
+  "evidence": {
+    "config/frozen_scope_v1.json": {
+      "sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+      "bytes": 1302
+    },
+    "config/frozen_scope_v1.sha256": {
+      "sha256": "3be0f87f251143c1de940670f3f9123a8d620f551b34746f70673c0bd7e8ff00",
+      "bytes": 65
+    },
+    "reports/phase5_request_manifest.json": {
+      "sha256": "5d654b531f85f91f8ca23a6cc9f1ddd1417c3eda784c82f263aaae3526c4ca33",
+      "bytes": 543269
+    },
+    "reports/phase5_manifest_verification.md": {
+      "sha256": "9fcccb9b7112f35288d30054a9f7099e67f8f238574397f37946457be2a576b3",
+      "bytes": 3078
+    },
+    "reports/phase5_request_safety_verification.md": {
+      "sha256": "3bddacfe118a515a15d8ec3d33a656d2770e58c76f7e60fabd8926076ad6782c",
+      "bytes": 4727
+    },
+    "reports/phase5_request_metrics_verification.md": {
+      "sha256": "d003f507a0fb922dacc69d27588fa4da30f6a661659e8102a91c623fd6b3ce39",
+      "bytes": 5495
+    },
+    "reports/phase5_request_metrics_example.json": {
+      "sha256": "380f368c7feeec8d172141d6f7245f8997f6ac2eef1b0238bb2291dd049b129a",
+      "bytes": 10249
+    },
+    "reports/phase5_extraction_results.json": {
+      "sha256": "53702944e5061129ab7ace90f5f5463a660e613fea17baf6955a41972a016e9d",
+      "bytes": 1293321
+    },
+    "reports/phase5_extraction_verification.md": {
+      "sha256": "c4cd3c3e2eb194c4d46363cff39a0d66ed0b91d351b70a9a24d5046b54651122",
+      "bytes": 4769
+    },
+    "reports/phase5_resume_results.json": {
+      "sha256": "83351324295b3573c0378992ea883eb39159193953060df9c8eb31d3916be40e",
+      "bytes": 3188
+    },
+    "reports/phase5_resume_verification.md": {
+      "sha256": "b7139a9a8c2bbe6d4934a5f28b2ae2ce886477c1cfb9f6b4205fbcc9d9f8d502",
+      "bytes": 3324
+    },
+    "reports/phase5_completeness_results.json": {
+      "sha256": "a93f52e1ef25c7d3fb13ec3d1597a1f0af2821e6977101f3cdeada835c219cbb",
+      "bytes": 362106
+    },
+    "reports/phase5_completeness_verification.md": {
+      "sha256": "442bf5b6f8affc67a3c7f4e2e90fc9bc7f39671e5824232622a031958aef50c5",
+      "bytes": 3058
+    },
+    "config/project.json": {
+      "sha256": "28e3d331bb7a89454b3c199f21a420e123ee1c4cd9181aa565e45dcfe02e2895",
+      "bytes": 57
+    },
+    "config/selected_ports.json": {
+      "sha256": "d7924b347264028e85cf411db5642edabeee62c43882d0a27b5b482c71162fda",
+      "bytes": 738
+    },
+    "config/selected_hs2.json": {
+      "sha256": "1327995e0b99997ca083e29f22410b20ba845ec48570fdee14b299906da7bda4",
+      "bytes": 1039
+    },
+    "config/selected_countries.json": {
+      "sha256": "ffb5901b109fa186430c7c28265febb946225bae3c3b6049954eb949a7bb3294",
+      "bytes": 1489
+    },
+    "pipeline/extract_mvp.py": {
+      "sha256": "0a619343169e5aa95f0ed1fbade103524ba0b2108cdb096ceede8402a1c4acf4",
+      "bytes": 25872
+    },
+    "pipeline/plan_extraction.py": {
+      "sha256": "861759606c354fbfa837fe2d4ed97a7b744cedf3e7e3c2e515d355e33510381f",
+      "bytes": 3949
+    },
+    "pipeline/verify_extraction_resume.py": {
+      "sha256": "7c9261fad53b71dfc0f50327b1c6e4570dec6c18dd5cb0f6465efc50da3664ab",
+      "bytes": 17161
+    },
+    "pipeline/verify_extraction_completeness.py": {
+      "sha256": "73614bad3a22509792667f894f38617f021889acf2a7eb20f3bdcfe2fc8cbc8f",
+      "bytes": 16704
+    },
+    "DATA_DICTIONARY.md": {
+      "sha256": "55077be2d4c00352ebda77256823732a5f43f6e184611b244e63c6154dbad152",
+      "bytes": 34446
+    }
+  },
+  "inventory_path": "reports/phase5_extraction_results.json",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "successful_extraction": {
+    "run_id": "9b700f2b9054492387c721b47b996ce2",
+    "report_path": "reports/generated/mvp_extraction/run_20261110T064752380453Z_9b700f2b9054492387c721b47b996ce2.json",
+    "report_sha256": "33c4cbcb1a2b4310a6f669ee9a7b0f19ebc0b101bd9e6b02662ed310153c0a86",
+    "started_at_utc": "2026-11-10T06:47:52.380852+00:00",
+    "finished_at_utc": "2026-11-10T06:59:19.457415+00:00",
+    "execution_duration_seconds": 687.100285,
+    "totals": {
+      "planned_batches": 1260,
+      "completed_batches": 1260,
+      "downloaded_batches": 1251,
+      "cached_batches": 9,
+      "no_data_batches": 0,
+      "failed_batches": 0,
+      "interrupted_batches": 0,
+      "not_started_batches": 0,
+      "http_attempts": 1251,
+      "retries": 0,
+      "raw_rows_known_total": 325287,
+      "raw_rows_unknown_batches": 0,
+      "processed_rows": 325287,
+      "quality_flagged_rows": 0,
+      "response_body_bytes_known_total": 63513883,
+      "response_body_bytes_unknown_attempts": 0,
+      "request_duration_seconds": 659.553767,
+      "retry_wait_requested_seconds": 0,
+      "retry_wait_seconds": 0
+    }
+  },
+  "earlier_failed_execution": {
+    "run_id": "ca8d0a62a6274be18e9fa893213e7d28",
+    "report_path": "reports/generated/mvp_extraction/run_20261110T064655552635Z_ca8d0a62a6274be18e9fa893213e7d28.json",
+    "report_sha256": "e513f779108d73a5ab28e82cce939f56142d78985bf1db45f037e3b541305e14",
+    "status": "failed",
+    "failure_category": "request_error",
+    "totals": {
+      "planned_batches": 1260,
+      "completed_batches": 1,
+      "downloaded_batches": 0,
+      "cached_batches": 1,
+      "no_data_batches": 0,
+      "failed_batches": 1,
+      "interrupted_batches": 0,
+      "not_started_batches": 1258,
+      "http_attempts": 3,
+      "retries": 2,
+      "raw_rows_known_total": 259,
+      "raw_rows_unknown_batches": 1,
+      "processed_rows": 259,
+      "quality_flagged_rows": 0,
+      "response_body_bytes_known_total": 0,
+      "response_body_bytes_unknown_attempts": 3,
+      "request_duration_seconds": 0.020544,
+      "retry_wait_requested_seconds": 3,
+      "retry_wait_seconds": 3.010067
+    },
+    "note": "No HTTP responses received; retried with network access enabled."
+  },
+  "cached_verification": {
+    "run_id": "0431f31653c14bf7b0e62ba2a3d513e1",
+    "report_path": "reports/generated/mvp_extraction/run_20261110T072119955278Z_0431f31653c14bf7b0e62ba2a3d513e1.json",
+    "report_sha256": "1bddd3207c4089cac735259b8ae901a43e39583b4ce194b9b58ee82ac02f6fb8",
+    "execution_duration_seconds": 14.8041,
+    "totals": {
+      "planned_batches": 1260,
+      "completed_batches": 1260,
+      "downloaded_batches": 0,
+      "cached_batches": 1260,
+      "no_data_batches": 0,
+      "failed_batches": 0,
+      "interrupted_batches": 0,
+      "not_started_batches": 0,
+      "http_attempts": 0,
+      "retries": 0,
+      "raw_rows_known_total": 325287,
+      "raw_rows_unknown_batches": 0,
+      "processed_rows": 325287,
+      "quality_flagged_rows": 0,
+      "response_body_bytes_known_total": 0,
+      "response_body_bytes_unknown_attempts": 0,
+      "request_duration_seconds": 0,
+      "retry_wait_requested_seconds": 0,
+      "retry_wait_seconds": 0
+    }
+  },
+  "saved_files": {
+    "counts": {
+      "raw_json": 1260,
+      "metadata_json": 1260,
+      "processed_csv": 1260
+    },
+    "bytes": {
+      "raw_json": 94983116,
+      "metadata_json": 1748095,
+      "processed_csv": 68367869
+    },
+    "combined_bytes": 165099080
+  },
+  "legacy_batches_with_unknown_http_measurements": 9,
+  "current_read_only_audit": {
+    "verified_at_utc": "2026-11-10T08:14:36.880498+00:00",
+    "status": "complete",
+    "totals": {
+      "planned_batches": 1260,
+      "validated_batches": 1260,
+      "failed_batches": 0,
+      "confirmed_no_data_batches": 0,
+      "raw_rows": 325287,
+      "processed_rows": 325287,
+      "quality_flagged_rows": 0,
+      "files_read": 3780,
+      "saved_bytes": 165099080
+    },
+    "global_issues": [],
+    "inputs_unchanged_during_audit": true
+  },
+  "ignored_execution_reports": [
+    {
+      "path": "reports/generated/mvp_extraction/run_20261110T064752380453Z_9b700f2b9054492387c721b47b996ce2.json",
+      "sha256": "33c4cbcb1a2b4310a6f669ee9a7b0f19ebc0b101bd9e6b02662ed310153c0a86",
+      "bytes": 3589690
+    },
+    {
+      "path": "reports/generated/mvp_extraction/run_20261110T064655552635Z_ca8d0a62a6274be18e9fa893213e7d28.json",
+      "sha256": "e513f779108d73a5ab28e82cce939f56142d78985bf1db45f037e3b541305e14",
+      "bytes": 8448
+    },
+    {
+      "path": "reports/generated/mvp_extraction/run_20261110T072119955278Z_0431f31653c14bf7b0e62ba2a3d513e1.json",
+      "sha256": "1bddd3207c4089cac735259b8ae901a43e39583b4ce194b9b58ee82ac02f6fb8",
+      "bytes": 3219664
+    }
+  ],
+  "optional_transfer_file_list": {
+    "path": "reports/generated/phase5/step5_7/handoff_files.txt",
+    "sha256": "f70921c3cda8f4597a19d7067bdf668d5419e5a2c4bed78b156f8ec48b43ba15",
+    "entries": 3783,
+    "note": "Dataset and three reviewed run reports only; created locally, not in a Git clone."
+  },
+  "checks": {
+    "same_scope_and_manifest": true,
+    "cross_report_counts_match": true,
+    "all_dataset_files_revalidated": true,
+    "dataset_fingerprint_matches_5_5_and_5_6": true,
+    "original_run_reports_hash_verified": true,
+    "unknown_measurements_preserved": true,
+    "prior_evidence_preserved": true
+  },
+  "phase5_7_http_calls": 0,
+  "credentials_read": false,
+  "mysql_accessed": false,
+  "phase6_quality_audit_pending": true,
+  "phase7_full_mysql_load_pending": true,
+  "handoff_prepared": true,
+  "teammate_received_data": "not_confirmed"
+}

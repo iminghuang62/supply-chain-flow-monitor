@@ -1,0 +1,98 @@
+{
+  "phase": "5.5",
+  "status": "complete",
+  "verified_at_utc": "2026-11-10T07:21:35.589446+00:00",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "baseline": {
+    "path": "reports/phase5_extraction_results.json",
+    "sha256": "53702944e5061129ab7ace90f5f5463a660e613fea17baf6955a41972a016e9d"
+  },
+  "checks": {
+    "full_cached_rerun_complete": true,
+    "all_batches_cached": true,
+    "no_http_or_downloads": true,
+    "same_record_count": true,
+    "all_dataset_bytes_unchanged": true,
+    "new_run_identity": true,
+    "temporary_recovery_and_cache_checks_passed": true
+  },
+  "dataset_files_compared": 3780,
+  "changed_files": [],
+  "dataset_sha256_before": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "dataset_sha256_after": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "cached_execution": {
+    "run_id": "0431f31653c14bf7b0e62ba2a3d513e1",
+    "report_path": "reports/generated/mvp_extraction/run_20261110T072119955278Z_0431f31653c14bf7b0e62ba2a3d513e1.json",
+    "report_sha256": "1bddd3207c4089cac735259b8ae901a43e39583b4ce194b9b58ee82ac02f6fb8",
+    "execution_duration_seconds": 14.8041,
+    "totals": {
+      "planned_batches": 1260,
+      "completed_batches": 1260,
+      "downloaded_batches": 0,
+      "cached_batches": 1260,
+      "no_data_batches": 0,
+      "failed_batches": 0,
+      "interrupted_batches": 0,
+      "not_started_batches": 0,
+      "http_attempts": 0,
+      "retries": 0,
+      "raw_rows_known_total": 325287,
+      "raw_rows_unknown_batches": 0,
+      "processed_rows": 325287,
+      "quality_flagged_rows": 0,
+      "response_body_bytes_known_total": 0,
+      "response_body_bytes_unknown_attempts": 0,
+      "request_duration_seconds": 0,
+      "retry_wait_requested_seconds": 0,
+      "retry_wait_seconds": 0
+    }
+  },
+  "temporary_checks": {
+    "simulated": true,
+    "interrupted_completed_batches": 1,
+    "interrupted_status": "interrupted",
+    "resumed_status": "complete",
+    "resumed_cached_batches": 1,
+    "resumed_mock_downloads": 2,
+    "resumed_mock_request_ids": [
+      "2019-01_3901_all_hs2",
+      "2019-01_1003_all_hs2"
+    ],
+    "unique_records": 3,
+    "completed_files_and_source_provenance_unchanged": true,
+    "cache_cases": {
+      "missing_metadata": {
+        "status": "stopped_safely",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      },
+      "missing_raw": {
+        "status": "stopped_safely",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      },
+      "checksum_mismatch": {
+        "status": "stopped_safely",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      },
+      "wrong_parameters": {
+        "status": "stopped_safely",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      },
+      "wrong_scope": {
+        "status": "stopped_safely",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      },
+      "missing_csv": {
+        "status": "rebuilt_from_cache",
+        "http_calls": 0,
+        "existing_files_unchanged": true
+      }
+    }
+  },
+  "phase5_6_and_5_7_pending": true,
+  "mysql_accessed": false
+}
