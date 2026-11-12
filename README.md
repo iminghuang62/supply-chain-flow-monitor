@@ -54,6 +54,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 7.2: test one approved MySQL batch through staging, facts and linked quality results, including rollback.
 - [x] Complete Phase 7.3: resume from verified MySQL batch evidence and load the full approved dataset without API calls.
 - [x] Complete Phase 7.4: independently reconcile the full approved load and verify a repeat leaves facts and audits unchanged.
+- [x] Complete Phase 7.5: report final MySQL row counts, lineage, run outcomes, and estimated table/index sizes.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -189,6 +190,11 @@ quality results, and 325,287 unique facts. It confirms 323,053 inserts and
 2,234 unchanged pilot facts. A repeat run created no new audit rows and left
 the exact fact fingerprint unchanged. A conflicting historical value was
 rejected in a disposable MySQL test.
+
+**Phase 7.5 is complete.** The [final load and size report](reports/phase7_5_full_load_report.md)
+confirms the reconciled row counts and run outcomes in MySQL 8.4.11. The 13
+project tables hold 325,287 trade facts; MySQL estimates 135.06 MiB of allocated
+data and secondary-index space across those tables, including staging.
 
 ## Project layout
 
