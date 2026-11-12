@@ -1,0 +1,475 @@
+{
+  "phase": "7.5",
+  "status": "complete",
+  "schema": "supplychain",
+  "mysql_version": "8.4.11",
+  "measured_at_utc": "2026-11-12T07:03:58.707127+00:00",
+  "phase7_runs": [
+    {
+      "run_id": 4,
+      "status": "failed"
+    },
+    {
+      "run_id": 5,
+      "status": "success"
+    },
+    {
+      "run_id": 6,
+      "status": "success"
+    },
+    {
+      "run_id": 7,
+      "status": "success"
+    }
+  ],
+  "phase7_sources": 1260,
+  "phase7_staged": 325287,
+  "phase7_quality_results": 13860,
+  "phase7_origin_facts": 323053,
+  "prior_phase7_4_fact_fingerprint_sha256": "38308a65cd4765bc9b7ee8d0024d3688021297f0c45e0f415f6778740ad0172e",
+  "counts": {
+    "approved_batches": 1260,
+    "phase7_sources": 1260,
+    "raw_rows": 325287,
+    "accepted": 325287,
+    "excluded": 0,
+    "rejected": 0,
+    "staged": 325287,
+    "quality_results": 13860,
+    "inserted": 323053,
+    "unchanged": 2234,
+    "facts": 325287
+  },
+  "tables": [
+    {
+      "table": "ports",
+      "exact_rows": 15,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 15
+    },
+    {
+      "table": "countries",
+      "exact_rows": 15,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 15
+    },
+    {
+      "table": "commodities",
+      "exact_rows": 20,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 20
+    },
+    {
+      "table": "time_periods",
+      "exact_rows": 84,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 84
+    },
+    {
+      "table": "pipeline_runs",
+      "exact_rows": 7,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 0,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 7
+    },
+    {
+      "table": "source_files",
+      "exact_rows": 1279,
+      "data_bytes_estimate": 1589248,
+      "secondary_index_bytes_estimate": 229376,
+      "free_bytes_estimate": 4194304,
+      "information_schema_row_estimate": 1202
+    },
+    {
+      "table": "trade_flows",
+      "exact_rows": 325287,
+      "data_bytes_estimate": 34144256,
+      "secondary_index_bytes_estimate": 45727744,
+      "free_bytes_estimate": 4194304,
+      "information_schema_row_estimate": 323426
+    },
+    {
+      "table": "port_commodity_monthly",
+      "exact_rows": 0,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 49152,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 0
+    },
+    {
+      "table": "flow_forecasts",
+      "exact_rows": 0,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 0
+    },
+    {
+      "table": "flow_anomalies",
+      "exact_rows": 0,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 0
+    },
+    {
+      "table": "data_quality_results",
+      "exact_rows": 13898,
+      "data_bytes_estimate": 1589248,
+      "secondary_index_bytes_estimate": 737280,
+      "free_bytes_estimate": 4194304,
+      "information_schema_row_estimate": 14064
+    },
+    {
+      "table": "rejected_records",
+      "exact_rows": 0,
+      "data_bytes_estimate": 16384,
+      "secondary_index_bytes_estimate": 16384,
+      "free_bytes_estimate": 0,
+      "information_schema_row_estimate": 0
+    },
+    {
+      "table": "stage_trade_flows",
+      "exact_rows": 330014,
+      "data_bytes_estimate": 38354944,
+      "secondary_index_bytes_estimate": 18939904,
+      "free_bytes_estimate": 6291456,
+      "information_schema_row_estimate": 327888
+    }
+  ],
+  "indexes": [
+    {
+      "table": "commodities",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "commodity_id"
+      ]
+    },
+    {
+      "table": "commodities",
+      "index": "uq_commodities_code",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "hs2_code"
+      ]
+    },
+    {
+      "table": "countries",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "country_id"
+      ]
+    },
+    {
+      "table": "countries",
+      "index": "uq_countries_code",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "country_code"
+      ]
+    },
+    {
+      "table": "data_quality_results",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "quality_result_id"
+      ]
+    },
+    {
+      "table": "data_quality_results",
+      "index": "fk_quality_run",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "run_id"
+      ]
+    },
+    {
+      "table": "data_quality_results",
+      "index": "fk_quality_source_run",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ]
+    },
+    {
+      "table": "flow_anomalies",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "anomaly_id"
+      ]
+    },
+    {
+      "table": "flow_anomalies",
+      "index": "uq_anomaly_forecast",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "forecast_id"
+      ]
+    },
+    {
+      "table": "flow_forecasts",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "forecast_id"
+      ]
+    },
+    {
+      "table": "flow_forecasts",
+      "index": "uq_forecast_summary_model",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "summary_id",
+        "model_version"
+      ]
+    },
+    {
+      "table": "pipeline_runs",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "run_id"
+      ]
+    },
+    {
+      "table": "port_commodity_monthly",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "summary_id"
+      ]
+    },
+    {
+      "table": "port_commodity_monthly",
+      "index": "fk_monthly_commodity",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "commodity_id"
+      ]
+    },
+    {
+      "table": "port_commodity_monthly",
+      "index": "fk_monthly_period",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "period_id"
+      ]
+    },
+    {
+      "table": "port_commodity_monthly",
+      "index": "uq_monthly_business_key",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "port_id",
+        "commodity_id",
+        "period_id"
+      ]
+    },
+    {
+      "table": "ports",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "port_id"
+      ]
+    },
+    {
+      "table": "ports",
+      "index": "uq_ports_code",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "port_code"
+      ]
+    },
+    {
+      "table": "rejected_records",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "rejected_record_id"
+      ]
+    },
+    {
+      "table": "rejected_records",
+      "index": "fk_rejected_source",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id"
+      ]
+    },
+    {
+      "table": "source_files",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id"
+      ]
+    },
+    {
+      "table": "source_files",
+      "index": "uq_source_id_run",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ]
+    },
+    {
+      "table": "source_files",
+      "index": "uq_source_run_path",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "run_id",
+        "file_path"
+      ]
+    },
+    {
+      "table": "stage_trade_flows",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "stage_id"
+      ]
+    },
+    {
+      "table": "stage_trade_flows",
+      "index": "fk_stage_source_run",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ]
+    },
+    {
+      "table": "stage_trade_flows",
+      "index": "uq_stage_source_row",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id",
+        "source_row_number"
+      ]
+    },
+    {
+      "table": "time_periods",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "period_id"
+      ]
+    },
+    {
+      "table": "time_periods",
+      "index": "uq_time_year_month",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "report_year",
+        "report_month"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "PRIMARY",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "flow_id"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "fk_trade_commodity",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "commodity_id"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "fk_trade_country",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "country_id"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "fk_trade_period",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "period_id"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "fk_trade_source",
+      "unique": false,
+      "type": "BTREE",
+      "columns": [
+        "source_file_id"
+      ]
+    },
+    {
+      "table": "trade_flows",
+      "index": "uq_trade_business_key",
+      "unique": true,
+      "type": "BTREE",
+      "columns": [
+        "port_id",
+        "country_id",
+        "commodity_id",
+        "period_id"
+      ]
+    }
+  ],
+  "totals": {
+    "exact_rows_across_tables": 670619,
+    "data_bytes_estimate": 75825152,
+    "secondary_index_bytes_estimate": 65798144,
+    "allocated_data_and_secondary_index_bytes_estimate": 141623296
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "phase": "7.3",
+  "status": "complete",
+  "run_id": 7,
+  "approved_manifest_sha256": "8989bc4be3514c7f18263c3d5e1b1bd548d4dc0c9e9c8324331255df02d3b00c",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "approved_batches": 1260,
+  "approved_rows": 325287,
+  "previously_completed_batches": 2,
+  "loaded_batches": 1258,
+  "raw_rows_loaded": 324768,
+  "accepted_rows_loaded": 324768,
+  "staged_rows_loaded": 324768,
+  "inserted_facts": 322793,
+  "unchanged_facts": 1975,
+  "quality_results_loaded": 13838,
+  "rejected_rows_loaded": 0,
+  "final_fact_rows": 325287,
+  "matching_final_facts": 325287,
+  "http_calls": 0,
+  "progress_log": "reports/generated/phase7/full_load/run_7.json",
+  "completed_at_utc": "2026-11-12T05:27:47.614983+00:00",
+  "resume_check": {
+    "checked_at_utc": "2026-11-12T05:29:10.032693+00:00",
+    "verified_batches": 1260,
+    "new_run_created": false,
+    "database_writes": 0
+  }
+}

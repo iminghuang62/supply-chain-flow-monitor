@@ -50,6 +50,11 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.5: bind verified candidate files and local quality-rule evidence for the loading handoff.
 - [x] Complete Phase 6.6: reconcile every raw row to one accepted, excluded or rejected outcome per batch and overall.
 - [x] Complete Phase 6.7: review quality, approve the SHA-bound Phase 7 input manifest and document the loading handoff.
+- [x] Complete Phase 7.1: verify approved files, MySQL schema and existing pilot fact overlap before any full-load writes.
+- [x] Complete Phase 7.2: test one approved MySQL batch through staging, facts and linked quality results, including rollback.
+- [x] Complete Phase 7.3: resume from verified MySQL batch evidence and load the full approved dataset without API calls.
+- [x] Complete Phase 7.4: independently reconcile the full approved load and verify a repeat leaves facts and audits unchanged.
+- [x] Complete Phase 7.5: report final MySQL row counts, lineage, run outcomes, and estimated table/index sizes.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -160,6 +165,36 @@ approve 325,287 accepted rows in 1,260 batches for Phase 7. All prior quality
 and reconciliation evidence passed, with zero unresolved rejections or failed
 rules. The manifest binds the candidate list and source snapshot by checksum;
 Phase 7 must recheck those files and implement the full MySQL load.
+
+**Phase 7.1 is complete.** The [read-only preflight](reports/phase7_preflight_verification.md)
+and [results](reports/phase7_preflight_results.json) verify all 1,260 batches
+and 3,780 approved files. The corrected MySQL schema passed, and all 2,234
+existing pilot facts match the approved keys, labels and exact measures. There
+were 323,053 candidate new facts at that checkpoint. The loader reruns this
+gate before database writes.
+
+**Phase 7.2 is complete.** The [one-batch load report](reports/phase7_2_loader_verification.md)
+records 260 approved rows inserted with run/source lineage and 11 linked quality
+results. A separate injected failure rolled back its batch writes. The local
+database had 2,494 facts at that checkpoint.
+
+**Phase 7.3 is complete.** The [full-load report](reports/phase7_3_full_load_verification.md)
+records all 1,260 approved source batches, 325,287 staged rows, 13,860 linked
+quality results and 325,287 unique facts in MySQL. A second execution verified
+the completed work without another database write. The independent reconciliation
+follows in Phase 7.4; the final size report remains Phase 7.5.
+
+**Phase 7.4 is complete.** The [full-load reconciliation](reports/phase7_4_reconciliation_verification.md)
+matches 1,260 approved sources, 325,287 accepted and staged rows, 13,860
+quality results, and 325,287 unique facts. It confirms 323,053 inserts and
+2,234 unchanged pilot facts. A repeat run created no new audit rows and left
+the exact fact fingerprint unchanged. A conflicting historical value was
+rejected in a disposable MySQL test.
+
+**Phase 7.5 is complete.** The [final load and size report](reports/phase7_5_full_load_report.md)
+confirms the reconciled row counts and run outcomes in MySQL 8.4.11. The 13
+project tables hold 325,287 trade facts; MySQL estimates 135.06 MiB of allocated
+data and secondary-index space across those tables, including staging.
 
 ## Project layout
 

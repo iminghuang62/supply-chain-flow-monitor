@@ -393,6 +393,85 @@ manifest. The manifest references the candidate batch list rather than copying
 processed CSVs. Phase 7 must verify its references and build/run the full MySQL
 loader; this approval does not load any records.
 
+`preflight_full_load.py` implements Phase 7.1:
+
+```bash
+python -m pipeline.preflight_full_load
+```
+
+It verifies the approved Phase 6 references and all 3,780 saved file hashes,
+checks the existing MySQL schema, then compares every existing fact with the
+approved CSV business keys, labels and exact measures. A consistent read-only
+snapshot keeps NULL distinct from reported zero. Mismatches stop before any
+load; a GO result writes only local reports. Phase 7.2 should call the same
+gate immediately before transactional writes rather than trust an older report.
+
+`load_full.py` implements the one-batch Phase 7.2 loader. Preview an approved
+batch without database access, then explicitly load that batch:
+
+```bash
+python -m pipeline.load_full --batch-id 2019-01_3901_all_hs2
+python -m pipeline.load_full --batch-id 2019-01_3901_all_hs2 --execute
+```
+
+Execution reruns the full 7.1 gate, then verifies the selected raw/metadata/CSV
+files and local quality rules again. It starts a UTC run and commits one InnoDB
+batch containing source registration, staging, dimensions, new facts and
+same-run quality results. Existing equal facts stay unchanged; conflicts roll
+back the batch. The approved snapshot has no rejected rows, so none are written
+to `rejected_records`; the rejected-row path is checked with an isolated fixture.
+A failed run audit survives rollback. This CLI loads
+only one explicitly named batch; use the Phase 7.3 coordinator below for the
+full approved dataset.
+Running `--execute` again creates a new run and source audit, while matching
+facts remain unchanged.
+
+`run_full_load.py` implements Phase 7.3. Its preview does not access MySQL.
+`--limit` bounds a trial to the next unfinished batches; omit it for the full
+saved dataset:
+
+```bash
+python -m pipeline.run_full_load
+python -m pipeline.run_full_load --execute --limit 1
+python -m pipeline.run_full_load --execute
+```
+
+Execution rechecks the complete approved snapshot and database, verifies
+previously committed Phase 7 source, staging, quality and fact evidence, then
+loads unfinished batches in manifest order. One UTC run covers that execution;
+each batch commits independently. Progress after each commit is saved under
+ignored `reports/generated/phase7/full_load/`. A later execution verifies and
+skips completed batches, including those committed before a failed run. The
+approved source files remain local and ignored by Git. The completed run
+registered all 1,260 approved sources and 13,860 quality results; no HTTP calls
+were made. A repeat execution verified all batches and exited without a new
+run or writes.
+
+`reconcile_full_load.py` implements Phase 7.4. It rechecks approved file hashes,
+reads the completed execution evidence, and compares every staged row, quality
+result, and fact to the approved CSVs in a consistent read-only MySQL snapshot:
+
+```bash
+python -m pipeline.reconcile_full_load --verify-rerun
+```
+
+`--verify-rerun` also invokes the completed loader once more and compares the
+fact fingerprint and audit-table counters before and after. With all batches
+already completed, that invocation exits without a new run or database write.
+Results are saved in `reports/phase7_4_reconciliation_results.json` and its
+verification report.
+
+`report_full_load.py` implements the read-only Phase 7.5 report:
+
+```bash
+python -m pipeline.report_full_load
+```
+
+It compares live exact row and Phase 7 lineage counts to the Phase 7.4 audit,
+then records MySQL's estimated allocated table and secondary-index bytes and
+the index definitions. It writes the final Markdown and JSON reports under
+`reports/`. No API call or database write is made.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then

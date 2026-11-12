@@ -1,0 +1,28 @@
+{
+  "phase": "7.1",
+  "status": "go",
+  "checked_at_utc": "2026-11-12T03:45:42.244034+00:00",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "approved_manifest_sha256": "8989bc4be3514c7f18263c3d5e1b1bd548d4dc0c9e9c8324331255df02d3b00c",
+  "candidate_manifest_sha256": "44e3689ab6bf43c12a8ebcd4074aca85cb3ae28003da7d06c6ed97424003465b",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "files_checked": 3780,
+  "batches_checked": 1260,
+  "approved_rows": 325287,
+  "mysql_version": "8.4.11",
+  "database": "supplychain",
+  "mysql_schema": "pass",
+  "approved_file_checks": "pass",
+  "pilot_overlap": "pass",
+  "counts": {
+    "approved_csv_rows": 325287,
+    "existing_fact_rows": 2234,
+    "matching_existing_facts": 2234,
+    "conflicting_existing_facts": 0,
+    "unexpected_existing_facts": 0,
+    "candidate_new_facts": 323053
+  },
+  "database_writes": 0,
+  "http_calls": 0,
+  "note": "Read-only snapshot; Phase 7.2 must rerun this gate immediately before writing."
+}
