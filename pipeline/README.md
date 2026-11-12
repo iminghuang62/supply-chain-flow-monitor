@@ -421,9 +421,31 @@ same-run quality results. Existing equal facts stay unchanged; conflicts roll
 back the batch. The approved snapshot has no rejected rows, so none are written
 to `rejected_records`; the rejected-row path is checked with an isolated fixture.
 A failed run audit survives rollback. This CLI loads
-only one explicitly named batch; Phase 7.3 will add the resumable full run.
+only one explicitly named batch; use the Phase 7.3 coordinator below for the
+full approved dataset.
 Running `--execute` again creates a new run and source audit, while matching
 facts remain unchanged.
+
+`run_full_load.py` implements Phase 7.3. Its preview does not access MySQL.
+`--limit` bounds a trial to the next unfinished batches; omit it for the full
+saved dataset:
+
+```bash
+python -m pipeline.run_full_load
+python -m pipeline.run_full_load --execute --limit 1
+python -m pipeline.run_full_load --execute
+```
+
+Execution rechecks the complete approved snapshot and database, verifies
+previously committed Phase 7 source, staging, quality and fact evidence, then
+loads unfinished batches in manifest order. One UTC run covers that execution;
+each batch commits independently. Progress after each commit is saved under
+ignored `reports/generated/phase7/full_load/`. A later execution verifies and
+skips completed batches, including those committed before a failed run. The
+approved source files remain local and ignored by Git. The completed run
+registered all 1,260 approved sources and 13,860 quality results; no HTTP calls
+were made. A repeat execution verified all batches and exited without a new
+run or writes.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

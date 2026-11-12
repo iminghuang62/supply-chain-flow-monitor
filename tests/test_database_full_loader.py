@@ -9,7 +9,7 @@ import uuid
 
 import mysql.connector
 
-from pipeline import load_full
+from pipeline import load_full, run_full_load
 from pipeline.mysql_connection import connect_project_database
 from test_database_schema import execute_file
 from test_full_loader import fixture
@@ -93,6 +93,23 @@ class FullLoaderDatabaseTests(unittest.TestCase):
             cursor.execute("SELECT status FROM pipeline_runs WHERE run_id=%s", (second["run_id"],))
             self.assertEqual(cursor.fetchone()[0], "failed")
         self.connection.rollback()
+
+    def test_resume_requires_exact_staging_and_phase6_quality_results(self):
+        first = load_full.execute_one(self.connection, self.scope, self.item, self.rules, [])
+        self.assertEqual(first["run_status"], "success")
+        candidate = {"batches": [self.batch]}
+        indexed = {self.batch["batch_id"]: self.rules}
+        done = run_full_load.completed_sources(self.connection, self.root, self.scope,
+                                               self.approved, candidate, indexed)
+        self.assertEqual(done[self.batch["files"]["raw_json"]["path"]]["source_file_id"],
+                         first["source_file_id"])
+        with self.connection.cursor() as cursor:
+            cursor.execute("UPDATE stage_trade_flows SET general_import_value_usd=999 WHERE source_file_id=%s",
+                           (first["source_file_id"],))
+        self.connection.commit()
+        with self.assertRaisesRegex(ValueError, "staging differs"):
+            run_full_load.completed_sources(self.connection, self.root, self.scope,
+                                            self.approved, candidate, indexed)
 
 
 if __name__ == "__main__":

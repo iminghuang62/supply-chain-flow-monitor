@@ -79,6 +79,10 @@ in the Phase 7.2 report. `test_database_full_loader.py` checks staging, same-run
 quality lineage, rejection insertion and whole-batch rollback in a disposable
 MySQL instance.
 
+`test_run_full_load.py` checks the Phase 7.3 rule index and credential-free
+preview. The isolated MySQL loader tests also verify that resume accepts a
+completed batch only when its staging and quality evidence matches approval.
+
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes
 are skipped in the ordinary offline run. To test fresh CREATE scripts and an
