@@ -393,6 +393,19 @@ manifest. The manifest references the candidate batch list rather than copying
 processed CSVs. Phase 7 must verify its references and build/run the full MySQL
 loader; this approval does not load any records.
 
+`preflight_full_load.py` implements Phase 7.1:
+
+```bash
+python -m pipeline.preflight_full_load
+```
+
+It verifies the approved Phase 6 references and all 3,780 saved file hashes,
+checks the existing MySQL schema, then compares every existing fact with the
+approved CSV business keys, labels and exact measures. A consistent read-only
+snapshot keeps NULL distinct from reported zero. Mismatches stop before any
+load; a GO result writes only local reports. Phase 7.2 should call the same
+gate immediately before transactional writes rather than trust an older report.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then

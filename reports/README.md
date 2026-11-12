@@ -73,6 +73,16 @@ Every batch also passed the independent 6.6 row-outcome reconciliation:
 325,287 raw = 325,287 accepted + 0 excluded + 0 rejected. The 6.7 approved
 manifest binds these inputs for Phase 7; the full database load remains pending.
 
+## Phase 7 evidence
+
+| Step | Report | Structured evidence |
+| --- | --- | --- |
+| 7.1 Full-load preflight | [Verification](phase7_preflight_verification.md) | [Results](phase7_preflight_results.json) |
+
+All 3,780 approved files and the MySQL schema passed; all 2,234 existing pilot
+facts match the approved snapshot. The remaining 323,053 facts are candidates
+for insertion in Phase 7.2-7.5. The preflight makes no database writes.
+
 ## Other references and generated files
 
 - [Public and free resources](public_free_resources.md) records data access and software licensing.

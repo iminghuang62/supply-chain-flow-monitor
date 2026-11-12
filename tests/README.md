@@ -66,6 +66,12 @@ incorrect candidate counts. Fixtures run offline and never write to MySQL.
 rejection gates, changed audit evidence, changed source files and no-data
 batches. Its temporary fixtures use no credentials, API or MySQL.
 
+`test_full_load_preflight.py` checks Phase 7.1 approved-file hashes, frozen
+batch coverage, duplicate keys, NULL versus zero, dimension-label conflicts,
+unexpected existing facts and stop-before-database behavior. The tests use
+temporary files and fake existing facts; the real preflight additionally reads
+the local MySQL schema and facts in a read-only transaction.
+
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes
 are skipped in the ordinary offline run. To test fresh CREATE scripts and an
