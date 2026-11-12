@@ -1,0 +1,42 @@
+{
+  "phase": "7.2",
+  "run_id": 5,
+  "batch_id": "2019-01_3901_all_hs2",
+  "source_file_id": 21,
+  "raw_rows": 260,
+  "accepted": 260,
+  "excluded": 0,
+  "rejected": 0,
+  "staged": 260,
+  "inserted": 260,
+  "unchanged": 0,
+  "quality_results": 11,
+  "status": "committed",
+  "run_status": "success",
+  "approved_manifest_sha256": "8989bc4be3514c7f18263c3d5e1b1bd548d4dc0c9e9c8324331255df02d3b00c",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "preflight_checked_at_utc": "2026-11-12T04:59:44.752858+00:00",
+  "http_calls": 0,
+  "rollback_test": {
+    "run_id": 4,
+    "batch_id": "2019-01_1003_all_hs2",
+    "run_status": "failed",
+    "source_rows": 0,
+    "staging_rows": 0,
+    "quality_results": 0,
+    "selected_month_port_facts": 0
+  },
+  "post_load_check": {
+    "run_status": "success",
+    "source_rows": 1,
+    "staging_rows": 260,
+    "quality_results": 11,
+    "same_run_quality_results": 11,
+    "source_linked_facts": 260,
+    "total_facts": 2494,
+    "matching_approved_facts": 2494,
+    "conflicting_existing_facts": 0,
+    "unexpected_existing_facts": 0,
+    "candidate_new_facts": 322793
+  }
+}

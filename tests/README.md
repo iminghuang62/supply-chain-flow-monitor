@@ -72,6 +72,13 @@ unexpected existing facts and stop-before-database behavior. The tests use
 temporary files and fake existing facts; the real preflight additionally reads
 the local MySQL schema and facts in a read-only transaction.
 
+`test_full_loader.py` checks Phase 7.2's one-batch input binding, exact values,
+NULL versus zero, source metadata, quality rules, tamper rejection and preview
+without secrets or MySQL. The live one-batch and rollback results are recorded
+in the Phase 7.2 report. `test_database_full_loader.py` checks staging, same-run
+quality lineage, rejection insertion and whole-batch rollback in a disposable
+MySQL instance.
+
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes
 are skipped in the ordinary offline run. To test fresh CREATE scripts and an

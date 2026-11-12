@@ -406,6 +406,25 @@ snapshot keeps NULL distinct from reported zero. Mismatches stop before any
 load; a GO result writes only local reports. Phase 7.2 should call the same
 gate immediately before transactional writes rather than trust an older report.
 
+`load_full.py` implements the one-batch Phase 7.2 loader. Preview an approved
+batch without database access, then explicitly load that batch:
+
+```bash
+python -m pipeline.load_full --batch-id 2019-01_3901_all_hs2
+python -m pipeline.load_full --batch-id 2019-01_3901_all_hs2 --execute
+```
+
+Execution reruns the full 7.1 gate, then verifies the selected raw/metadata/CSV
+files and local quality rules again. It starts a UTC run and commits one InnoDB
+batch containing source registration, staging, dimensions, new facts and
+same-run quality results. Existing equal facts stay unchanged; conflicts roll
+back the batch. The approved snapshot has no rejected rows, so none are written
+to `rejected_records`; the rejected-row path is checked with an isolated fixture.
+A failed run audit survives rollback. This CLI loads
+only one explicitly named batch; Phase 7.3 will add the resumable full run.
+Running `--execute` again creates a new run and source audit, while matching
+facts remain unchanged.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then

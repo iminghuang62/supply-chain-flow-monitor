@@ -78,10 +78,13 @@ manifest binds these inputs for Phase 7; the full database load remains pending.
 | Step | Report | Structured evidence |
 | --- | --- | --- |
 | 7.1 Full-load preflight | [Verification](phase7_preflight_verification.md) | [Results](phase7_preflight_results.json) |
+| 7.2 One-batch MySQL loader | [Verification](phase7_2_loader_verification.md) | [Results](phase7_2_loader_results.json) |
 
 All 3,780 approved files and the MySQL schema passed; all 2,234 existing pilot
 facts match the approved snapshot. The remaining 323,053 facts are candidates
-for insertion in Phase 7.2-7.5. The preflight makes no database writes.
+for insertion at that checkpoint. The preflight makes no database writes.
+The 7.2 trial then inserted 260 approved facts and verified a separate rollback.
+The remaining full-batch run belongs to Phase 7.3.
 
 ## Other references and generated files
 

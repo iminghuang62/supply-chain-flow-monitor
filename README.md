@@ -51,6 +51,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 6.6: reconcile every raw row to one accepted, excluded or rejected outcome per batch and overall.
 - [x] Complete Phase 6.7: review quality, approve the SHA-bound Phase 7 input manifest and document the loading handoff.
 - [x] Complete Phase 7.1: verify approved files, MySQL schema and existing pilot fact overlap before any full-load writes.
+- [x] Complete Phase 7.2: test one approved MySQL batch through staging, facts and linked quality results, including rollback.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -166,8 +167,13 @@ Phase 7 must recheck those files and implement the full MySQL load.
 and [results](reports/phase7_preflight_results.json) verify all 1,260 batches
 and 3,780 approved files. The corrected MySQL schema passed, and all 2,234
 existing pilot facts match the approved keys, labels and exact measures. There
-are 323,053 candidate new facts. The loader must rerun this gate just before
-database writes; Phase 7.2-7.5 remain pending.
+were 323,053 candidate new facts at that checkpoint. The loader reruns this
+gate before database writes.
+
+**Phase 7.2 is complete.** The [one-batch load report](reports/phase7_2_loader_verification.md)
+records 260 approved rows inserted with run/source lineage and 11 linked quality
+results. A separate injected failure rolled back its batch writes. The local
+database now has 2,494 facts; Phase 7.3-7.5 remain pending.
 
 ## Project layout
 
