@@ -6,8 +6,8 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 is complete. Phase 6's detailed quality audit and Phase 7's full MySQL
-load remain pending. Earlier step reports are historical checkpoints; their
+Phase 5 and Phase 6 are complete. Phase 7's full MySQL load remains pending.
+Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
 ## Scope selection and schema
@@ -52,6 +52,26 @@ The complete selected dataset has 1,260 batches, 325,287 records and 3,780
 raw/metadata/CSV files. Use only the manifest-listed files for Phase 6.
 JSON results and CSV evidence support verification; they are not duplicates
 of the readable reports. Preserve files referenced by hashes or pipeline code.
+
+## Phase 6 evidence
+
+| Step | Report | Structured evidence |
+| --- | --- | --- |
+| 6.1 Input integrity and schema | [Verification](phase6_input_verification.md) | [Results](phase6_input_results.json) |
+| 6.2 Scope and reporting levels | [Verification](phase6_scope_verification.md) | [Results](phase6_scope_results.json) |
+| 6.3 Numeric values and SQL limits | [Verification](phase6_value_verification.md) | [Results](phase6_value_results.json) |
+| 6.4 Duplicates and observed coverage | [Verification](phase6_duplicate_verification.md) | [Results](phase6_duplicate_results.json) |
+| 6.5 Candidate input and quality evidence | [Handoff](phase6_handoff_verification.md) | [Manifest](phase6_candidate_input_manifest.json), [results](phase6_handoff_results.json) |
+| 6.6 Source-row reconciliation | [Verification](phase6_reconciliation_verification.md) | [Per-batch results](phase6_reconciliation_results.json) |
+| 6.7 Final quality review and input approval | [Final report](phase6_quality_report.md) | [Approved input manifest](phase6_approved_input_manifest.json) |
+
+All 325,287 rows are candidate inputs across 1,260 verified batches, with
+3,780 source files unchanged. The 13,860 quality-rule records all passed;
+excluded and rejected counts are zero. The handoff references ignored local
+rule and row-evidence files that must travel with the matching snapshot.
+Every batch also passed the independent 6.6 row-outcome reconciliation:
+325,287 raw = 325,287 accepted + 0 excluded + 0 rejected. The 6.7 approved
+manifest binds these inputs for Phase 7; the full database load remains pending.
 
 ## Other references and generated files
 

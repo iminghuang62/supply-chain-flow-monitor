@@ -266,7 +266,132 @@ execution and cached verification measurements, explains ignored-file transfer,
 and provides read-only verification commands for the receiving teammate.
 The existing Phase 5.4 inventory remains authoritative; original raw data,
 metadata, run identities and unknown historical measurements are preserved.
-Phase 6 quality auditing and Phase 7 full MySQL loading remain pending.
+Phase 6.1-6.5 verification and candidate handoff are complete as described below; remaining row-level
+quality work and Phase 7 full MySQL loading remain pending.
+
+`verify_quality_inputs.py` implements Phase 6.1:
+
+```bash
+python -m pipeline.verify_quality_inputs
+```
+
+It verifies frozen selections, the manifest and baseline bindings against the
+Phase 5 handoff, then reads every approved raw/metadata/CSV file. Checks include
+sizes and SHA-256 hashes, metadata requests/provenance, the 15 distinct raw
+fields, consistent repeated columns, row widths, processed headers and
+structural counts. Valid 204/null and header-only 200 outcomes are supported.
+A second hash pass checks that inputs did not change during verification.
+No raw values are converted or filtered, and no extraction rerun, credential
+read, API call or MySQL connection occurs. Only the
+[Phase 6.1 report](../reports/phase6_input_verification.md) and JSON results are
+written. Invalid data produces issues and nonzero exit; invalid references stop
+before replacing reports. Matching ignored caches and the original extraction
+report are required. The completed scope and value audits follow below;
+Phase 6.4-6.7 must still complete duplicate checks and final quality approval.
+
+`verify_quality_scope.py` implements Phase 6.2:
+
+```bash
+python -m pipeline.verify_quality_scope
+```
+
+It rechecks 6.1 in memory without replacing prior evidence, then classifies raw
+rows as scope_pass, excluded or rejected. It requires exact requested month/port,
+frozen membership, string code formats and DET/HS2 levels. Partition and level
+failures precede aggregate handling; only the confirmed CTY_CODE='-' total is
+excludable. Unknown codes and non-DET groupings are rejected for review, never
+guessed as harmless aggregates. Numeric values and duplicates are not approved
+by this step. Every batch reconciles raw = scope-passing + excluded + rejected;
+one row can have several reasons but only one disposition.
+
+Only [scope reports](../reports/phase6_scope_verification.md) and a unique ignored
+JSONL exception artifact are written. Empty artifacts record zero exceptions.
+Nonempty artifacts retain raw records, row positions, reasons and source bindings;
+scope rejections cause nonzero exit after evidence is saved. Changed/unusable
+inputs stop before publishing scope approval. The complete input fingerprint
+must remain unchanged; no credentials, API, MySQL or CSV rewrites are used.
+
+`verify_quality_values.py` implements Phase 6.3:
+
+```bash
+python -m pipeline.verify_quality_values
+```
+
+It rechecks the saved 6.1/6.2 evidence in memory, then checks only scope-passing
+rows. Measures use exact integers in the range 0 <= value < 10^20, with USD and
+three kg fields kept separate. Missing required import values are rejected;
+empty/null weights remain missing with warnings. Reported zeros stay zero.
+Required labels must be nonblank and fit their SQL character/byte limits;
+LAST_UPDATE remains source text. Container weight above vessel weight is a
+warning, not a reason to alter either value. No source strings are repaired.
+
+All processed fields, including flags and NULL/zero representation, are compared
+against raw-derived values in source order. CSV discrepancies block approval
+separately from raw-row rejections. The [value report](../reports/phase6_value_verification.md)
+and JSON results retain batch reconciliation, profiles and the input fingerprint.
+An ignored JSONL artifact retains exceptions with raw rows and source references.
+Changed inputs stop publication; quality failures save evidence then exit nonzero.
+No credentials, API, MySQL, historical-report updates or input rewrites are used.
+Phase 6.4-6.7 still handle duplicates, final dispositions and the loading handoff.
+
+`verify_quality_duplicates.py` implements Phase 6.4:
+
+```bash
+python -m pipeline.verify_quality_duplicates
+```
+
+The checker revalidates 6.1-6.3 and compares all value-passing rows by the
+month-port-country-HS2 business key. Exact fact measures and dimension labels
+must agree for an identical duplicate. The first row in manifest and source
+order is canonical; extra identical rows are explicitly excluded. If any copy
+conflicts, every row with that key is quarantined and rejected for review.
+The [duplicate report](../reports/phase6_duplicate_verification.md) and JSON
+results show per-batch outcomes, key counts and observed occupancy of the frozen
+scope. Absent combinations are not zero-valued facts. Local ignored JSONL retains
+any duplicate raw records and source references. No credentials, API or MySQL
+access is used. Phase 6.5-6.7 still produce final approved evidence and handoff.
+
+`prepare_quality_handoff.py` implements Phase 6.5:
+
+```bash
+python -m pipeline.prepare_quality_handoff
+```
+
+It rechecks 6.1-6.4 and the source-file fingerprints, then writes a candidate
+input manifest with batch IDs, raw/metadata/CSV paths and hashes, and expected
+row counts. It also saves 11 rule results per batch in an ignored JSONL file,
+with rule name, pass/warning/fail status, affected rows, UTC time and source
+reference. Existing 6.2-6.4 row artifacts are hash-linked and checked against
+original raw rows. The [handoff report](../reports/phase6_handoff_verification.md)
+and JSON results point to every artifact. The candidate manifest is not the
+final loading approval: 6.6 reconciliation and 6.7 review still follow.
+No processed CSV copies, credentials, API calls or MySQL writes are involved.
+
+`reconcile_quality.py` implements Phase 6.6:
+
+```bash
+python -m pipeline.reconcile_quality
+```
+
+It rechecks the Phase 6.5 manifest, audit chain, rule records and all source
+hashes, then independently assigns one final outcome to every raw position.
+Excluded/rejected positions must appear exactly once in local row evidence;
+the other positions are candidates. It compares per-batch and overall counts
+to the handoff and saves a reconciliation report. Warnings remain separate.
+No MySQL approval is issued until Phase 6.7 review.
+
+`approve_quality.py` implements Phase 6.7:
+
+```bash
+python -m pipeline.approve_quality
+```
+
+It recomputes Phase 6.6 against the saved snapshot, checks 6.1-6.5 evidence,
+rejects unresolved source rows, CSV mismatches, conflicting keys or failed
+rules, and writes the final quality report and SHA-bound approved input
+manifest. The manifest references the candidate batch list rather than copying
+processed CSVs. Phase 7 must verify its references and build/run the full MySQL
+loader; this approval does not load any records.
 
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).

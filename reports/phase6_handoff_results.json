@@ -1,0 +1,77 @@
+{
+  "phase": "6.5",
+  "status": "complete",
+  "checked_at_utc": "2026-11-11T00:36:04.895427+00:00",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "input_approval": "candidate_pending_phase6_6_and_6_7",
+  "ready_for_mysql": false,
+  "prior_evidence": {
+    "6.1": {
+      "results_path": "reports/phase6_input_results.json",
+      "results_sha256": "af137bc0673442f15dbc1c37d929df80afd0858ad1b3bb3cb446e96c657ef3c8"
+    },
+    "6.2": {
+      "results_path": "reports/phase6_scope_results.json",
+      "results_sha256": "58df97480cc58237e829ac3ea1cc9de55256323c9ddb70c2ffb701123a4c765c",
+      "row_artifact": {
+        "path": "reports/generated/phase6/scope/376457d3fa874115a88fd2d62d16371e/exceptions.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "records": 0
+      }
+    },
+    "6.3": {
+      "results_path": "reports/phase6_value_results.json",
+      "results_sha256": "2f1740b5b6b3ba555d4abbdee1072f50374c4652a663c3e169b6a730a9481e48",
+      "row_artifact": {
+        "path": "reports/generated/phase6/values/7dcead627ce548818c0c7939caca0013/evidence.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "records": 0
+      }
+    },
+    "6.4": {
+      "results_path": "reports/phase6_duplicate_results.json",
+      "results_sha256": "ae1cb857ae7d1b11e53227a8d0e361c72329fba1cd6b111474ddd3eed973b86b",
+      "row_artifact": {
+        "path": "reports/generated/phase6/duplicates/0753b53be5a34522b7c2fafb45b9c335/duplicates.jsonl",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0,
+        "records": 0
+      }
+    }
+  },
+  "row_artifact_outcomes": {
+    "6.2": {},
+    "6.3": {},
+    "6.4": {}
+  },
+  "totals": {
+    "batches": 1260,
+    "files": 3780,
+    "raw_rows": 325287,
+    "candidate_rows": 325287,
+    "excluded_rows": 0,
+    "rejected_rows": 0,
+    "warning_rows": 0,
+    "quality_rule_records": 13860,
+    "rule_status_counts": {
+      "pass": 13860
+    }
+  },
+  "http_calls": 0,
+  "credentials_read": false,
+  "mysql_accessed": false,
+  "quality_rule_artifact": {
+    "path": "reports/generated/phase6/handoff/789142e0bc5443fd850814d55e92ffbd/quality_rules.jsonl",
+    "sha256": "e7b0a51836c4870f54e261859b8ffdb89d16da9a891962adf1f756d11987123b",
+    "bytes": 4363380,
+    "records": 13860
+  },
+  "candidate_manifest": {
+    "path": "reports/phase6_candidate_input_manifest.json",
+    "sha256": "44e3689ab6bf43c12a8ebcd4074aca85cb3ae28003da7d06c6ed97424003465b",
+    "bytes": 1342424
+  }
+}
