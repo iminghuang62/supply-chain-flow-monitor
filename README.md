@@ -1,8 +1,9 @@
 # Supply Chain Flow Monitor
 
 Project scaffold and validated monthly extractor for Census international
-trade flows within the frozen MVP scope. Database loading, analytics, and
-dashboard implementation are future work.
+trade flows within the frozen MVP scope, with a tested Phase 4 pilot MySQL
+loader. Full-dataset loading, analytics, and dashboard implementation remain
+future work.
 
 For a teammate setting up their own computer, follow
 [the detailed teammate setup guide](TEAMMATE_SETUP.md). The team is deferring
@@ -30,7 +31,16 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Document all Census value/weight measures, units, periods, and separate mode-specific weights.
 - [x] Enforce frozen scope in monthly API requests and validate all returned records before saving.
 - [x] Verify that current required data are public/free and required third-party software is free/open source.
-- [ ] Execute and review the complete 2019–2025 monthly extraction (one live pilot batch verified).
+- [x] Extract and validate the nine Phase 4 pilot batches (2,234 unique records).
+- [x] Load the Phase 4 pilot through staging into local MySQL (2,234 unique facts).
+- [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
+- [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
+- [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
+- [ ] Execute and review the complete 2019–2025 monthly extraction.
+
+**Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
+for evidence, estimates, limitations and the Phase 5 handoff. The full historical
+extraction has not been started.
 
 ## Project layout
 
@@ -516,8 +526,19 @@ python -m pipeline.extract_mvp --execute --limit 1
 ```
 
 The first batch is January 2019, port `2704`, all 20 selected HS2 groups and
-15 countries. The verified pilot returned **259 valid rows**. To explicitly
-start or resume the full historical extraction:
+15 countries. This batch returned **259 valid rows**. The completed Phase 4.3
+pilot covers nine month-port batches and **2,234 unique records**; see the
+[verification report](reports/phase4_extraction_verification.md) for the exact
+pilot commands, validation results and file hashes. Phase 4.4 also completed
+the [local MySQL pilot load](reports/phase4_load_verification.md). Phase 4.5's
+[read-only reconciliation](reports/phase4_reconciliation.md) also passed.
+The [full pilot reload comparison](reports/phase4_rerun_verification.md) passed
+in run 3 with zero inserted facts and 2,234 unchanged facts. The
+[completed pilot report](reports/phase4_pilot_report.md) records the Phase 4.7
+GO decision and rough full-run estimates; starting the full extraction remains
+a separate Phase 5 action.
+
+To explicitly start or resume the full historical extraction when ready:
 
 ```bash
 python -m pipeline.extract_mvp --execute
@@ -541,7 +562,14 @@ Validated raw JSON and request/checksum metadata go under
 `data/processed/mvp_v1/YYYY-MM/`. Those extracts are ignored. A rerun verifies
 and reuses matching raw caches, then regenerates processed CSVs. An incomplete
 or mismatched cache stops the run for review; it is not silently trusted.
-These files are extraction outputs; they are not yet loaded into MySQL.
+For Phase 4 pilot loading, follow
+[the database instructions](database/README.md#phase-4-pilot-loading). The loader
+uses these saved files and the reviewed nine-batch manifest; it makes no API
+calls. Schema setup is a separate administrator step. Preview with:
+
+```bash
+python -m pipeline.load_pilot
+```
 
 Each execution writes a private-key-free run report under
 `reports/generated/mvp_extraction/`. It records observed rows, no-data batches,

@@ -19,7 +19,8 @@ CREATE TABLE source_files (
     retrieved_at DATETIME(6) NOT NULL,
     source_last_update VARCHAR(64) NULL,
     payload_sha256 CHAR(64) NOT NULL,
-    response_size_bytes BIGINT UNSIGNED NOT NULL,
+    -- Original HTTP response size is unknown for older cached extracts.
+    response_size_bytes BIGINT UNSIGNED NULL,
     http_status SMALLINT UNSIGNED NOT NULL,
     raw_row_count BIGINT UNSIGNED NOT NULL,
     CONSTRAINT uq_source_run_path UNIQUE (run_id, file_path),

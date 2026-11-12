@@ -4,7 +4,57 @@ Keep small, reviewed reports here. `sample_metrics.json` is a copy of the
 existing Census sample's recorded measurements. Its latency and response size
 describe that original run and will vary on later requests.
 
+Phase 4.1 is recorded in [phase4_sample_verification.md](phase4_sample_verification.md)
+and [phase4_sample_checksums.csv](phase4_sample_checksums.csv). Reproduce the
+offline verification and ignored archive with
+`python -m pipeline.verify_original_sample`. The original CSV's historical
+Windows hash differs from its committed Git bytes only by CRLF/LF line endings;
+the verification report documents both hashes without altering the sample.
+
 Put generated exports and large artifacts in `generated/`, which is ignored.
+
+Phase 4.2's agreed scope and nine-batch request list are in
+[phase4_pilot_scope.txt](phase4_pilot_scope.txt). Begin loader development with
+the verified cached 259-record batch. Phase 4.3 extracted or reused all nine
+batches, totaling 2,234 validated unique records; see
+[phase4_extraction_verification.md](phase4_extraction_verification.md) and
+[phase4_extraction_results.json](phase4_extraction_results.json) for counts,
+profiles, request metadata and file hashes. MySQL loading is complete as recorded
+below; reconciliation and the full pilot's database reload comparison are also
+complete. The consolidated Phase 4 report and estimates are linked below.
+The generated cache is not included in a Git clone.
+
+[phase4_load_verification.md](phase4_load_verification.md) records the Phase 4.4
+loader, rollback and real-pilot tests in disposable MySQL, plus the current
+successful local load. [phase4_load_results.json](phase4_load_results.json)
+records both successful load runs and local counts: 2,234 unique facts, 2,493
+retained staging rows and 10 source records. These are historical Phase 4.4
+checkpoint files; their pending flags describe that earlier checkpoint.
+
+[phase4_reconciliation.md](phase4_reconciliation.md) and
+[phase4_reconciliation_results.json](phase4_reconciliation_results.json) record
+the completed Phase 4.5 checks: all nine batches reconcile with zero unexplained
+differences. Reproduce using `python -m pipeline.reconcile_pilot`. The command
+uses a MySQL read-only consistent snapshot and writes only local reports.
+Those files describe the Phase 4.5 checkpoint and remain unchanged.
+
+[phase4_rerun_verification.md](phase4_rerun_verification.md) and
+[phase4_rerun_results.json](phase4_rerun_results.json) record completed Phase 4.6:
+run 3 reloaded all nine batches with 0 inserted and 2,234 unchanged facts.
+Exact before/after fact fingerprints match, including source IDs and load
+timestamps; dimensions and prior audit rows are unchanged. New-run lineage
+and audit growth reconcile. Full local snapshots and the new execution report
+are ignored under `generated/phase4/rerun/`, with hashes in the public results.
+
+[phase4_pilot_report.md](phase4_pilot_report.md) consolidates Phase 4.1-4.7
+evidence and records the GO decision for Phase 5. Its companion
+[phase4_full_run_estimates.json](phase4_full_run_estimates.json) contains exact
+calculations, assumptions and evidence hashes. The nine revalidated caches
+leave 1,251 downloads out of 1,260 planned batches before retries. Mean-scaled
+estimates are 312,760 rows and 159.7 MB of saved files; runtime is explicitly
+an assumption-based scenario because HTTP latency was not measured. Historical
+step reports remain unchanged; their pending flags describe earlier checkpoints.
+Phase 4 is complete. Full extraction is not executed by this report.
 
 `public_free_resources.md` records public/free data access, all pinned package
 licenses, optional-service distinctions, and the checks needed for new resources.

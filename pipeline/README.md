@@ -125,8 +125,41 @@ Missing observations are not fabricated as zero-valued records.
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
 `reports/generated/mvp_extraction/` distinguish partial runs from full-MVP
-completion. A verified January 2019 pilot returned 259 rows; the full historical
-run is pending. Database loading remains future work.
+completion. The January 2019 Los Angeles batch has 259 rows. Phase 4.3 completed
+the nine-batch pilot with 2,234 unique records; see the
+[extraction verification](../reports/phase4_extraction_verification.md) for
+results and exact scoped rerun commands. The full historical run is pending.
+The Phase 4 pilot loader is available; local execution requires schema setup
+as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
+Preview without database access using `python -m pipeline.load_pilot`, then
+explicitly load with `--execute --limit 1` or `--execute` for the nine batches.
+The loader uses saved inputs only and never downloads Census data.
+
+`reconcile_pilot.py` implements Phase 4.5 read-only reconciliation:
+
+```bash
+python -m pipeline.reconcile_pilot
+```
+
+It verifies all 27 input hashes and original load reports, recounts each raw
+JSON/processed CSV, compares staging rows and business-key fact values, and
+checks provenance, run/quality statuses and rejection counts. The server
+enforces a repeatable-read consistent read-only transaction; the command
+performs no API requests, database DML, DDL or reloads. It writes the small
+`reports/phase4_reconciliation.md` and JSON results. A mismatch produces failed
+results and a nonzero exit status. Run 2 is the main nine-batch baseline and
+run 1 explains its 259 unchanged facts; source IDs alone are not used to match
+unchanged facts. Later audit runs are not merged into this fixed checkpoint.
+
+`verify_pilot_reload.py` implements Phase 4.6. Preview offline with
+`python -m pipeline.verify_pilot_reload`; add `--execute` to capture snapshots,
+reload all nine batches through the existing loader and compare exact fact
+rows, dimension rows, prior audit rows and expected new-run audit growth.
+It reuses reconciliation for the original and newly created run. Unknown
+response sizes remain NULL. Saved snapshots retain exact decimals and timestamp
+microseconds under ignored `reports/generated/phase4/rerun/`. Public evidence
+is in `reports/phase4_rerun_verification.md` and `phase4_rerun_results.json`.
+A repeat with `--execute` is a new database load, not a read-only check.
 
 The root sample now wraps the same bounded extractor for January 2025,
 port `2704`, HS2 `84`, and the 15 frozen countries:

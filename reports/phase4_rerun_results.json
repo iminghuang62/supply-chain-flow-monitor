@@ -1,0 +1,222 @@
+{
+  "phase": "4.6",
+  "verified_at_utc": "2026-11-09T02:22:27.304384+00:00",
+  "database": "supplychain",
+  "mysql_version": "8.4.11",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "manifest_sha256": "5d25769c9ebdc6b5d467498191e437b1dd1be4c4040ebc324018d17a9e9446e6",
+  "status": "complete",
+  "checks": {
+    "all_fact_columns_unchanged": true,
+    "fact_count_unchanged": true,
+    "dimension_rows_and_ids_unchanged": true,
+    "prior_audit_rows_unchanged": true,
+    "successful_nine_batch_reload": true,
+    "zero_inserted_all_unchanged": true,
+    "new_run_audit_growth_explained": true,
+    "new_run_and_existing_baseline_reconcile": true
+  },
+  "fact_fingerprint_before": "827d1e0b9aad88fe69fe23b7403783e3f7a3af4717830731dfac0a1d0468b70e",
+  "fact_fingerprint_after": "827d1e0b9aad88fe69fe23b7403783e3f7a3af4717830731dfac0a1d0468b70e",
+  "fact_rows_before": 2234,
+  "fact_rows_after": 2234,
+  "audit_counts_before": {
+    "pipeline_runs": 2,
+    "source_files": 10,
+    "stage_trade_flows": 2493,
+    "trade_flows": 2234,
+    "data_quality_results": 20,
+    "rejected_records": 0
+  },
+  "audit_counts_after": {
+    "pipeline_runs": 3,
+    "source_files": 19,
+    "stage_trade_flows": 4727,
+    "trade_flows": 2234,
+    "data_quality_results": 38,
+    "rejected_records": 0
+  },
+  "observed_audit_increase": {
+    "pipeline_runs": 1,
+    "source_files": 9,
+    "stage_trade_flows": 2234,
+    "trade_flows": 0,
+    "data_quality_results": 18,
+    "rejected_records": 0
+  },
+  "expected_audit_increase": {
+    "pipeline_runs": 1,
+    "source_files": 9,
+    "stage_trade_flows": 2234,
+    "trade_flows": 0,
+    "data_quality_results": 18,
+    "rejected_records": 0
+  },
+  "reload_run": {
+    "status": "success",
+    "scope_version": "v1",
+    "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+    "manifest_sha256": "5d25769c9ebdc6b5d467498191e437b1dd1be4c4040ebc324018d17a9e9446e6",
+    "started_at_utc": "2026-11-09T02:22:26.811469+00:00",
+    "batches": [
+      {
+        "period": "2019-01",
+        "port_code": "2704",
+        "source_file_id": 11,
+        "source_rows": 259,
+        "staged_rows": 259,
+        "inserted": 0,
+        "unchanged": 259,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2019-01",
+        "port_code": "1012",
+        "source_file_id": 12,
+        "source_rows": 254,
+        "staged_rows": 254,
+        "inserted": 0,
+        "unchanged": 254,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2019-01",
+        "port_code": "2304",
+        "source_file_id": 13,
+        "source_rows": 170,
+        "staged_rows": 170,
+        "inserted": 0,
+        "unchanged": 170,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2020-04",
+        "port_code": "2704",
+        "source_file_id": 14,
+        "source_rows": 275,
+        "staged_rows": 275,
+        "inserted": 0,
+        "unchanged": 275,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2020-04",
+        "port_code": "1012",
+        "source_file_id": 15,
+        "source_rows": 273,
+        "staged_rows": 273,
+        "inserted": 0,
+        "unchanged": 273,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2020-04",
+        "port_code": "2304",
+        "source_file_id": 16,
+        "source_rows": 198,
+        "staged_rows": 198,
+        "inserted": 0,
+        "unchanged": 198,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2025-12",
+        "port_code": "2704",
+        "source_file_id": 17,
+        "source_rows": 289,
+        "staged_rows": 289,
+        "inserted": 0,
+        "unchanged": 289,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2025-12",
+        "port_code": "1012",
+        "source_file_id": 18,
+        "source_rows": 286,
+        "staged_rows": 286,
+        "inserted": 0,
+        "unchanged": 286,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      },
+      {
+        "period": "2025-12",
+        "port_code": "2304",
+        "source_file_id": 19,
+        "source_rows": 230,
+        "staged_rows": 230,
+        "inserted": 0,
+        "unchanged": 230,
+        "excluded": 0,
+        "rejected": 0,
+        "status": "committed"
+      }
+    ],
+    "http_response_bytes": null,
+    "mysql_version": "8.4.11",
+    "run_id": 3,
+    "finished_at_utc": "2026-11-09T02:22:27.084137+00:00",
+    "totals": {
+      "source_rows": 2234,
+      "staged_rows": 2234,
+      "inserted": 0,
+      "unchanged": 2234,
+      "excluded": 0,
+      "rejected": 0
+    }
+  },
+  "baseline_reconciliation_differences": 0,
+  "post_reload_reconciliation_differences": 0,
+  "post_reload_fact_checks": {
+    "expected_unique_keys": 2234,
+    "actual_pilot_keys": 2234,
+    "missing_keys": 0,
+    "unexpected_keys": 0,
+    "duplicate_keys": 0,
+    "measure_mismatches": 0
+  },
+  "post_reload_audit_counts": {
+    "runs": 3,
+    "sources": 19,
+    "staging_rows": 4727,
+    "quality_results": 38,
+    "rejected_rows": 0,
+    "cross_run_references": 0
+  },
+  "files": {
+    "before_snapshot": {
+      "path": "reports/generated/phase4/rerun/20261109T022226750833Z/before.json",
+      "sha256": "00d52dfa92f87686d927f94bc7fe3764dc6c39fd158c114f022bdacadea66fa3",
+      "file_bytes": 2249841
+    },
+    "after_snapshot": {
+      "path": "reports/generated/phase4/rerun/20261109T022226750833Z/after.json",
+      "sha256": "a92d94892ebb1695d71530604e485fa5271f5b8ed99b457e0aa3293bd06fac39",
+      "file_bytes": 3231551
+    },
+    "reload_execution": {
+      "path": "reports/generated/phase4/rerun/20261109T022226750833Z/load.json",
+      "sha256": "0406dfe183cd0ce0103273ce33abacf958dc7cf7a5eb05561fd4af6d2ddec7ef",
+      "file_bytes": 2939
+    }
+  },
+  "phase4_7_pilot_report": "pending",
+  "load_checkpoint_sha256": "01f224859010ee5572c9e457707b0ad2979d7e041b4d1620f704d49351bab500"
+}

@@ -72,6 +72,31 @@ data directory and Unix socket, disables network listeners, and never reads
 `.env` or touches the project database. See [database instructions](../database/README.md)
 for regression coverage and the separate, manually applied upgrade procedure.
 
+`test_database_pilot.py` includes offline manifest/tamper checks and opt-in
+isolated MySQL tests for staging-to-fact loading, full batch rollback after
+writes, preservation of earlier committed batches, precision, NULL versus
+zero, UTC conversion, same-run lineage, conflicting existing facts, unchanged
+reloads and migration 002. It uses a restricted SELECT/INSERT/UPDATE test user.
+When the local ignored Phase 4 cache is available, it also loads the actual
+2,234-record pilot into a disposable database and compares every fact key and
+measure to the reviewed inputs. That real-cache test is skipped when those
+local files are absent; synthetic transaction tests remain available.
+
+`test_database_reconciliation.py` tests independent Phase 4.5 checks for
+same-count value corruption, NULL/zero substitution, missing/unexpected/duplicate
+fact keys, altered staging rows, wrong-run references, misleading counters,
+source mismatches, failed runs and unexplained rejections. Its isolated MySQL
+test revokes write privileges after loading fixtures, then reconciles with a
+SELECT-only user and compares all database rows before and after. No project
+data is modified by these tests.
+
+`test_database_reload.py` tests Phase 4.6 comparisons for exact decimals,
+NULL/zero substitutions, changed values/IDs/source references/timestamp
+microseconds, dimension/audit changes, unexpected audit growth and failed or
+inserting reloads. Preview is checked to avoid credentials and database access.
+Its isolated MySQL test performs a complete nine-batch reload with the existing
+loader and checks preserved fact fingerprints plus new-run reconciliation.
+
 `smoke_test.py` is a separate manual setup check that connects to local MySQL:
 
 ```bash

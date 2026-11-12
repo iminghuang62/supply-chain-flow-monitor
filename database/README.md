@@ -13,8 +13,8 @@ Create the empty `supplychain` database, then run `01_create_ports.sql` through
 already exist. Do not rerun them against an existing schema or run the upgrade
 migration after these corrected CREATE scripts.
 
-The schema keeps the agreed 12 permanent tables. Temporary/operational staging
-is separate and will be implemented with the Phase 4 loader. The ER diagram
+The schema keeps the agreed 12 permanent conceptual tables. Operational staging
+is separate and is implemented by the Phase 4 loader. The ER diagram
 and normalization notes remain separate outstanding Phase 3 deliverables.
 
 ## Upgrade an original Phase 3 database
@@ -63,6 +63,98 @@ this migration does not guess their zone.
   constraint assumes that the anomaly score itself must be nonnegative.
 - Automatic DATETIME defaults explicitly use `(UTC_TIMESTAMP(6))`, so they
   produce UTC even when a client uses a different session timezone.
+- `source_files.response_size_bytes` is the original HTTP response size. NULL
+  means unmeasured, including the existing Phase 4 cache. Saved JSON file sizes
+  are recorded separately in loader evidence; they are not HTTP measurements.
+
+## Phase 4 pilot loading
+
+`pipeline/load_pilot.py` verifies the nine exact inputs and all 27 file hashes
+against `reports/phase4_extraction_results.json` before database access. It
+performs no API calls or DDL. Preview with the agreed environment active:
+
+```bash
+python -m pipeline.load_pilot
+```
+
+For the inspected empty local `supplychain` database, an administrator creates
+the corrected 12 tables and operational staging once:
+
+```bash
+bash database/setup_phase4_empty.sh
+```
+
+Run this interactively: the MySQL client prompts for the administrator password
+without storing it in the script. The default client is
+`/usr/local/mysql/bin/mysql` and administrator is `root`; override with
+`SCFM_MYSQL_BIN` and `SCFM_ADMIN_USER` if needed. A temporary CHECK guard aborts
+before permanent DDL when any table already exists. Do not use `--force`.
+DDL commits implicitly; inspect the schema after any setup error before retrying.
+This setup does not change users or grants. The existing project's SELECT,
+INSERT and UPDATE privileges suffice for loader DML.
+
+For an existing corrected Phase 3 schema, apply
+`Migrations/002_allow_unknown_response_size.sql` once with an administrator
+and create `Staging/01_create_stage_trade_flows.sql` if it is absent. Original
+Phase 3 schemas need migration 001/preflight first. Fresh corrected CREATE
+scripts already allow unknown sizes and do not need either migration.
+
+Then load the first batch and expand to the nine-batch pilot:
+
+```bash
+python -m pipeline.load_pilot --execute --limit 1
+python -m pipeline.load_pilot --execute
+```
+
+The first batch has 259 records. On an initially empty fact table, the first
+command inserts 259 and the second inserts the other 1,975 while identifying
+259 unchanged facts: 2,234 unique facts altogether. Existing different values
+stop and roll back the affected batch instead of overwriting them.
+
+Each batch uses one InnoDB transaction containing source lineage, staging,
+dimension inserts, fact inserts and source-level quality results. A failed
+batch is rolled back; earlier committed batches remain. The run audit is
+committed before loading and updated to success/failed afterward. Messages
+omit private exception details. The loader never disables foreign keys.
+
+`stage_trade_flows` retains validated rows by source/run with a composite
+foreign key to `source_files`; it is an operational table, outside the agreed
+12 conceptual entities. Keeping its rows supports the pilot audit without
+DELETE privileges or transactional TRUNCATE statements. Future retention
+management is separate work. Unchanged facts preserve their existing source
+reference and loaded timestamp while the new run still gets its own source
+and staging records. Source LAST_UPDATE text (including `0`) is preserved.
+
+This loader validates batches as a whole. Invalid inputs fail before loading;
+unexpected SQL errors roll back that batch. It does not silently filter rows
+or invent row-level rejection records for a batch that never committed.
+Persisted row-level rejections, when present, are checked by the separate
+reconciliation command below.
+
+Phase 4.5 reconciliation is implemented separately by
+`python -m pipeline.reconcile_pilot`; see the
+[completed reconciliation report](../reports/phase4_reconciliation.md).
+It verifies files, staging, fact keys/values and audits in a consistent
+read-only snapshot. No rejection rows occurred in this pilot. Whole-batch
+validation failures and rolled-back SQL batches are distinct from persisted
+row-level rejections; unexplained rejection rows or failed run audits fail
+reconciliation and require investigation.
+
+Phase 4.6's [full pilot reload comparison](../reports/phase4_rerun_verification.md)
+passed on the configured local database. Reproduce the offline preview with
+`python -m pipeline.verify_pilot_reload`. Adding `--execute` performs another
+real nine-batch reload and creates new audit records. It captures exact fact
+and dimension snapshots, verifies the baseline, uses the existing loader, then
+compares all fact columns (including IDs, source references and loaded_at),
+dimensions and retained audit rows. It reconciles the newly created run as
+well as the original baseline. Stop other writers during this comparison.
+Snapshots and reload logs stay under ignored `reports/generated/phase4/rerun/`;
+the small public report records their hashes and outcomes.
+
+Per-execution reports go under ignored `reports/generated/phase4/mysql_load/`.
+SQL quality results include raw file sizes, source-update tokens and flags.
+Missing weights become NULL; reported zeros stay zero; measures use exact
+DECIMAL(20,0) values. The writing helper sets UTC and explicit transactions.
 
 ## Writing connections and supplied timestamps
 
