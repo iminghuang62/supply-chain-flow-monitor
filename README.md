@@ -53,6 +53,7 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Complete Phase 7.1: verify approved files, MySQL schema and existing pilot fact overlap before any full-load writes.
 - [x] Complete Phase 7.2: test one approved MySQL batch through staging, facts and linked quality results, including rollback.
 - [x] Complete Phase 7.3: resume from verified MySQL batch evidence and load the full approved dataset without API calls.
+- [x] Complete Phase 7.4: independently reconcile the full approved load and verify a repeat leaves facts and audits unchanged.
 
 **Phase 5 is complete.** Start with the
 [final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
@@ -179,8 +180,15 @@ database had 2,494 facts at that checkpoint.
 **Phase 7.3 is complete.** The [full-load report](reports/phase7_3_full_load_verification.md)
 records all 1,260 approved source batches, 325,287 staged rows, 13,860 linked
 quality results and 325,287 unique facts in MySQL. A second execution verified
-the completed work without another database write. Detailed reconciliation,
-rerun analysis and the final size report remain in Phases 7.4-7.5.
+the completed work without another database write. The independent reconciliation
+follows in Phase 7.4; the final size report remains Phase 7.5.
+
+**Phase 7.4 is complete.** The [full-load reconciliation](reports/phase7_4_reconciliation_verification.md)
+matches 1,260 approved sources, 325,287 accepted and staged rows, 13,860
+quality results, and 325,287 unique facts. It confirms 323,053 inserts and
+2,234 unchanged pilot facts. A repeat run created no new audit rows and left
+the exact fact fingerprint unchanged. A conflicting historical value was
+rejected in a disposable MySQL test.
 
 ## Project layout
 

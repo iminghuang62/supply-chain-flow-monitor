@@ -447,6 +447,20 @@ registered all 1,260 approved sources and 13,860 quality results; no HTTP calls
 were made. A repeat execution verified all batches and exited without a new
 run or writes.
 
+`reconcile_full_load.py` implements Phase 7.4. It rechecks approved file hashes,
+reads the completed execution evidence, and compares every staged row, quality
+result, and fact to the approved CSVs in a consistent read-only MySQL snapshot:
+
+```bash
+python -m pipeline.reconcile_full_load --verify-rerun
+```
+
+`--verify-rerun` also invokes the completed loader once more and compares the
+fact fingerprint and audit-table counters before and after. With all batches
+already completed, that invocation exits without a new run or database write.
+Results are saved in `reports/phase7_4_reconciliation_results.json` and its
+verification report. Phase 7.5 will measure database size.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then

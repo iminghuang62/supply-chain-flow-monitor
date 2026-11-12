@@ -82,6 +82,8 @@ MySQL instance.
 `test_run_full_load.py` checks the Phase 7.3 rule index and credential-free
 preview. The isolated MySQL loader tests also verify that resume accepts a
 completed batch only when its staging and quality evidence matches approval.
+The Phase 7.4 isolated MySQL tests also reject a conflicting historical fact
+without overwriting it and detect a corrupted fact during full reconciliation.
 
 `test_mysql_connection.py` checks UTC connection initialization and timestamp
 conversion offline. Database schema regressions are opt-in; their classes

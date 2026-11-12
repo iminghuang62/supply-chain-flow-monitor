@@ -9,7 +9,7 @@ import uuid
 
 import mysql.connector
 
-from pipeline import load_full, run_full_load
+from pipeline import load_full, preflight_full_load, reconcile_full_load, run_full_load
 from pipeline.mysql_connection import connect_project_database
 from test_database_schema import execute_file
 from test_full_loader import fixture
@@ -110,6 +110,57 @@ class FullLoaderDatabaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "staging differs"):
             run_full_load.completed_sources(self.connection, self.root, self.scope,
                                             self.approved, candidate, indexed)
+
+    def test_conflicting_historical_value_stops_without_overwrite(self):
+        first = load_full.execute_one(self.connection, self.scope, self.item, self.rules, [])
+        self.assertEqual(first["run_status"], "success")
+        with self.connection.cursor() as cursor:
+            cursor.execute("UPDATE trade_flows SET general_import_value_usd=999")
+        self.connection.commit()
+        existing = preflight_full_load.read_existing_facts(self.connection)
+        with self.assertRaisesRegex(ValueError, "conflicts with approved measures"):
+            preflight_full_load.compare_csv_to_facts(
+                self.root, self.scope, {"approved_row_count": 1},
+                {"batches": [self.batch]}, existing)
+        with self.connection.cursor() as cursor:
+            cursor.execute("""INSERT INTO pipeline_runs (pipeline_name,scope_version,scope_sha256)
+                VALUES ('phase7_full_load',%s,%s)""", (self.scope.scope_version, self.scope.sha256))
+            retry_run = cursor.lastrowid
+        self.connection.commit()
+        with self.assertRaisesRegex(ValueError, "conflicts with approved data"):
+            load_full.load_batch(self.connection, retry_run, self.item, self.rules, [])
+        with self.connection.cursor() as cursor:
+            cursor.execute("SELECT general_import_value_usd FROM trade_flows")
+            self.assertEqual(cursor.fetchone()[0], 999)
+            cursor.execute("SELECT COUNT(*) FROM source_files WHERE run_id=%s", (retry_run,))
+            self.assertEqual(cursor.fetchone()[0], 0)
+            cursor.execute("SELECT COUNT(*) FROM stage_trade_flows WHERE run_id=%s", (retry_run,))
+            self.assertEqual(cursor.fetchone()[0], 0)
+        self.connection.rollback()
+
+    def test_full_reconciliation_detects_corrupt_fact_in_isolated_database(self):
+        def fail():
+            raise RuntimeError("injected rollback")
+        failed = load_full.execute_one(self.connection, self.scope, self.item, self.rules, [],
+                                       failure_hook=fail)
+        loaded = load_full.execute_one(self.connection, self.scope, self.item, self.rules, [])
+        approved = {**self.approved, "approved_batch_count": 1, "approved_row_count": 1,
+                    "row_outcomes": {"excluded_rows": 0}}
+        candidate = {"batches": [self.batch]}
+        by_path, facts = reconcile_full_load.approved_rows(self.root, self.scope, approved, candidate)
+        rules = run_full_load.quality_index(self.root, approved, candidate)
+        logged = {"run_ids": [loaded["run_id"]], "records": [loaded],
+                  "totals": {"inserted": 1, "unchanged": 0},
+                  "failed_rollback_run_id": failed["run_id"]}
+        result = reconcile_full_load.audit_database(self.connection, self.root, self.scope,
+                                                    approved, by_path, facts, rules, logged)
+        self.assertEqual(result["counts"]["facts"], 1)
+        with self.connection.cursor() as cursor:
+            cursor.execute("UPDATE trade_flows SET general_import_value_usd=999")
+        self.connection.commit()
+        with self.assertRaisesRegex(ValueError, "fact key, measure"):
+            reconcile_full_load.audit_database(self.connection, self.root, self.scope,
+                                               approved, by_path, facts, rules, logged)
 
 
 if __name__ == "__main__":

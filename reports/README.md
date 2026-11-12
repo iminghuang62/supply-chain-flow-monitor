@@ -6,7 +6,8 @@ Start with the completed phase reports:
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Phase 5 and Phase 6 are complete. Phase 7's full MySQL load remains pending.
+Phase 5 and Phase 6 are complete. Phase 7.1-7.4 are complete; the final
+database size report remains Phase 7.5.
 Earlier step reports are historical checkpoints; their
 pending flags describe the state when each report was written.
 
@@ -80,6 +81,7 @@ manifest binds these inputs for Phase 7; the full database load remains pending.
 | 7.1 Full-load preflight | [Verification](phase7_preflight_verification.md) | [Results](phase7_preflight_results.json) |
 | 7.2 One-batch MySQL loader | [Verification](phase7_2_loader_verification.md) | [Results](phase7_2_loader_results.json) |
 | 7.3 Full approved-data load | [Verification](phase7_3_full_load_verification.md) | [Results](phase7_3_full_load_results.json) |
+| 7.4 Full-load reconciliation and rerun | [Verification](phase7_4_reconciliation_verification.md) | [Results](phase7_4_reconciliation_results.json) |
 
 All 3,780 approved files and the MySQL schema passed; all 2,234 existing pilot
 facts match the approved snapshot. The remaining 323,053 facts are candidates
@@ -87,8 +89,10 @@ for insertion at that checkpoint. The preflight makes no database writes.
 The 7.2 trial then inserted 260 approved facts and verified a separate rollback.
 Phase 7.3 loaded the remaining approved batches. MySQL now has 325,287 unique
 facts, 1,260 Phase 7 source records, 325,287 Phase 7 staging rows and 13,860
-Phase 6 quality results linked to their Phase 7 runs and sources. Full-load
-reconciliation and the rerun analysis remain Phase 7.4.
+Phase 6 quality results linked to their Phase 7 runs and sources. Phase 7.4
+independently matched all of those rows to the approved files and confirmed a
+repeat leaves the fact fingerprint and audit counts unchanged. Database size
+reporting remains Phase 7.5.
 
 ## Other references and generated files
 

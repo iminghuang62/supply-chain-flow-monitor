@@ -1,0 +1,86 @@
+{
+  "phase": "7.4",
+  "status": "complete",
+  "checked_at_utc": "2026-11-12T05:53:15.724029+00:00",
+  "approved_manifest_sha256": "8989bc4be3514c7f18263c3d5e1b1bd548d4dc0c9e9c8324331255df02d3b00c",
+  "dataset_fingerprint_sha256": "3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37",
+  "checks": {
+    "approved_source_inventory": true,
+    "exact_staging_rows": true,
+    "same_run_quality_results": true,
+    "raw_outcomes_reconcile": true,
+    "exact_fact_keys_values_and_lineage": true,
+    "inserted_and_unchanged_reconcile": true,
+    "failed_run_rolled_back": true
+  },
+  "counts": {
+    "approved_batches": 1260,
+    "phase7_sources": 1260,
+    "raw_rows": 325287,
+    "accepted": 325287,
+    "excluded": 0,
+    "rejected": 0,
+    "staged": 325287,
+    "quality_results": 13860,
+    "inserted": 323053,
+    "unchanged": 2234,
+    "facts": 325287
+  },
+  "fact_fingerprint_sha256": "38308a65cd4765bc9b7ee8d0024d3688021297f0c45e0f415f6778740ad0172e",
+  "run_ids": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "successful_run_ids": [
+    5,
+    6,
+    7
+  ],
+  "failed_rollback_run_id": 4,
+  "table_counters": {
+    "pipeline_runs": [
+      7,
+      7
+    ],
+    "source_files": [
+      1279,
+      1280
+    ],
+    "stage_trade_flows": [
+      330014,
+      330295
+    ],
+    "trade_flows": [
+      325287,
+      325568
+    ],
+    "data_quality_results": [
+      13898,
+      13909
+    ],
+    "rejected_records": [
+      0,
+      0
+    ]
+  },
+  "logged_outcomes": {
+    "raw_rows": 325287,
+    "accepted": 325287,
+    "excluded": 0,
+    "rejected": 0,
+    "staged": 325287,
+    "inserted": 323053,
+    "unchanged": 2234,
+    "quality_results": 13860
+  },
+  "http_calls": 0,
+  "repeat_check": {
+    "pass": true,
+    "new_runs": 0,
+    "database_row_changes": 0,
+    "fact_fingerprint_before": "38308a65cd4765bc9b7ee8d0024d3688021297f0c45e0f415f6778740ad0172e",
+    "fact_fingerprint_after": "38308a65cd4765bc9b7ee8d0024d3688021297f0c45e0f415f6778740ad0172e"
+  }
+}
