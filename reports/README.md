@@ -1,86 +1,63 @@
 # Reports
 
-Keep small, reviewed reports here. `sample_metrics.json` is a copy of the
-existing Census sample's recorded measurements. Its latency and response size
-describe that original run and will vary on later requests.
+Start with the completed phase reports:
 
-Phase 4.1 is recorded in [phase4_sample_verification.md](phase4_sample_verification.md)
-and [phase4_sample_checksums.csv](phase4_sample_checksums.csv). Reproduce the
-offline verification and ignored archive with
-`python -m pipeline.verify_original_sample`. The original CSV's historical
-Windows hash differs from its committed Git bytes only by CRLF/LF line endings;
-the verification report documents both hashes without altering the sample.
+- [Phase 4 pilot report](phase4_pilot_report.md): pilot results, load checks and the decision to proceed.
+- [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
+- [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
 
-Put generated exports and large artifacts in `generated/`, which is ignored.
+Phase 5 is complete. Phase 6's detailed quality audit and Phase 7's full MySQL
+load remain pending. Earlier step reports are historical checkpoints; their
+pending flags describe the state when each report was written.
 
-Phase 4.2's agreed scope and nine-batch request list are in
-[phase4_pilot_scope.txt](phase4_pilot_scope.txt). Begin loader development with
-the verified cached 259-record batch. Phase 4.3 extracted or reused all nine
-batches, totaling 2,234 validated unique records; see
-[phase4_extraction_verification.md](phase4_extraction_verification.md) and
-[phase4_extraction_results.json](phase4_extraction_results.json) for counts,
-profiles, request metadata and file hashes. MySQL loading is complete as recorded
-below; reconciliation and the full pilot's database reload comparison are also
-complete. The consolidated Phase 4 report and estimates are linked below.
-The generated cache is not included in a Git clone.
+## Scope selection and schema
 
-[phase4_load_verification.md](phase4_load_verification.md) records the Phase 4.4
-loader, rollback and real-pilot tests in disposable MySQL, plus the current
-successful local load. [phase4_load_results.json](phase4_load_results.json)
-records both successful load runs and local counts: 2,234 unique facts, 2,493
-retained staging rows and 10 source records. These are historical Phase 4.4
-checkpoint files; their pending flags describe that earlier checkpoint.
+| Topic | Method and results | Supporting data |
+| --- | --- | --- |
+| Ports | [Method](port_selection_method.md), [summary](port_selection_summary.md) | [Ranking](port_ranking_2019_2023.csv), [evidence](port_selection_evidence.json) |
+| HS2 commodities | [Method](hs2_selection_method.md), [summary](hs2_selection_summary.md) | [Ranking](hs2_ranking_2019_2023.csv), [evidence](hs2_selection_evidence.json) |
+| Origin countries | [Method](country_selection_method.md), [summary](country_selection_summary.md) | [Ranking](country_ranking_2019_2023.csv), [coverage](country_coverage_by_port_hs2.csv), [evidence](country_selection_evidence.json) |
+| Frozen extraction scope | [Historical scope audit](mvp_scope_audit.md) | [Latest extraction plan](mvp_extraction_plan.json) |
+| Phase 3 schema | [Historical review and fixes](phase3_review.md) | [Current database instructions](../database/README.md), [data dictionary](../DATA_DICTIONARY.md) |
 
-[phase4_reconciliation.md](phase4_reconciliation.md) and
-[phase4_reconciliation_results.json](phase4_reconciliation_results.json) record
-the completed Phase 4.5 checks: all nine batches reconcile with zero unexplained
-differences. Reproduce using `python -m pipeline.reconcile_pilot`. The command
-uses a MySQL read-only consistent snapshot and writes only local reports.
-Those files describe the Phase 4.5 checkpoint and remain unchanged.
+Ranking extracts select the frozen population; they are separate from the
+monthly production dataset. The latest extraction plan is generated planning
+output, not proof of download completion.
 
-[phase4_rerun_verification.md](phase4_rerun_verification.md) and
-[phase4_rerun_results.json](phase4_rerun_results.json) record completed Phase 4.6:
-run 3 reloaded all nine batches with 0 inserted and 2,234 unchanged facts.
-Exact before/after fact fingerprints match, including source IDs and load
-timestamps; dimensions and prior audit rows are unchanged. New-run lineage
-and audit growth reconcile. Full local snapshots and the new execution report
-are ignored under `generated/phase4/rerun/`, with hashes in the public results.
+## Phase 4 evidence
 
-[phase4_pilot_report.md](phase4_pilot_report.md) consolidates Phase 4.1-4.7
-evidence and records the GO decision for Phase 5. Its companion
-[phase4_full_run_estimates.json](phase4_full_run_estimates.json) contains exact
-calculations, assumptions and evidence hashes. The nine revalidated caches
-leave 1,251 downloads out of 1,260 planned batches before retries. Mean-scaled
-estimates are 312,760 rows and 159.7 MB of saved files; runtime is explicitly
-an assumption-based scenario because HTTP latency was not measured. Historical
-step reports remain unchanged; their pending flags describe earlier checkpoints.
-Phase 4 is complete. Full extraction is not executed by this report.
+| Step | Report or scope | Structured evidence |
+| --- | --- | --- |
+| 4.1 Original sample | [Verification](phase4_sample_verification.md) | [Reconciled checksums](phase4_sample_checksums.csv), [historical checksums](sample_checksums.csv) |
+| 4.2 Pilot selection | [Nine-batch scope](phase4_pilot_scope.txt) | — |
+| 4.3 Pilot extraction | [Verification](phase4_extraction_verification.md) | [Results](phase4_extraction_results.json) |
+| 4.4 MySQL pilot load | [Verification](phase4_load_verification.md) | [Results](phase4_load_results.json) |
+| 4.5 Count reconciliation | [Report](phase4_reconciliation.md) | [Results](phase4_reconciliation_results.json) |
+| 4.6 Duplicate-free rerun | [Verification](phase4_rerun_verification.md) | [Results](phase4_rerun_results.json) |
+| 4.7 Consolidated pilot | [Final report](phase4_pilot_report.md) | [Full-run estimates](phase4_full_run_estimates.json) |
 
-`public_free_resources.md` records public/free data access, all pinned package
-licenses, optional-service distinctions, and the checks needed for new resources.
+## Phase 5 evidence
 
-Use [the shared data dictionary](../DATA_DICTIONARY.md) for measure definitions,
-USD/kg units, monthly/YTD periods, and chart/export labels. The recorded sample
-metrics describe the original run, whose raw and cleaned files lack the
-containerized-vessel weight field now required by monthly extraction.
+| Step | Report | Structured evidence |
+| --- | --- | --- |
+| 5.1 Request planning | [Verification](phase5_manifest_verification.md) | [Request manifest](phase5_request_manifest.json) |
+| 5.2 Request safeguards | [Verification](phase5_request_safety_verification.md) | — |
+| 5.3 Measurements | [Verification](phase5_request_metrics_verification.md) | [Simulated example](phase5_request_metrics_example.json) |
+| 5.4 Full extraction | [Verification](phase5_extraction_verification.md) | [File inventory and results](phase5_extraction_results.json) |
+| 5.5 Resume and cache checks | [Verification](phase5_resume_verification.md) | [Results](phase5_resume_results.json) |
+| 5.6 Completeness reconciliation | [Verification](phase5_completeness_verification.md) | [Results](phase5_completeness_results.json) |
+| 5.7 Consolidated extraction | [Final report and handoff](phase5_extraction_report.md) | [Handoff results](phase5_handoff_results.json) |
 
-`mvp_extraction_plan.json` is the latest offline/download plan without secrets.
-`mvp_scope_audit.md` records scope enforcement, offline validation, and the
-bounded live pilot. Per-execution results go under ignored
-`generated/mvp_extraction/`; a limited run does not imply full-MVP completion.
+The complete selected dataset has 1,260 batches, 325,287 records and 3,780
+raw/metadata/CSV files. Use only the manifest-listed files for Phase 6.
+JSON results and CSV evidence support verification; they are not duplicates
+of the readable reports. Preserve files referenced by hashes or pipeline code.
 
-`port_selection_method.md` documents the 2019–2023 all-port import-value ranking
-and why port selection precedes full extraction. After a successful ranking,
-`port_selection_summary.md`, `port_ranking_2019_2023.csv`, and
-`port_selection_evidence.json` record the actual results and validation.
+## Other references and generated files
 
-`hs2_selection_method.md` explains two-digit commodity groups and their
-selection within the frozen ports. A successful HS2 run writes
-`hs2_selection_summary.md`, `hs2_ranking_2019_2023.csv`, and
-`hs2_selection_evidence.json` with actual coverage and reconciliation results.
-
-`country_selection_method.md` explains the exact 15-country coverage objective,
-Schedule C eligibility, and the reconciled December-YTD acquisition method.
-Successful runs produce `country_selection_summary.md`,
-`country_ranking_2019_2023.csv`, `country_selection_evidence.json`, and
-`country_coverage_by_port_hs2.csv` with the actual result and series-level coverage.
+- [Public and free resources](public_free_resources.md) records data access and software licensing.
+- [Original sample metrics](../sample_metrics.json) retain historical response size and timing; these are not current extraction measurements.
+- `generated/` is ignored for new files, although two older execution reports are already tracked.
+- Keep execution reports, database snapshots, archived sample evidence and handoff lists referenced by the reports.
+- Document preview PNG/PDF files are temporary and can be regenerated when reviewing the project document.
+- Downloaded extracts and generated evidence needed by verifiers are not supplied by a Git clone; see the Phase 5 handoff for transfer instructions.

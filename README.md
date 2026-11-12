@@ -36,11 +36,66 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Reconcile all nine pilot batches against files, staging, facts and audits (zero unexplained differences).
 - [x] Reload all nine batches and verify unchanged facts, dimensions and explained audit growth (0 inserted, 2,234 unchanged).
 - [x] Complete Phase 4's consolidated pilot report, rough full-run estimates and GO decision for Phase 5.
-- [ ] Execute and review the complete 2019–2025 monthly extraction.
+- [x] Complete Phase 5.1: verify frozen scope and save the deterministic 1,260-batch request manifest.
+- [x] Complete Phase 5.2: verify scoped requests, private key handling and bounded failure/retry behavior offline.
+- [x] Complete Phase 5.3: add extraction run IDs, attempt measurements, batch outcomes and saved progress; verify offline.
+- [x] Complete Phase 5.4: extract all 1,260 frozen batches and verify the saved files and counts (325,287 records).
+- [x] Complete Phase 5.5: verify a full cached rerun, interrupted recovery and damaged-cache handling without HTTP requests.
+- [x] Complete Phase 5.6: independently reconcile all 1,260 saved batch outcomes, file contents and counts against the manifest and original execution.
+- [x] Complete Phase 5.7: consolidate the extraction report, verified inventory and Phase 6 handoff instructions.
+
+**Phase 5 is complete.** Start with the
+[final extraction report and Phase 6 handoff](reports/phase5_extraction_report.md)
+and [verified handoff results](reports/phase5_handoff_results.json). The selected
+dataset is saved locally: 1,260 batches, 325,287 records and 3,780 files. Detailed
+quality auditing follows in Phase 6 and full MySQL loading in Phase 7. Git does
+not include the ignored extracts; the handoff explains separate dataset transfer.
 
 **Phase 4 is complete.** See the [consolidated pilot report](reports/phase4_pilot_report.md)
-for evidence, estimates, limitations and the Phase 5 handoff. The full historical
-extraction has not been started.
+for evidence, estimates, limitations and the Phase 5 handoff.
+
+**Phase 5.1 is complete.** The [full request manifest](reports/phase5_request_manifest.json)
+lists every month-port batch and output path, with shared frozen filters. Generate it
+offline using `python -m pipeline.plan_extraction`, or verify existing bytes using
+`python -m pipeline.plan_extraction --check`. See the
+[manifest verification](reports/phase5_manifest_verification.md). Planning does not
+download data or connect to MySQL.
+
+**Phase 5.2 is complete.** The
+[request safety verification](reports/phase5_request_safety_verification.md) records
+offline authentication, request-filter and failure checks. Requests retain three
+attempts and a 60-second connect/read timeout. Retry-After seconds or HTTP dates
+are honored within a 60-second automatic wait; longer waits stop without an early
+retry. Those checks used mock responses; the live extraction is recorded below.
+
+**Phase 5.3 is complete.** The
+[metrics verification](reports/phase5_request_metrics_verification.md) and
+[simulated report example](reports/phase5_request_metrics_example.json) document
+run IDs, request attempts, decoded response-body bytes, timings, cache use and
+failed/interrupted outcomes. Progress is saved after each completed batch.
+The example uses mock responses and timings; it is not Census download evidence.
+**Phase 5.4 is complete.** The
+[full extraction verification](reports/phase5_extraction_verification.md) and
+[file inventory](reports/phase5_extraction_results.json) record 1,260 completed
+batches and 325,287 records: 1,251 fresh downloads plus nine verified caches.
+The 3,780 expected raw/metadata/CSV files occupy 165.1 MB and remain local and
+ignored. The completed run had no retries, failures or quality flags and took
+11.45 minutes. These files have not been loaded into MySQL by this step.
+**Phase 5.5 is complete.** The
+[resume verification](reports/phase5_resume_verification.md) and
+[results](reports/phase5_resume_results.json) record a full offline rerun:
+1,260 cached batches, 325,287 records, zero HTTP calls and no changed dataset
+bytes. Temporary fixtures verified interrupted recovery, five damaged-cache
+failures and rebuilding a missing CSV from valid raw data.
+
+**Phase 5.6 is complete.** The
+[completeness verification](reports/phase5_completeness_verification.md) and
+[results](reports/phase5_completeness_results.json) independently reconcile all
+1,260 saved batches, 3,780 files and 325,287 raw/processed records against the
+manifest, metadata, inventory and original execution report. All 84 months have
+15 validated port outcomes, with no missing or unexplained batches. The audit
+made no HTTP requests or data changes. Phase 5.7's consolidated handoff is linked
+above; full-dataset quality auditing and database loading remain pending.
 
 ## Project layout
 
@@ -184,7 +239,7 @@ five selection years. Each December all-country total and its country-detail
 sum must match the corresponding sum of 12 saved monthly `GEN_VAL_MO` values.
 This validates 1,500 annual port–HS2 totals against the 18,000-observation
 monthly baseline. The monthly extractor below retrieves country-level facts;
-the complete historical run remains pending.
+the complete selected historical download was completed in Phase 5.4.
 
 The coverage denominator is **$6,865,285,646,084**, the all-country value within
 the selected port/HS2 scope, rather than nationwide imports. Successful runs
@@ -535,16 +590,16 @@ the [local MySQL pilot load](reports/phase4_load_verification.md). Phase 4.5's
 The [full pilot reload comparison](reports/phase4_rerun_verification.md) passed
 in run 3 with zero inserted facts and 2,234 unchanged facts. The
 [completed pilot report](reports/phase4_pilot_report.md) records the Phase 4.7
-GO decision and rough full-run estimates; starting the full extraction remains
-a separate Phase 5 action.
+GO decision and rough full-run estimates. The full selected historical extraction
+is now [complete](reports/phase5_extraction_verification.md).
 
-To explicitly start or resume the full historical extraction when ready:
+To explicitly run or resume the full historical extraction:
 
 ```bash
 python -m pipeline.extract_mvp --execute
 ```
 
-The full historical download has **not** been run. Optional `--month`, `--port`,
+Phase 5.4 completed all 1,260 batches with 325,287 records. Optional `--month`, `--port`,
 and `--hs2` selectors can narrow the run only to members already in v1:
 
 ```bash
@@ -600,7 +655,7 @@ do not use it as frozen-scope modeling input. It also predates `CNT_WGT_MO`.
 Inspect the archived sample metrics without credentials or API access:
 
 ```bash
-python -m json.tool reports/sample_metrics.json
+python -m json.tool sample_metrics.json
 ```
 
 ## Create and publish the shared GitHub repository

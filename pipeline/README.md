@@ -103,6 +103,24 @@ contain only the chosen origin countries. Record `scope.scope_version` and
 `scope.sha256` with extraction results. These helpers do not run full extraction
 or modeling themselves.
 
+`plan_extraction.py` completes Phase 5.1 using the existing batch, parameter and
+filename helpers. It verifies the frozen snapshot and current source selections,
+then saves all 1,260 month-port batches in
+`reports/phase5_request_manifest.json`. Generate or verify it offline:
+
+```bash
+python -m pipeline.plan_extraction
+python -m pipeline.plan_extraction --check
+```
+
+The complete public request is the union of `shared_request_parameters` and each
+batch's `request_parameters`. Shared filters contain all 20 HS2 groups, 15 countries
+and DET/HS2 detail levels. Each entry records its month, port, unique batch ID and
+raw/metadata/CSV paths. No timestamp, host path, credential or cache status affects
+the manifest bytes. `--check` rejects a missing or edited manifest without writing.
+Neither mode reads `.env`, downloads data or connects to MySQL. This is a checklist,
+not evidence that any full-run batch was downloaded.
+
 `extract_mvp.py` implements monthly extraction and cleaning. Preview offline,
 execute one pilot batch, or explicitly start/resume the full run:
 
@@ -122,13 +140,134 @@ saved. Raw JSON with scope/request/hash metadata is cached under
 are ignored. Cache reuse verifies hashes, request parameters, and all rows.
 Missing observations are not fabricated as zero-valued records.
 
+Phase 5.2 verifies the existing request safeguards and adds `Retry-After` handling.
+Fresh downloads require a private key; validated caches need none. Each request
+uses a 60-second connect/read timeout with redirects disabled and at most three
+attempts. Connection failures, timeouts and HTTP 429/500/502/503/504 use one- then
+two-second backoff unless a valid `Retry-After` asks for a longer wait. Both
+integer seconds and timezone-aware HTTP dates are supported; date delays round
+up to avoid an early retry. Automatic waits are limited to 60 seconds. A longer
+server wait stops extraction; resume only after its waiting period, rather than
+retrying early. Missing or malformed retry headers use the existing backoff.
+Authentication/client errors, redirects, invalid JSON and JSON error objects stop
+without saving a valid batch. Errors omit private bodies/URLs, and plain or
+JSON-escaped key echoes are rejected before saving. See the
+[request safety evidence](../reports/phase5_request_safety_verification.md).
+This timeout is not a total wall-clock deadline, and bounded retries cannot
+guarantee that a future request will succeed.
+
+Phase 5.3 adds schema-2 execution reports named
+`run_UTCSTAMP_EXTRACTION_RUN_ID.json` under `reports/generated/mvp_extraction/`.
+Each accepted execution creates a UUID run ID and an initial report before key
+loading or session setup. Previews do not create execution reports. Reports are
+saved atomically after each completed batch and finalized on ordinary failure
+or Ctrl+C. Completed batches remain in `batches`; a failed/interrupted batch is
+recorded separately in `failed_batch`. Run status may be `running`, `complete`,
+`failed` or `interrupted`; CLI interruption exits with code 130.
+
+Each batch records public parameters, output paths, raw/processed counts, flags,
+source provenance and `request_attempts`. Attempts record HTTP status, decoded
+response-body bytes, monotonic request duration, requested/actual retry waits
+and safe failure categories. Requests without a response have unknown status
+and body size, rather than zero. Retries count additional attempts actually
+started; an interrupted wait alone does not count as a retry. Totals separate
+completed downloads and cache hits; no-data batches are a subset of completed
+batches. Known byte sums include error responses and report unknown-attempt
+counts separately. Saved JSON/CSV sizes are distinct from response-body bytes;
+neither represents compressed wire traffic or database storage.
+
+New downloads add their run ID and final successful attempt's byte/time metrics
+to source metadata. Cached raw JSON and metadata are never rewritten to add
+measurements. Their original retrieval time and source run remain intact;
+older unmeasured history remains unknown. A cache hit has zero current HTTP
+attempts and a null batch request duration. Run-level request time is the sum
+of measured current attempts, separate from retry waits and total execution
+time. See the [metrics verification](../reports/phase5_request_metrics_verification.md)
+and [simulated example](../reports/phase5_request_metrics_example.json).
+A hard process kill or unwritable disk can leave only the last checkpoint;
+it does not guarantee a finalized report or an in-flight attempt measurement.
+The completed Phase 5.4 extraction and Phase 5.5 offline resume verification
+are recorded below.
+
 The extractor reads `.env` itself only when a download needs a key. It stores
 no key in plans, caches, or reports. Execution reports under
 `reports/generated/mvp_extraction/` distinguish partial runs from full-MVP
 completion. The January 2019 Los Angeles batch has 259 rows. Phase 4.3 completed
 the nine-batch pilot with 2,234 unique records; see the
 [extraction verification](../reports/phase4_extraction_verification.md) for
-results and exact scoped rerun commands. The full historical run is pending.
+results and exact scoped rerun commands. Phase 5.4 completed the full frozen
+2019-2025 extraction: 1,260 batches and 325,287 records, using 1,251 fresh
+downloads and nine unchanged caches. The completed execution report records
+687.100285 seconds elapsed, with no retries or quality flags. All 3,780 expected
+files exist and their hashes/counts match the manifest and run evidence; see
+the [full extraction verification](../reports/phase5_extraction_verification.md)
+and [file inventory](../reports/phase5_extraction_results.json). Downloads remain
+ignored under data/raw and data/processed; execution reports remain local.
+Phase 5.6's completeness audit is described below. Phase 5.7's
+[final extraction report and handoff](../reports/phase5_extraction_report.md)
+complete Phase 5; full-dataset validation/loading remain pending.
+
+`verify_extraction_resume.py` completes Phase 5.5. Preview verifies all 3,780
+file hashes and sizes against the Phase 5.4 inventory, without writes or reruns:
+
+```bash
+python -m pipeline.verify_extraction_resume
+```
+
+An explicit repeat reprocesses all cached files with HTTP, Python sockets,
+environment-file reads and new network sessions blocked:
+
+```bash
+python -m pipeline.verify_extraction_resume --execute
+```
+
+The completed offline run reused 1,260 caches and produced 325,287 records,
+with zero HTTP attempts or downloads and identical before/after fingerprints
+for all raw, metadata and CSV files. Raw and metadata files are not rewritten;
+processed CSVs are regenerated with identical bytes. A new ignored execution
+report records this rerun. Existing retrieval timestamps, source run references
+and unknown historical measurements remain intact.
+
+The verifier also creates three temporary mock batches, interrupts after the
+first is saved, and resumes only the two unfinished requests. Temporary damaged
+raw/metadata cases stop safely; a missing temporary CSV is rebuilt from valid
+raw cache without HTTP. No production file is removed for these cases.
+Results are [recorded here](../reports/phase5_resume_verification.md).
+This command requires the matching local Phase 5.4 snapshot; Git alone does
+not provide ignored caches. Missing or changed production files stop preflight
+without downloading replacements. No MySQL operation is performed.
+
+`verify_extraction_completeness.py` completes Phase 5.6 without rerunning
+extraction or rewriting dataset files:
+
+```bash
+python -m pipeline.verify_extraction_completeness
+```
+
+It independently reads each manifest-listed raw/metadata/CSV set, compares
+every CSV field with the parsed raw rows using the established extraction
+validation rules, and reconciles counts, checksums, source references and
+the original execution report. It requires a validated response or confirmed
+no-data outcome for each batch and every frozen port in each month. Missing
+files do not count as no-data; absent country/HS2 observations are not filled
+with zeros. A second hash pass detects input changes during the audit.
+Only [the completeness report](../reports/phase5_completeness_verification.md)
+and its JSON results are written. Failed data checks produce issues and a
+nonzero exit; invalid manifest/reference files stop before replacing reports.
+The matching local caches and original ignored execution report are required.
+No API key, downloads, MySQL connection or automatic repairs are used.
+
+Phase 5.7 consolidates the completed extraction in
+[the final report](../reports/phase5_extraction_report.md) and
+[handoff results](../reports/phase5_handoff_results.json). A fresh read-only
+audit matched the same 1,260 batches and dataset fingerprint without rewriting
+earlier evidence. The report separates successful extraction, earlier failed
+execution and cached verification measurements, explains ignored-file transfer,
+and provides read-only verification commands for the receiving teammate.
+The existing Phase 5.4 inventory remains authoritative; original raw data,
+metadata, run identities and unknown historical measurements are preserved.
+Phase 6 quality auditing and Phase 7 full MySQL loading remain pending.
+
 The Phase 4 pilot loader is available; local execution requires schema setup
 as described in [database/README.md](../database/README.md#phase-4-pilot-loading).
 Preview without database access using `python -m pipeline.load_pilot`, then
