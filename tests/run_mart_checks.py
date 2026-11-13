@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--mysqld", default=shutil.which("mysqld"))
+    parser.add_argument("--pattern", choices=["test_monthly_mart.py", "test_phase9_storage.py"], default="test_monthly_mart.py")
     args = parser.parse_args()
     if not args.mysqld:
         parser.error("Specify the installed mysqld server binary with --mysqld.")
@@ -68,14 +69,15 @@ def main():
                 raise RuntimeError("Disposable MySQL did not become ready.")
             environment = dict(os.environ, SCFM_MART_ISOLATED="1", SCFM_MART_TEST_PORT=str(port))
             tests = subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests",
-                                    "-p", "test_monthly_mart.py", "-v"],
+                                    "-p", args.pattern, "-v"],
                                    cwd=ROOT, env=environment, capture_output=True, text=True, **flags)
             print(tests.stdout + tests.stderr, flush=True)
-            result = {"phase": "8.3", "test_server": "disposable; no project data used",
+            result = {"phase": "9 storage" if args.pattern == "test_phase9_storage.py" else "8.3", "test_server": "disposable; no project data used",
                       "server_version": version, "checked_at_utc": datetime.now(timezone.utc).isoformat(),
                       "status": "pass" if tests.returncode == 0 else "fail",
                       "output": tests.stdout + tests.stderr}
-            (ROOT / "reports/phase8_3_refresh_test_results.json").write_text(
+            result_path = "reports/phase9_storage_test_results.json" if args.pattern == "test_phase9_storage.py" else "reports/phase8_3_refresh_test_results.json"
+            (ROOT / result_path).write_text(
                 json.dumps(result, indent=2) + "\n", encoding="utf-8")
             return tests.returncode
         except (OSError, subprocess.SubprocessError, RuntimeError) as error:

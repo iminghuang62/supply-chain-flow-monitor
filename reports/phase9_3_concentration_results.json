@@ -1,0 +1,32 @@
+{
+  "phase": "9.3",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:16:36.289676+00:00",
+  "read_only": true,
+  "source_table": "trade_flows",
+  "reconciled_with": "port_commodity_monthly",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "frozen_country_count": 15,
+  "country_fact_rows": 325287,
+  "observed_groups": 25200,
+  "series": 300,
+  "defined_concentration_groups": 25194,
+  "zero_total_groups": 6,
+  "mart_group_mismatches": 0,
+  "median_hhi_0_to_1": "0.346035501260",
+  "median_top_country_share_pct": "50.672954103613",
+  "median_top_three_share_pct": "85.4030325151915",
+  "single_positive_country_groups": 121,
+  "input_sha256": {
+    "country_fact_snapshot.csv": "900e717478e2e56a85d94b10dd8ceb9c644a0c3cffd411831696a0a04903cc3c",
+    "mart_snapshot.csv": "7ce94e4f31eede743f8293d409045eeb100ec97ffd8e268607703d879fd36a18"
+  },
+  "artifacts": [
+    "reports/generated/phase9_3/country_fact_snapshot.csv",
+    "reports/generated/phase9_3/mart_snapshot.csv",
+    "reports/generated/phase9_3/country_concentration.csv",
+    "reports/generated/phase9_3/country_shares.csv",
+    "reports/generated/phase9_3/series_concentration_summary.csv"
+  ]
+}

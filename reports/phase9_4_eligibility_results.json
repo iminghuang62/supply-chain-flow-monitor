@@ -1,0 +1,47 @@
+{
+  "phase": "9.4",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:16:38.768566+00:00",
+  "read_only": true,
+  "source_table": "port_commodity_monthly",
+  "target": "total_general_import_value",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "policy_path": "config/phase9_evaluation_policy_v1.json",
+  "policy_sha256": "7095761e8080d7ed782eff65c1189f60a81a52c154b1d3b9616b419d7ee6d313",
+  "policy": {
+    "policy_version": "phase9-evaluation-v1",
+    "scope_version": "v1",
+    "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+    "training_start": "2019-01",
+    "training_end": "2024-12",
+    "holdout_start": "2025-01",
+    "holdout_end": "2025-12",
+    "forecast_protocol": "fixed_origin_multi_step",
+    "season_length_months": 12,
+    "primary_candidate": "seasonal_naive_12",
+    "minimum_consecutive_training_months": 24,
+    "fallback_candidate": "last_observed_naive",
+    "fallback_max_age_months_at_origin": 2,
+    "minimum_observed_holdout_months_for_series_evaluation": 6,
+    "missing_actual_policy": "exclude_missing_months_without_zero_imputation",
+    "zero_actual_policy": "retain_as_observed",
+    "no_recent_history_policy": "abstain"
+  },
+  "input_csv_sha256": "caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c",
+  "series": 300,
+  "observed_rows": 25200,
+  "method_counts": {
+    "seasonal_naive_12": 300
+  },
+  "evaluation_status_counts": {
+    "eligible": 300
+  },
+  "observed_training_rows": 21600,
+  "observed_holdout_rows": 3600,
+  "potential_scoreable_observed_holdout_rows": 3600,
+  "artifacts": [
+    "reports/generated/phase9_4/mart_snapshot.csv",
+    "reports/generated/phase9_4/series_eligibility.csv"
+  ]
+}

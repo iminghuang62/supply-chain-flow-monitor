@@ -1,0 +1,14 @@
+{
+  "phase": "9.13",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:18:21.272376+00:00",
+  "run_id": "e95570722350ef521ff14cb1",
+  "package_path": "reports/generated/phase9/phase9_analysis_e95570722350ef521ff14cb1_16bbdfb89974.zip",
+  "package_sha256": "11040af9a8bcca9cdfab61c5f2e2f2c7fdc64cb2f9648b2eadcce2a5f9201bb0",
+  "package_files": 283,
+  "archive_verified": true,
+  "calculation_tests": 41,
+  "isolated_storage_tests": 7,
+  "all_steps_complete": true,
+  "receipt_path": "reports/generated/phase9/runs/e95570722350ef521ff14cb1/receipts/step13_20261113T031821272575Z.json"
+}

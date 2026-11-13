@@ -1,0 +1,19 @@
+{
+  "policy_version": "phase9-evaluation-v1",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "training_start": "2019-01",
+  "training_end": "2024-12",
+  "holdout_start": "2025-01",
+  "holdout_end": "2025-12",
+  "forecast_protocol": "fixed_origin_multi_step",
+  "season_length_months": 12,
+  "primary_candidate": "seasonal_naive_12",
+  "minimum_consecutive_training_months": 24,
+  "fallback_candidate": "last_observed_naive",
+  "fallback_max_age_months_at_origin": 2,
+  "minimum_observed_holdout_months_for_series_evaluation": 6,
+  "missing_actual_policy": "exclude_missing_months_without_zero_imputation",
+  "zero_actual_policy": "retain_as_observed",
+  "no_recent_history_policy": "abstain"
+}

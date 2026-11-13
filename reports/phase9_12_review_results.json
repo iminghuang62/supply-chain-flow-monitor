@@ -1,0 +1,15 @@
+{
+  "phase": "9.12",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:17:08.431232+00:00",
+  "run_id": "e95570722350ef521ff14cb1",
+  "flagged_observations": 194,
+  "reviewed_observations": 24,
+  "country_total_mismatches": 0,
+  "potential_model_sensitive_flags": 5,
+  "persistent_deviation_examples": 7,
+  "confirmed_true_false_labels": "unknown; no ground truth",
+  "review_csv_sha256": "c1d3305dc55ee5d1db32c5e31008588fd0504b4c9675dd326a09f11938d62ab8",
+  "database_writes": 0,
+  "receipt_path": "reports/generated/phase9/runs/e95570722350ef521ff14cb1/receipts/step12_20261113T031708431364Z.json"
+}

@@ -1,0 +1,58 @@
+{
+  "phase": "9.1",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:16:05.521200+00:00",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "input_csv_sha256": "caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c",
+  "source_table": "port_commodity_monthly",
+  "target": "total_general_import_value",
+  "unit": "USD",
+  "read_only": true,
+  "series": 300,
+  "months": 84,
+  "observed_rows": 25200,
+  "expected_groups": 25200,
+  "missing_groups": 0,
+  "observed_zero_groups": 6,
+  "complete_series": 300,
+  "level_shift_review_candidates": 111,
+  "level_shift_screen": {
+    "window_months_each_side": 6,
+    "minimum_fold_change": 2.0,
+    "formula": "mean(log1p(next 6 USD values)) - mean(log1p(previous 6 USD values))",
+    "interpretation": "descriptive candidates only; not a statistical break test"
+  },
+  "descriptive_findings": {
+    "lowest_month": "2020-02",
+    "lowest_month_import_usd": 65506892780,
+    "highest_month": "2025-03",
+    "highest_month_import_usd": 144343431730,
+    "series_last12_above_first12": 199,
+    "series_last12_below_first12": 101,
+    "mean_seasonal_ratios_equal_series_weight": [
+      1.0044702213386258,
+      0.9004403935057842,
+      1.0098377067407294,
+      0.9640638957002687,
+      0.9807554628746734,
+      0.968127732368237,
+      1.0307496262586657,
+      1.0464815315684879,
+      1.0246314961458896,
+      1.06557288471841,
+      0.9932750734876874,
+      1.011593975292541
+    ]
+  },
+  "artifacts": [
+    "reports/generated/phase9_1/mart_snapshot.csv",
+    "reports/generated/phase9_1/series_notes.csv",
+    "reports/generated/phase9_1/seasonal_profiles.csv",
+    "reports/generated/phase9_1/level_shift_candidates.csv",
+    "reports/generated/phase9_1/monthly_import_trend.png",
+    "reports/generated/phase9_1/month_coverage.png",
+    "reports/generated/phase9_1/seasonal_profiles.png",
+    "reports/generated/phase9_1/all_series_trends.pdf"
+  ]
+}

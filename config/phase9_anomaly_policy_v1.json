@@ -1,0 +1,15 @@
+{
+  "policy_version": "phase9-anomaly-v1",
+  "residual": "actual_value_snapshot_minus_predicted_value",
+  "scale": "mean_absolute_training_error_at_forecast_calibration_lag",
+  "minimum_training_pairs": 12,
+  "scale_floor_usd": "1.00",
+  "scale_decimal_places": 12,
+  "score": "signed_residual_divided_by_training_scale",
+  "score_decimal_places": 12,
+  "high_threshold_inclusive": "3.0",
+  "low_threshold_inclusive": "-3.0",
+  "ranking": "absolute_score_descending",
+  "insufficient_scale_policy": "no_anomaly_row_record_unscored_reason",
+  "revision_policy": "never_overwrite_conflicting_historical_scores"
+}

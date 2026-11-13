@@ -1,0 +1,11 @@
+{
+  "phase": "9.11",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:17:04.589070+00:00",
+  "run_id": "e95570722350ef521ff14cb1",
+  "verified_forecasts_and_scores": 3600,
+  "current_actual_differences": [],
+  "source_revision_test_pass": true,
+  "database_writes": 0,
+  "receipt_path": "reports/generated/phase9/runs/e95570722350ef521ff14cb1/receipts/step11_20261113T031704589164Z.json"
+}

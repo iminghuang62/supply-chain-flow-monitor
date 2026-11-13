@@ -1,0 +1,8 @@
+{
+  "phase": "9 storage",
+  "test_server": "disposable; no project data used",
+  "server_version": "C:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe  Ver 26.7.0 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "checked_at_utc": "2026-11-13T03:05:52.955925+00:00",
+  "status": "pass",
+  "output": "test_actual_revision_does_not_overwrite_historical_score (test_phase9_storage.Phase9StorageTests.test_actual_revision_does_not_overwrite_historical_score) ... ok\ntest_anomaly_direction_guard_and_transaction_rollback (test_phase9_storage.Phase9StorageTests.test_anomaly_direction_guard_and_transaction_rollback) ... ok\ntest_anomaly_repeat_preserves_actual_snapshot_and_timestamps (test_phase9_storage.Phase9StorageTests.test_anomaly_repeat_preserves_actual_snapshot_and_timestamps) ... ok\ntest_forecast_conflict_preserves_historical_values (test_phase9_storage.Phase9StorageTests.test_forecast_conflict_preserves_historical_values) ... ok\ntest_forecast_repeat_preserves_ids_and_timestamps (test_phase9_storage.Phase9StorageTests.test_forecast_repeat_preserves_ids_and_timestamps) ... ok\ntest_new_model_version_coexists_and_database_error_rolls_back (test_phase9_storage.Phase9StorageTests.test_new_model_version_coexists_and_database_error_rolls_back) ... ok\ntest_revision_of_current_actual_stops_stale_analysis (test_phase9_storage.Phase9StorageTests.test_revision_of_current_actual_stops_stale_analysis) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 3.017s\n\nOK\n"
+}

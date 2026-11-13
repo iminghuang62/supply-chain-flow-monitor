@@ -1,0 +1,12 @@
+{
+  "phase": "9.9",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:16:57.152167+00:00",
+  "run_id": "e95570722350ef521ff14cb1",
+  "scored": 3600,
+  "unscored": 0,
+  "anomaly_policy_sha256": "028d18eefb8103e8517e3f8d77c03308af93a73996ff939b82b3c2fa1d42f063",
+  "scores_sha256": "b8888f44153e0995cc90b7b632e05eceba6264fb6caca4866c1ab14ded5ee880",
+  "database_writes": 0,
+  "receipt_path": "reports/generated/phase9/runs/e95570722350ef521ff14cb1/receipts/step9_20261113T031657152382Z.json"
+}

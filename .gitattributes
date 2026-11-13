@@ -1,0 +1,5 @@
+# Preserve the bytes used by frozen-scope, evaluation-policy and model hashes.
+/config/frozen_scope_v1.json text eol=lf
+/config/frozen_scope_v1.sha256 text eol=lf
+/config/phase9_*.json text eol=lf
+/analytics/*.py text eol=lf

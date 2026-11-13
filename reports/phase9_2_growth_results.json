@@ -1,0 +1,37 @@
+{
+  "phase": "9.2",
+  "status": "complete",
+  "checked_at_utc": "2026-11-13T03:16:08.966293+00:00",
+  "read_only": true,
+  "source_table": "port_commodity_monthly",
+  "target": "total_general_import_value",
+  "scope_version": "v1",
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "input_csv_sha256": "caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c",
+  "series": 300,
+  "calendar_rows": 25200,
+  "observed_rows": 25200,
+  "missing_current_rows": 0,
+  "reported_zero_rows": 6,
+  "growth_percentage_formula": "100 * (current - base) / base",
+  "percentage_decimal_places": 12,
+  "zero_denominator_policy": "undefined, including 0 to 0",
+  "status_counts": {
+    "mom": {
+      "ok": 24894,
+      "prior_outside_scope": 300,
+      "zero_denominator": 6
+    },
+    "yoy": {
+      "ok": 21594,
+      "prior_outside_scope": 3600,
+      "zero_denominator": 6
+    }
+  },
+  "artifacts": [
+    "reports/generated/phase9_2/mart_snapshot.csv",
+    "reports/generated/phase9_2/monthly_growth.csv",
+    "reports/generated/phase9_2/series_growth_summary.csv"
+  ],
+  "input_matches_phase9_1": true
+}
