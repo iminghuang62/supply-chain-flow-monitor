@@ -1,0 +1,24 @@
+{
+  "phase": "8.3",
+  "status": "pass",
+  "checked_at_utc": "2026-11-13T00:40:48.349518+00:00",
+  "refresh": {
+    "summary_rows": 25200,
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 25200,
+    "existing_ids_preserved": true,
+    "fingerprint_before": "fa7dee00d34c612628b44cd694777c63a8bce37ccc76bf97029a4ec8ad1db681",
+    "fingerprint_after": "fa7dee00d34c612628b44cd694777c63a8bce37ccc76bf97029a4ec8ad1db681"
+  },
+  "repeat_check": {
+    "pass": true,
+    "summary_rows": 25200,
+    "inserted": 0,
+    "updated": 0,
+    "unchanged": 25200,
+    "existing_ids_preserved": true,
+    "fingerprint_before": "fa7dee00d34c612628b44cd694777c63a8bce37ccc76bf97029a4ec8ad1db681",
+    "fingerprint_after": "fa7dee00d34c612628b44cd694777c63a8bce37ccc76bf97029a4ec8ad1db681"
+  }
+}

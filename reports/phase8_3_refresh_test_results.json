@@ -1,0 +1,8 @@
+{
+  "phase": "8.3",
+  "test_server": "disposable; no project data used",
+  "server_version": "C:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe  Ver 26.7.0 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "checked_at_utc": "2026-11-13T00:20:18.939752+00:00",
+  "status": "pass",
+  "output": "test_build_distinguishes_null_from_reported_zero (test_monthly_mart.MonthlyMartTests.test_build_distinguishes_null_from_reported_zero) ... ok\ntest_disappeared_group_stops_without_deleting_summary (test_monthly_mart.MonthlyMartTests.test_disappeared_group_stops_without_deleting_summary) ... ok\ntest_error_after_first_update_rolls_back_all_updates (test_monthly_mart.MonthlyMartTests.test_error_after_first_update_rolls_back_all_updates) ... ok\ntest_new_observed_group_inserts_without_replacing_existing_rows (test_monthly_mart.MonthlyMartTests.test_new_observed_group_inserts_without_replacing_existing_rows) ... ok\ntest_revised_fact_preserves_id_and_forecast_reference (test_monthly_mart.MonthlyMartTests.test_revised_fact_preserves_id_and_forecast_reference) ... ok\ntest_unchanged_rerun_preserves_every_column (test_monthly_mart.MonthlyMartTests.test_unchanged_rerun_preserves_every_column) ... ok\n\n----------------------------------------------------------------------\nRan 6 tests in 1.500s\n\nOK\n"
+}
