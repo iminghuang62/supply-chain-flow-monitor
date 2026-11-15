@@ -1,0 +1,79 @@
+{
+  "phase": "10.2",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:23:24.297903+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/02_country_dependency.sql",
+  "sql_sha256": "9f31bbf89950937114965e0c0be516f929ca487ab533f17d72c93d331625e995",
+  "notes": {
+    "question": "Which commodities depend most on one origin country within the selected ports and months?",
+    "sources": "trade_flows, ports, commodities, countries, time_periods",
+    "joins": "Facts join each dimension once by foreign key; no mart join.",
+    "grouping": "Sum USD by HS2-country across selected ports/months; window totals and deterministic largest-country selection.",
+    "filters": "Inclusive range, optional port/HS2, positive commodity total, one leading country per HS2, bound row limit.",
+    "sorting": "Largest-country share descending, total USD descending, HS2 code.",
+    "units": "USD and percent of observed selected-country import value.",
+    "missing_zero": "Missing countries are not zero-filled; observed zero countries count; all-zero commodity shares are undefined and excluded."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "not_used_for_historical_query"
+      },
+      "rows": 20,
+      "path": "reports/generated/phase10_2/checked_output.csv",
+      "sha256": "00c1923bbfc92377cedc036dd63abdd7d0a50e7d381c59ee1db7cc4ed37dab40",
+      "checked_example": [
+        {
+          "hs2_code": "95",
+          "hs2_description": "TOYS, GAMES AND SPORTS EQUIPMENT; PARTS AND ACCESSORIES THEREOF",
+          "total_import_value_usd": "202299209205",
+          "observed_country_count": 15,
+          "positive_country_count": "15",
+          "top_country_code": "5700",
+          "top_country_name": "CHINA",
+          "top_country_value_usd": "165217918803",
+          "top_country_share_pct": "81.670076443836",
+          "top_country_tie_count": "1"
+        },
+        {
+          "hs2_code": "27",
+          "hs2_description": "MINERAL FUELS, MINERAL OILS AND PRODUCTS OF THEIR DISTILLATION; BITUMINOUS SUBSTANCES; MINERAL WAXES",
+          "total_import_value_usd": "280159489151",
+          "observed_country_count": 15,
+          "positive_country_count": "15",
+          "top_country_code": "1220",
+          "top_country_name": "CANADA",
+          "top_country_value_usd": "192983457726",
+          "top_country_share_pct": "68.883427190284",
+          "top_country_tie_count": "1"
+        },
+        {
+          "hs2_code": "76",
+          "hs2_description": "ALUMINUM AND ARTICLES THEREOF",
+          "total_import_value_usd": "81681346592",
+          "observed_country_count": 15,
+          "positive_country_count": "15",
+          "top_country_code": "1220",
+          "top_country_name": "CANADA",
+          "top_country_value_usd": "38679711857",
+          "top_country_share_pct": "47.354400326192",
+          "top_country_tie_count": "1"
+        }
+      ]
+    }
+  ],
+  "source_comparison": null,
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

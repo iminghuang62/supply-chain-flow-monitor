@@ -1,0 +1,84 @@
+{
+  "phase": "10.3",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:28.617088+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/03_yoy_declines.sql",
+  "sql_sha256": "5fa826b49baf0fbf0f923750bcfd67abd77d4d64e768ade9fa4c0c8e8f7b7028",
+  "notes": {
+    "question": "Which observed port-HS2 months have the largest year-over-year percentage import-value declines?",
+    "sources": "Preferred: port_commodity_monthly and its dimensions; validation draft: aggregated trade_flows and dimensions.",
+    "joins": "Exact same port/HS2 and calendar month index minus 12; dimension joins are one-to-one.",
+    "grouping": "Mart is already monthly; the fact draft first sums observed countries by port-HS2-month.",
+    "filters": "Displayed date range, optional port/HS2, positive base and negative USD change; base may precede display range.",
+    "sorting": "YoY percent ascending, USD change ascending, port, HS2, period; bound row limit.",
+    "units": "USD change and percentage change from same month one year earlier.",
+    "missing_zero": "Missing current/base months are omitted; zero bases have undefined percentages; positive base to observed zero is -100%."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 20,
+      "path": "reports/generated/phase10_3/checked_output.csv",
+      "sha256": "cdd17da10ad662778396b6863c6341df3ac7bf4affad9b88a8704bdf2bb73241",
+      "checked_example": [
+        {
+          "port_code": "1303",
+          "port_name": "BALTIMORE, MD",
+          "hs2_code": "64",
+          "hs2_description": "FOOTWEAR, GAITERS AND THE LIKE; PARTS OF SUCH ARTICLES",
+          "period": "2024-04",
+          "base_period": "2023-04",
+          "import_value_usd": "0",
+          "prior_year_import_value_usd": "16705533",
+          "yoy_change_usd": "-16705533",
+          "yoy_growth_pct": "-100.000000000000"
+        },
+        {
+          "port_code": "1303",
+          "port_name": "BALTIMORE, MD",
+          "hs2_code": "64",
+          "hs2_description": "FOOTWEAR, GAITERS AND THE LIKE; PARTS OF SUCH ARTICLES",
+          "period": "2024-05",
+          "base_period": "2023-05",
+          "import_value_usd": "0",
+          "prior_year_import_value_usd": "14958145",
+          "yoy_change_usd": "-14958145",
+          "yoy_growth_pct": "-100.000000000000"
+        },
+        {
+          "port_code": "1303",
+          "port_name": "BALTIMORE, MD",
+          "hs2_code": "30",
+          "hs2_description": "PHARMACEUTICAL PRODUCTS",
+          "period": "2024-04",
+          "base_period": "2023-04",
+          "import_value_usd": "0",
+          "prior_year_import_value_usd": "3775214",
+          "yoy_change_usd": "-3775214",
+          "yoy_growth_pct": "-100.000000000000"
+        }
+      ]
+    }
+  ],
+  "source_comparison": {
+    "compared_declines": 10242,
+    "mismatches": 0,
+    "preferred_source": "validated mart",
+    "fact_sql_sha256": "bbc3123c9078a43a5d06f8ae4c6e05af478be3de93371cf1579e3760e8f05b30"
+  },
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

@@ -1,0 +1,85 @@
+{
+  "phase": "10.1",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:02.103016+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "query_files": {
+    "mart": "queries/01_monthly_trend.sql",
+    "facts": "queries/validation/01_monthly_trend_facts.sql"
+  },
+  "query_sha256": {
+    "mart": "9503106ea418bd8d6ec035bd14c9e3a4faca31d487c0aec630f8aa93516266c9",
+    "facts": "917af401a131cb46bacd56b0e24f1773de43ebb7cda36fed2bef74f20b8fc3d2"
+  },
+  "all_scope_parameters": {
+    "port_code": null,
+    "hs2_code": null,
+    "start_ym": 201901,
+    "end_ym": 202512
+  },
+  "selected_parameters": {
+    "port_code": "2704",
+    "hs2_code": "84",
+    "start_ym": 201901,
+    "end_ym": 202512
+  },
+  "compared_monthly_groups": 25200,
+  "mismatched_rows": 0,
+  "missing_scope_groups": 0,
+  "observed_zero_groups": 6,
+  "selected_monthly_rows": 84,
+  "selected_missing_months": [],
+  "preferred_application_source": "port_commodity_monthly",
+  "facts_output_sha256": "8e4e7f86db4cb4e9dd688fea7b789874bbbf8d34d9ef9175adbf1d9bc8e291b1",
+  "mart_output_sha256": "8e4e7f86db4cb4e9dd688fea7b789874bbbf8d34d9ef9175adbf1d9bc8e291b1",
+  "samples": {
+    "first_selected_row": {
+      "port_code": "2704",
+      "port_name": "LOS ANGELES, CA",
+      "hs2_code": "84",
+      "hs2_description": "NUCLEAR REACTORS, BOILERS, MACHINERY AND MECHANICAL APPLIANCES; PARTS THEREOF",
+      "period": "2019-01",
+      "import_value_usd": "3390424407",
+      "vessel_weight_kg": "315996894",
+      "air_weight_kg": "217710",
+      "container_weight_kg": "308332338",
+      "observed_country_count": 15,
+      "vessel_weight_observed_count": 15,
+      "air_weight_observed_count": 15,
+      "container_weight_observed_count": 15
+    },
+    "last_selected_row": {
+      "port_code": "2704",
+      "port_name": "LOS ANGELES, CA",
+      "hs2_code": "84",
+      "hs2_description": "NUCLEAR REACTORS, BOILERS, MACHINERY AND MECHANICAL APPLIANCES; PARTS THEREOF",
+      "period": "2025-12",
+      "import_value_usd": "3009310913",
+      "vessel_weight_kg": "268317072",
+      "air_weight_kg": "183004",
+      "container_weight_kg": "261663233",
+      "observed_country_count": 15,
+      "vessel_weight_observed_count": 15,
+      "air_weight_observed_count": 15,
+      "container_weight_observed_count": 15
+    },
+    "observed_zero_example": {
+      "port_code": "1303",
+      "port_name": "BALTIMORE, MD",
+      "hs2_code": "30",
+      "hs2_description": "PHARMACEUTICAL PRODUCTS",
+      "period": "2024-04",
+      "import_value_usd": "0",
+      "vessel_weight_kg": "0",
+      "air_weight_kg": "0",
+      "container_weight_kg": "0",
+      "observed_country_count": 6,
+      "vessel_weight_observed_count": 6,
+      "air_weight_observed_count": 6,
+      "container_weight_observed_count": 6
+    }
+  },
+  "phase10_8_documentation": "recorded for Q1; ongoing for later queries",
+  "phase10_9_final_selection": "pending; validation companion is not a separate workload query"
+}

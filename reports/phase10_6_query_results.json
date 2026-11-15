@@ -1,0 +1,100 @@
+{
+  "phase": "10.6",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:50.251252+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/06_ranked_anomalies.sql",
+  "sql_sha256": "436afc07bf3c9b66d8d8d0c8e4cd78bde63c414ab0e1c3a17328943b797825da",
+  "notes": {
+    "question": "What are the highest-ranked flagged anomalies for one selected month and explicit model version?",
+    "sources": "flow_anomalies, flow_forecasts, port_commodity_monthly, ports, commodities, time_periods",
+    "joins": "Anomaly -> forecast -> summary -> dimensions; no country-level fanout.",
+    "grouping": "None: one stored anomaly per forecast.",
+    "filters": "Explicit model_version and selected_ym, flagged only, optional port/HS2, bound row limit.",
+    "sorting": "Absolute signed score descending, absolute USD residual descending, port, HS2, period, forecast ID.",
+    "units": "USD snapshot/prediction/residual; signed dimensionless training-error score; UTC scored_at.",
+    "missing_zero": "Use historical actual snapshot even when zero; show current actual/revision flag separately. Unscored forecasts are not assigned zero anomaly scores."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 19,
+      "path": "reports/generated/phase10_6/checked_output.csv",
+      "sha256": "1a880395ca1f5cd503562c6363029e45d442e5ccccf56f9ed6ddb8b73bc27b63",
+      "checked_example": [
+        {
+          "anomaly_id": 3147,
+          "forecast_id": 3147,
+          "summary_id": 5368,
+          "port_code": "3901",
+          "port_name": "CHICAGO, IL",
+          "hs2_code": "29",
+          "hs2_description": "ORGANIC CHEMICALS",
+          "period": "2025-03",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_value_snapshot": "17524854856",
+          "current_actual_usd": "17524854856",
+          "actual_revised": 0,
+          "predicted_value": "386101822.00",
+          "residual_usd": "17138753034.00",
+          "anomaly_score": 35.470588743232,
+          "direction": "high",
+          "scored_at": "2026-11-13 03:06:50.942944"
+        },
+        {
+          "anomaly_id": 351,
+          "forecast_id": 351,
+          "summary_id": 2344,
+          "port_code": "1012",
+          "port_name": "JFK INTERNATIONAL AIRPORT, NY",
+          "hs2_code": "71",
+          "hs2_description": "NATURAL OR CULTURED PEARLS, PRECIOUS OR SEMIPRECIOUS STONES, PRECIOUS METALS; PRECIOUS METAL CLAD METALS, ARTICLES THEREOF; IMITATION JEWELRY; COIN",
+          "period": "2025-03",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_value_snapshot": "12691351891",
+          "current_actual_usd": "12691351891",
+          "actual_revised": 0,
+          "predicted_value": "1639690638.00",
+          "residual_usd": "11051661253.00",
+          "anomaly_score": 7.779195199391,
+          "direction": "high",
+          "scored_at": "2026-11-13 03:06:50.942944"
+        },
+        {
+          "anomaly_id": 279,
+          "forecast_id": 279,
+          "summary_id": 2092,
+          "port_code": "1012",
+          "port_name": "JFK INTERNATIONAL AIRPORT, NY",
+          "hs2_code": "30",
+          "hs2_description": "PHARMACEUTICAL PRODUCTS",
+          "period": "2025-03",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_value_snapshot": "2190511557",
+          "current_actual_usd": "2190511557",
+          "actual_revised": 0,
+          "predicted_value": "717954333.00",
+          "residual_usd": "1472557224.00",
+          "anomaly_score": 7.327887753775,
+          "direction": "high",
+          "scored_at": "2026-11-13 03:06:50.942944"
+        }
+      ]
+    }
+  ],
+  "source_comparison": null,
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

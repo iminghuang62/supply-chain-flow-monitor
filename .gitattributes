@@ -3,3 +3,7 @@
 /config/frozen_scope_v1.sha256 text eol=lf
 /config/phase9_*.json text eol=lf
 /analytics/*.py text eol=lf
+/queries/*.py text eol=lf
+/queries/*.sql text eol=lf
+/queries/validation/*.sql text eol=lf
+/experiments/*.py text eol=lf

@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "checked_at_utc": "2026-11-15T08:20:47.229207+00:00",
+  "source_rows_match_all_frozen_tables": true,
+  "source_indexes_match_frozen_inventory": true,
+  "data_sha256": "441742afdabbc484107df004a4d7e19e19606e319a490d070d80261530e1980a",
+  "tables": 13,
+  "project_database_mutations": false
+}

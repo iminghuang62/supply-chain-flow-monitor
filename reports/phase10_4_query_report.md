@@ -1,0 +1,28 @@
+# Phase 10.4: Q4
+
+**Complete: saved application SQL and independently checked output.**
+
+**Question:** Which port-HS2 series have maximal runs of at least three consecutive months of YoY declines?
+
+**Sources:** Validated monthly mart and dimensions; identical Q3 calendar-change CTE.
+
+**Joins:** Same exact-calendar YoY self-join as Q3, then gaps/islands grouping by calendar index minus row number.
+
+**Grouping:** Port-HS2 and maximal consecutive decline island; return start, end, length, worst/mean monthly percentages.
+
+**Filters:** Runs wholly inside selected range; optional port/HS2; minimum_streak >=3; bound row limit.
+
+**Sorting:** Run length descending, worst percentage ascending, port, HS2 and start.
+
+**Units:** Calendar months and unweighted monthly YoY percentage summaries.
+
+**Missing Zero:** A missing or non-declining month breaks a run. Missing months are not bridged; zero bases do not form declines.
+
+SQL: [Q4](../queries/04_persistent_declines.sql). The query and its result ordering matched independent Python calculations on the same consistent read-only database snapshot.
+
+Parameters: `{"port_code": null, "hs2_code": null, "start_ym": 201901, "end_ym": 202512, "row_limit": 20, "minimum_streak": 3, "diversification_dimension": "country", "selected_ym": 202503, "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"}`.
+Checked rows: 20. [Output CSV](generated/phase10_4/checked_output.csv).
+
+The separately recorded disposable-MySQL tests cover missing months, zero denominators, exact calendar joins, decline runs, version filtering and historical actual snapshots. Missing rows are never manufactured as reported zeros. This correctness check makes no unmeasured performance claim. Query notes fulfill 10.8 for this query; the final workload is selected only after all candidates are ready.
+
+Reproduce in PowerShell: `py -m queries.workload --step 4`. No database rows are modified.

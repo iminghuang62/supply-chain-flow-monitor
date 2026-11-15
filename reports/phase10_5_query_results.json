@@ -1,0 +1,127 @@
+{
+  "phase": "10.5",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:50.129367+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/05_port_diversification.sql",
+  "sql_sha256": "153998f4f61a8ca3dd75ba655de74342e9343ffa65a2601acde782a014edb440",
+  "notes": {
+    "question": "Which ports are most diversified by observed origin-country or commodity import-value shares?",
+    "sources": "trade_flows, ports, countries, commodities, time_periods",
+    "joins": "Each fact joins each dimension once; country/commodity selector is an application-validated enum.",
+    "grouping": "Sum USD by port-category, then calculate port HHI, inverse HHI, counts and largest category share.",
+    "filters": "Inclusive range, optional port/HS2, positive port total, one dimension per invocation, bound row limit.",
+    "sorting": "HHI ascending, positive categories descending, USD total descending, port code.",
+    "units": "USD; dimensionless HHI on 0-1 scale and effective count; largest-category percent.",
+    "missing_zero": "Observed zero categories count as observed but have zero share. Missing categories are not invented; zero-total ports excluded as undefined."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 15,
+      "path": "reports/generated/phase10_5/checked_output_country.csv",
+      "sha256": "ee5a087c502266ea6a8d49db2c3dda634a78a9c90d3d1904263439b2ffcba4c0",
+      "checked_example": [
+        {
+          "port_code": "2002",
+          "port_name": "NEW ORLEANS, LA",
+          "diversification_dimension": "country",
+          "total_import_value_usd": "248091837972",
+          "observed_category_count": 15,
+          "positive_category_count": "15",
+          "hhi_0_to_1": "0.088348089761",
+          "effective_category_count": "11.318863856714",
+          "largest_category_share_pct": "12.941196358352"
+        },
+        {
+          "port_code": "1003",
+          "port_name": "NEWARK, NJ",
+          "diversification_dimension": "country",
+          "total_import_value_usd": "705098311827",
+          "observed_category_count": 15,
+          "positive_category_count": "15",
+          "hhi_0_to_1": "0.109077157294",
+          "effective_category_count": "9.167822345295",
+          "largest_category_share_pct": "23.204218680663"
+        },
+        {
+          "port_code": "1401",
+          "port_name": "NORFOLK-NEWPORT NEWS, VA",
+          "diversification_dimension": "country",
+          "total_import_value_usd": "234046321527",
+          "observed_category_count": 15,
+          "positive_category_count": "15",
+          "hhi_0_to_1": "0.126655844852",
+          "effective_category_count": "7.895411389580",
+          "largest_category_share_pct": "22.767592567291"
+        }
+      ]
+    },
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "commodity",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 15,
+      "path": "reports/generated/phase10_5/checked_output_commodity.csv",
+      "sha256": "b0c804b72cdc6165c7c6bfa8186b55da83ad7724ae2ea989f04d1079eed5e379",
+      "checked_example": [
+        {
+          "port_code": "1003",
+          "port_name": "NEWARK, NJ",
+          "diversification_dimension": "commodity",
+          "total_import_value_usd": "705098311827",
+          "observed_category_count": 20,
+          "positive_category_count": "20",
+          "hhi_0_to_1": "0.082223701124",
+          "effective_category_count": "12.161943409695",
+          "largest_category_share_pct": "15.068293438642"
+        },
+        {
+          "port_code": "5301",
+          "port_name": "HOUSTON, TX",
+          "diversification_dimension": "commodity",
+          "total_import_value_usd": "299202880312",
+          "observed_category_count": 20,
+          "positive_category_count": "20",
+          "hhi_0_to_1": "0.114264371182",
+          "effective_category_count": "8.751634386601",
+          "largest_category_share_pct": "19.159650863395"
+        },
+        {
+          "port_code": "3802",
+          "port_name": "PORT HURON, MI",
+          "diversification_dimension": "commodity",
+          "total_import_value_usd": "335899618163",
+          "observed_category_count": 20,
+          "positive_category_count": "20",
+          "hhi_0_to_1": "0.122372028451",
+          "effective_category_count": "8.171802107569",
+          "largest_category_share_pct": "24.386735624763"
+        }
+      ]
+    }
+  ],
+  "source_comparison": null,
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

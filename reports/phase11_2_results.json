@@ -1,0 +1,6684 @@
+{
+  "phase": "11.2",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T07:55:57.777580+00:00",
+  "experiment_directory": "reports/generated/phase11/runs/20261115T075455822399Z",
+  "designs": [
+    {
+      "stage": 2,
+      "design": "baseline",
+      "added_indexes": [],
+      "build_seconds": {},
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 87,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 1260,
+            "Sort_scan": 1
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=47.3..47.9 rows=84 loops=1)",
+            "-> Sort: t.report_year, t.report_month  (actual time=46.7..46.8 rows=1260 loops=1)",
+            "-> Nested loop inner join  (cost=3832 rows=5043) (actual time=7.38..44.7 rows=1260 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=7.36..42.7 rows=18875 loops=1)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=232e-6..269e-6 rows=1 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.03796470002271235,
+            0.030087499995715916,
+            0.042552300030365586,
+            0.045761699962895364,
+            0.04814470000565052,
+            0.03067959996405989,
+            0.04132169997319579
+          ],
+          "median_seconds": 0.04132169997319579,
+          "min_seconds": 0.030087499995715916,
+          "max_seconds": 0.04814470000565052
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1349,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=128..128 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=105..124 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=105..109 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=29329 rows=34708) (actual time=5.06..62.9 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=17182 rows=34708) (actual time=5.05..52.4 rows=18875 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=5034 rows=34708) (actual time=5.03..44.1 rows=18875 loops=1)",
+            "-> Single-row index lookup on p using PRIMARY (port_id = f.port_id)  (cost=0.25 rows=1) (actual time=247e-6..276e-6 rows=1 loops=18875)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=110e-6..141e-6 rows=1 loops=18875)"
+          ],
+          "samples_seconds": [
+            0.1183047000085935,
+            0.1059176999842748,
+            0.1395038000191562,
+            0.10731050005415455,
+            0.12573169998358935,
+            0.10205330001190305,
+            0.1566488000098616
+          ],
+          "median_seconds": 0.1183047000085935,
+          "min_seconds": 0.10205330001190305,
+          "max_seconds": 0.1566488000098616
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 23573,
+            "Handler_read_next": 23274,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=120..120 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=117..120 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=116..117 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=39155 rows=46990) (actual time=3.88..102 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=22708 rows=46990) (actual time=3.49..66.6 rows=23274 loops=1)",
+            "-> Index lookup on f using uq_trade_business_key (port_id = '1')  (cost=6262 rows=46990) (actual time=3.48..58.3 rows=23274 loops=1)",
+            "-> Single-row index lookup on h using PRIMARY (commodity_id = f.commodity_id)  (cost=0.25 rows=1) (actual time=150e-6..184e-6 rows=1 loops=23274)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=0.00108..0.00112 rows=1 loops=23274)"
+          ],
+          "samples_seconds": [
+            0.08163839997723699,
+            0.09094389999518171,
+            0.0798623000155203,
+            0.10012419999111444,
+            0.07897290005348623,
+            0.07212989998515695,
+            0.10638599999947473
+          ],
+          "median_seconds": 0.08163839997723699,
+          "min_seconds": 0.07212989998515695,
+          "max_seconds": 0.10638599999947473
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=72.9 rows=84) (actual time=0.0371..0.477 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0177..0.0385 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.666 rows=1) (actual time=0.00465..0.0047 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0016757000121288002,
+            0.0032186000025831163,
+            0.001881500007584691,
+            0.0031902999617159367,
+            0.001636899949517101,
+            0.0021015999955125153,
+            0.0022350000217556953
+          ],
+          "median_seconds": 0.0021015999955125153,
+          "min_seconds": 0.001636899949517101,
+          "max_seconds": 0.0032186000025831163
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "fact_pc",
+      "added_indexes": [
+        "fact_pc"
+      ],
+      "build_seconds": {
+        "fact_pc": 0.41839520004577935
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "p11_fact_pc",
+          "unique": false,
+          "columns": [
+            "port_id",
+            "commodity_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "p11_fact_pc",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pc_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 87,
+            "Handler_read_next": 1260,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 1260,
+            "Sort_scan": 1
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=3.8..4.39 rows=84 loops=1)",
+            "-> Sort: t.report_year, t.report_month  (actual time=3.79..3.98 rows=1260 loops=1)",
+            "-> Nested loop inner join  (cost=882 rows=1260) (actual time=0.189..2.65 rows=1260 loops=1)",
+            "-> Index lookup on f using p11_fact_pc (port_id = '1', commodity_id = '14')  (cost=441 rows=1260) (actual time=0.182..2.01 rows=1260 loops=1)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=141e-6..166e-6 rows=1 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.00489219999872148,
+            0.005349399987608194,
+            0.006433199974708259,
+            0.0057137999683618546,
+            0.006764399993699044,
+            0.0071860000025480986,
+            0.005323100020177662
+          ],
+          "median_seconds": 0.0057137999683618546,
+          "min_seconds": 0.00489219999872148,
+          "max_seconds": 0.0071860000025480986
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pc_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1277,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 16,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=101..101 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=81.9..96.6 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=81.9..85.7 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=11436 rows=16335) (actual time=0.267..44.7 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=5719 rows=16335) (actual time=0.258..33.8 rows=18875 loops=1)",
+            "-> Table scan on p  (cost=1.75 rows=15) (actual time=0.0095..0.028 rows=15 loops=1)",
+            "-> Index lookup on f using p11_fact_pc (port_id = p.port_id, commodity_id = '14')  (cost=280 rows=1089) (actual time=0.185..2.18 rows=1258 loops=15)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=167e-6..195e-6 rows=1 loops=18875)"
+          ],
+          "samples_seconds": [
+            0.09400949999690056,
+            0.09460199996829033,
+            0.10327279998455197,
+            0.1166168000199832,
+            0.1307758999755606,
+            0.14007419999688864,
+            0.12779189995490015
+          ],
+          "median_seconds": 0.1166168000199832,
+          "min_seconds": 0.09400949999690056,
+          "max_seconds": 0.14007419999688864
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pc_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1702,
+            "Handler_read_next": 23274,
+            "Handler_read_rnd_next": 21,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=82.9..82.9 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=76.7..82.4 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=76.6..78 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=15248 rows=21780) (actual time=0.194..66.1 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=7625 rows=21780) (actual time=0.168..52 rows=23274 loops=1)",
+            "-> Table scan on h  (cost=2.25 rows=20) (actual time=0.0061..0.0432 rows=20 loops=1)",
+            "-> Index lookup on f using p11_fact_pc (port_id = '1', commodity_id = h.commodity_id)  (cost=278 rows=1089) (actual time=0.364..2.53 rows=1164 loops=20)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=182e-6..215e-6 rows=1 loops=23274)"
+          ],
+          "samples_seconds": [
+            0.0670376000343822,
+            0.06273150001652539,
+            0.08045960002345964,
+            0.06823090004036203,
+            0.061949700000695884,
+            0.06163060001563281,
+            0.05390420003095642
+          ],
+          "median_seconds": 0.06273150001652539,
+          "min_seconds": 0.05390420003095642,
+          "max_seconds": 0.08045960002345964
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pc_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=67.4 rows=84) (actual time=0.0494..0.494 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0235..0.045 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.6 rows=1) (actual time=0.00476..0.00481 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0017678000149317086,
+            0.002288700023200363,
+            0.0017443999531678855,
+            0.003312600019853562,
+            0.0020425000111572444,
+            0.0030742999515496194,
+            0.0018003000295720994
+          ],
+          "median_seconds": 0.0020425000111572444,
+          "min_seconds": 0.0017443999531678855,
+          "max_seconds": 0.003312600019853562
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "mart_pc",
+      "added_indexes": [
+        "mart_pc"
+      ],
+      "build_seconds": {
+        "mart_pc": 0.167871700017713
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "p11_mart_pc",
+          "unique": false,
+          "columns": [
+            "port_id",
+            "commodity_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "p11_mart_pc",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pc_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 87,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 1260,
+            "Sort_scan": 1
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=48.2..48.9 rows=84 loops=1)",
+            "-> Sort: t.report_year, t.report_month  (actual time=48.2..48.4 rows=1260 loops=1)",
+            "-> Nested loop inner join  (cost=3832 rows=5043) (actual time=2.98..46.5 rows=1260 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=2.97..44.4 rows=18875 loops=1)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=223e-6..261e-6 rows=1 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.03317120001884177,
+            0.03683609998552129,
+            0.04939520003972575,
+            0.050942699948791414,
+            0.05142189998878166,
+            0.039105000032577664,
+            0.04664440004853532
+          ],
+          "median_seconds": 0.04664440004853532,
+          "min_seconds": 0.03317120001884177,
+          "max_seconds": 0.05142189998878166
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pc_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1349,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=157..158 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=127..151 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=127..133 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=29329 rows=34708) (actual time=2.77..70.2 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=17182 rows=34708) (actual time=2.76..55.5 rows=18875 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=5034 rows=34708) (actual time=2.75..46.2 rows=18875 loops=1)",
+            "-> Single-row index lookup on p using PRIMARY (port_id = f.port_id)  (cost=0.25 rows=1) (actual time=243e-6..284e-6 rows=1 loops=18875)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=145e-6..191e-6 rows=1 loops=18875)"
+          ],
+          "samples_seconds": [
+            0.10736680001718923,
+            0.11750809999648482,
+            0.09427559998584911,
+            0.106588099966757,
+            0.11431330000050366,
+            0.11332899995613843,
+            0.12055099999997765
+          ],
+          "median_seconds": 0.11332899995613843,
+          "min_seconds": 0.09427559998584911,
+          "max_seconds": 0.12055099999997765
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pc_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 23573,
+            "Handler_read_next": 23274,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=119..119 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=114..119 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=114..115 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=39155 rows=46990) (actual time=3.82..102 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=22708 rows=46990) (actual time=3.8..65.8 rows=23274 loops=1)",
+            "-> Index lookup on f using uq_trade_business_key (port_id = '1')  (cost=6262 rows=46990) (actual time=3.79..56.9 rows=23274 loops=1)",
+            "-> Single-row index lookup on h using PRIMARY (commodity_id = f.commodity_id)  (cost=0.25 rows=1) (actual time=145e-6..178e-6 rows=1 loops=23274)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=0.00109..0.00112 rows=1 loops=23274)"
+          ],
+          "samples_seconds": [
+            0.0937689000274986,
+            0.07441330002620816,
+            0.08057270001154393,
+            0.08008379995590076,
+            0.0949840999674052,
+            0.08968209999147803,
+            0.12227769999299198
+          ],
+          "median_seconds": 0.08968209999147803,
+          "min_seconds": 0.07441330002620816,
+          "max_seconds": 0.12227769999299198
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pc_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=38 rows=84) (actual time=0.0169..0.229 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0087..0.019 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.251 rows=1) (actual time=0.00221..0.00224 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.001552600006107241,
+            0.0019980999641120434,
+            0.0017922999686561525,
+            0.0024840999976731837,
+            0.0030267999973148108,
+            0.0019878000020980835,
+            0.0017205000040121377
+          ],
+          "median_seconds": 0.0019878000020980835,
+          "min_seconds": 0.001552600006107241,
+          "max_seconds": 0.0030267999973148108
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "fact_cpp",
+      "added_indexes": [
+        "fact_cpp"
+      ],
+      "build_seconds": {
+        "fact_cpp": 0.5066358000040054
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "p11_fact_cpp",
+          "unique": false,
+          "columns": [
+            "commodity_id",
+            "port_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "p11_fact_cpp",
+          "pages": 609,
+          "bytes": 9977856
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_cpp_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 1,
+            "Handler_read_key": 87,
+            "Handler_read_next": 1344,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(f.general_import_value_usd), sum(f.vessel_shipping_weight_kg), sum(f.air_shipping_weight_kg), sum(f.containerized_vessel_shipping_weight_kg), count(distinct f.country_id), count(f.vessel_shipping_weight_kg), count(f.air_shipping_weight_kg), count(f.containerized_vessel_shipping_weight_kg)  (cost=621 rows=84) (actual time=0.0784..2.93 rows=84 loops=1)",
+            "-> Nested loop inner join  (cost=378 rows=1055) (actual time=0.0393..2.44 rows=1260 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0096..0.0225 rows=84 loops=1)",
+            "-> Index lookup on f using p11_fact_cpp (commodity_id = '14', port_id = '1', period_id = t.period_id)  (cost=3.15 rows=12.6) (actual time=0.0234..0.0276 rows=15 loops=84)"
+          ],
+          "samples_seconds": [
+            0.006882999965455383,
+            0.004164399986620992,
+            0.006295600032899529,
+            0.003947400022298098,
+            0.006864099996164441,
+            0.00441960000898689,
+            0.004828799981623888
+          ],
+          "median_seconds": 0.004828799981623888,
+          "min_seconds": 0.003947400022298098,
+          "max_seconds": 0.006882999965455383
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_cpp_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1263,
+            "Handler_read_next": 18959,
+            "Handler_read_rnd_next": 16,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=90.1..90.4 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=66.6..83.2 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=66.6..70.8 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=5666 rows=15823) (actual time=0.0631..32.8 rows=18875 loops=1)",
+            "-> Inner hash join (no condition)  (cost=128 rows=1260) (actual time=0.0333..0.208 rows=1260 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.578 rows=84) (actual time=0.0091..0.0291 rows=84 loops=1)",
+            "-> Table scan on p  (cost=1.75 rows=15) (actual time=0.0066..0.012 rows=15 loops=1)",
+            "-> Index lookup on f using p11_fact_cpp (commodity_id = '14', port_id = p.port_id, period_id = t.period_id)  (cost=3.14 rows=12.6) (actual time=0.021..0.025 rows=15 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.14118480001343414,
+            0.09418610000284389,
+            0.14507819997379556,
+            0.10774190002121031,
+            0.14011029998073354,
+            0.10553450003499165,
+            0.14431279996642843
+          ],
+          "median_seconds": 0.14011029998073354,
+          "min_seconds": 0.09418610000284389,
+          "max_seconds": 0.14507819997379556
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_cpp_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 243,
+            "Handler_read_next": 3442,
+            "Handler_read_rnd_next": 21,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=17.3..17.4 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=13.3..17 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=13.3..14.1 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=7555 rows=21098) (actual time=0.0789..5.87 rows=3358 loops=1)",
+            "-> Inner hash join (no condition)  (cost=171 rows=1680) (actual time=0.0472..0.104 rows=240 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.433 rows=84) (actual time=0.0093..0.0204 rows=84 loops=1)",
+            "-> Table scan on h  (cost=2.25 rows=20) (actual time=0.0058..0.0147 rows=20 loops=1)",
+            "-> Index lookup on f using p11_fact_cpp (commodity_id = h.commodity_id, port_id = '1', period_id = t.period_id)  (cost=3.14 rows=12.6) (actual time=0.0201..0.0231 rows=14 loops=240)"
+          ],
+          "samples_seconds": [
+            0.03342330001760274,
+            0.02263459999812767,
+            0.031065599992871284,
+            0.020953900006134063,
+            0.01960170001257211,
+            0.02169369999319315,
+            0.027588099997956306
+          ],
+          "median_seconds": 0.02263459999812767,
+          "min_seconds": 0.01960170001257211,
+          "max_seconds": 0.03342330001760274
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_cpp_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=38 rows=84) (actual time=0.0195..0.249 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0093..0.0203 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.251 rows=1) (actual time=0.00242..0.00245 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0020916000357829034,
+            0.0017248999793082476,
+            0.0029587000026367605,
+            0.0017690000240691006,
+            0.0015472000231966376,
+            0.0017576999962329865,
+            0.0018483999883756042
+          ],
+          "median_seconds": 0.0017690000240691006,
+          "min_seconds": 0.0015472000231966376,
+          "max_seconds": 0.0029587000026367605
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "mart_pcp",
+      "added_indexes": [
+        "mart_pcp"
+      ],
+      "build_seconds": {
+        "mart_pcp": 0.08382659999188036
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "p11_mart_pcp",
+          "unique": false,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "p11_mart_pcp",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pcp_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 87,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 1260,
+            "Sort_scan": 1
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=36.3..37 rows=84 loops=1)",
+            "-> Sort: t.report_year, t.report_month  (actual time=36.2..36.4 rows=1260 loops=1)",
+            "-> Nested loop inner join  (cost=3832 rows=5043) (actual time=2.52..34.8 rows=1260 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=2.51..33.1 rows=18875 loops=1)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=183e-6..213e-6 rows=1 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.04612680000718683,
+            0.039936899964232,
+            0.04137210000772029,
+            0.031474599963985384,
+            0.030478800006676465,
+            0.033750199945643544,
+            0.03132599999662489
+          ],
+          "median_seconds": 0.033750199945643544,
+          "min_seconds": 0.030478800006676465,
+          "max_seconds": 0.04612680000718683
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pcp_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1349,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=113..113 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=90.2..108 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=90.2..94.3 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=29329 rows=34708) (actual time=2.86..52.1 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=17182 rows=34708) (actual time=2.85..41.6 rows=18875 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=5034 rows=34708) (actual time=2.84..35.1 rows=18875 loops=1)",
+            "-> Single-row index lookup on p using PRIMARY (port_id = f.port_id)  (cost=0.25 rows=1) (actual time=167e-6..196e-6 rows=1 loops=18875)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=116e-6..157e-6 rows=1 loops=18875)"
+          ],
+          "samples_seconds": [
+            0.13161099998978898,
+            0.11005349998595193,
+            0.10333040001569316,
+            0.14484230004018173,
+            0.09041379997506738,
+            0.09148569998797029,
+            0.10550070001045242
+          ],
+          "median_seconds": 0.10550070001045242,
+          "min_seconds": 0.09041379997506738,
+          "max_seconds": 0.14484230004018173
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pcp_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 23573,
+            "Handler_read_next": 23274,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=105..105 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=101..104 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=101..102 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=39155 rows=46990) (actual time=3.73..89.8 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=22708 rows=46990) (actual time=3.72..57.7 rows=23274 loops=1)",
+            "-> Index lookup on f using uq_trade_business_key (port_id = '1')  (cost=6262 rows=46990) (actual time=3.71..50.1 rows=23274 loops=1)",
+            "-> Single-row index lookup on h using PRIMARY (commodity_id = f.commodity_id)  (cost=0.25 rows=1) (actual time=129e-6..163e-6 rows=1 loops=23274)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=985e-6..0.00102 rows=1 loops=23274)"
+          ],
+          "samples_seconds": [
+            0.08872609998797998,
+            0.08152310003060848,
+            0.07112079998478293,
+            0.08234799996716902,
+            0.09087910002563149,
+            0.08080650004558265,
+            0.07192299998132512
+          ],
+          "median_seconds": 0.08152310003060848,
+          "min_seconds": 0.07112079998478293,
+          "max_seconds": 0.09087910002563149
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_mart_pcp_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=38 rows=84) (actual time=0.0285..0.294 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0131..0.0254 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.251 rows=1) (actual time=0.00283..0.00285 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0029357000021263957,
+            0.0018941000453196466,
+            0.002073100011330098,
+            0.0016599000082351267,
+            0.001832099980674684,
+            0.0021430999622680247,
+            0.0016085999668575823
+          ],
+          "median_seconds": 0.0018941000453196466,
+          "min_seconds": 0.0016085999668575823,
+          "max_seconds": 0.0029357000021263957
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "fact_pcp",
+      "added_indexes": [
+        "fact_pcp"
+      ],
+      "build_seconds": {
+        "fact_pcp": 0.5688955999794416
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "p11_fact_pcp",
+          "unique": false,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "p11_fact_pcp",
+          "pages": 609,
+          "bytes": 9977856
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pcp_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 1,
+            "Handler_read_key": 87,
+            "Handler_read_next": 1344,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(f.general_import_value_usd), sum(f.vessel_shipping_weight_kg), sum(f.air_shipping_weight_kg), sum(f.containerized_vessel_shipping_weight_kg), count(distinct f.country_id), count(f.vessel_shipping_weight_kg), count(f.air_shipping_weight_kg), count(f.containerized_vessel_shipping_weight_kg)  (cost=659 rows=84) (actual time=0.0931..3.31 rows=84 loops=1)",
+            "-> Nested loop inner join  (cost=401 rows=1121) (actual time=0.0475..2.75 rows=1260 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0119..0.0273 rows=84 loops=1)",
+            "-> Index lookup on f using p11_fact_pcp (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=3.35 rows=13.3) (actual time=0.0284..0.0309 rows=15 loops=84)"
+          ],
+          "samples_seconds": [
+            0.006281199981458485,
+            0.006104100029915571,
+            0.007612999994307756,
+            0.007736500003375113,
+            0.007448400021530688,
+            0.005633300053887069,
+            0.007078199996612966
+          ],
+          "median_seconds": 0.007078199996612966,
+          "min_seconds": 0.005633300053887069,
+          "max_seconds": 0.007736500003375113
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pcp_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1263,
+            "Handler_read_next": 18959,
+            "Handler_read_rnd_next": 16,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=79.7..80 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=63.2..76.1 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=63.2..66.5 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=6011 rows=16808) (actual time=0.0738..31.7 rows=18875 loops=1)",
+            "-> Inner hash join (no condition)  (cost=128 rows=1260) (actual time=0.0355..0.197 rows=1260 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.578 rows=84) (actual time=0.0095..0.0277 rows=84 loops=1)",
+            "-> Table scan on p  (cost=1.75 rows=15) (actual time=0.0073..0.0132 rows=15 loops=1)",
+            "-> Index lookup on f using p11_fact_pcp (port_id = p.port_id, commodity_id = '14', period_id = t.period_id)  (cost=3.34 rows=13.3) (actual time=0.022..0.024 rows=15 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.11955060000764206,
+            0.09338089998345822,
+            0.09886780002852902,
+            0.10856680001597852,
+            0.09081389999482781,
+            0.11028519994579256,
+            0.11375159997260198
+          ],
+          "median_seconds": 0.10856680001597852,
+          "min_seconds": 0.09081389999482781,
+          "max_seconds": 0.11955060000764206
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pcp_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 243,
+            "Handler_read_next": 3442,
+            "Handler_read_rnd_next": 21,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=18.6..18.7 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=13.5..18.2 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=13.4..14.6 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=8014 rows=22410) (actual time=0.0852..5.79 rows=3358 loops=1)",
+            "-> Inner hash join (no condition)  (cost=171 rows=1680) (actual time=0.0513..0.113 rows=240 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.433 rows=84) (actual time=0.0101..0.0224 rows=84 loops=1)",
+            "-> Table scan on h  (cost=2.25 rows=20) (actual time=0.0064..0.0164 rows=20 loops=1)",
+            "-> Index lookup on f using p11_fact_pcp (port_id = '1', commodity_id = h.commodity_id, period_id = t.period_id)  (cost=3.34 rows=13.3) (actual time=0.0208..0.0228 rows=14 loops=240)"
+          ],
+          "samples_seconds": [
+            0.0229725000099279,
+            0.02049800002714619,
+            0.03358170000137761,
+            0.035104500013403594,
+            0.03626350004924461,
+            0.037157999991904944,
+            0.03280099999392405
+          ],
+          "median_seconds": 0.03358170000137761,
+          "min_seconds": 0.02049800002714619,
+          "max_seconds": 0.037157999991904944
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_fact_pcp_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=38 rows=84) (actual time=0.0203..0.256 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0098..0.0211 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.251 rows=1) (actual time=0.00249..0.00252 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0028037999873049557,
+            0.0016145000117830932,
+            0.002676100004464388,
+            0.002778700029011816,
+            0.0035513999755494297,
+            0.002575899998191744,
+            0.002495800028555095
+          ],
+          "median_seconds": 0.002676100004464388,
+          "min_seconds": 0.0016145000117830932,
+          "max_seconds": 0.0035513999755494297
+        }
+      }
+    },
+    {
+      "stage": 2,
+      "design": "baseline_after",
+      "added_indexes": [],
+      "build_seconds": {},
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "facts_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_after_facts_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 87,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 1260,
+            "Sort_scan": 1
+          },
+          "plan_summary": [
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=36.2..37.1 rows=84 loops=1)",
+            "-> Sort: t.report_year, t.report_month  (actual time=36.2..36.4 rows=1260 loops=1)",
+            "-> Nested loop inner join  (cost=3832 rows=5043) (actual time=4.46..33.7 rows=1260 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=4.45..32.2 rows=18875 loops=1)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=161e-6..190e-6 rows=1 loops=1260)"
+          ],
+          "samples_seconds": [
+            0.0377724000136368,
+            0.052385799994226545,
+            0.03486990003148094,
+            0.03959910001140088,
+            0.04490889998851344,
+            0.05449179996503517,
+            0.033678999985568225
+          ],
+          "median_seconds": 0.03959910001140088,
+          "min_seconds": 0.033678999985568225,
+          "max_seconds": 0.05449179996503517
+        },
+        "facts_commodity": {
+          "returned_rows": 1260,
+          "result_sha256": "4cc9d3972a57a9c19566b876cea2ce6b9b8a501057c73e43bdcd31c5b31fafc4",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_after_facts_commodity.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 1349,
+            "Handler_read_next": 18875,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 20135,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: p.port_code, t.report_year, t.report_month  (actual time=130..130 rows=1260 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=105..125 rows=1260 loops=1)",
+            "-> Sort: p.port_code, p.port_name, t.report_year, t.report_month  (actual time=105..110 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=29329 rows=34708) (actual time=3.5..60.3 rows=18875 loops=1)",
+            "-> Nested loop inner join  (cost=17182 rows=34708) (actual time=3.49..48.9 rows=18875 loops=1)",
+            "-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=5034 rows=34708) (actual time=3.48..41 rows=18875 loops=1)",
+            "-> Single-row index lookup on p using PRIMARY (port_id = f.port_id)  (cost=0.25 rows=1) (actual time=220e-6..255e-6 rows=1 loops=18875)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=117e-6..150e-6 rows=1 loops=18875)"
+          ],
+          "samples_seconds": [
+            0.12414530001115054,
+            0.1110754000255838,
+            0.13331689999904484,
+            0.11635870003374293,
+            0.1061801000032574,
+            0.10655700002098456,
+            0.17084859998431057
+          ],
+          "median_seconds": 0.11635870003374293,
+          "min_seconds": 0.1061801000032574,
+          "max_seconds": 0.17084859998431057
+        },
+        "facts_port_year": {
+          "returned_rows": 240,
+          "result_sha256": "61a0ed1692f9ef3c17eadf90c477f67137647bd0ed79140bb2a6441f92ad97ba",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_after_facts_port_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 2,
+            "Handler_read_key": 23573,
+            "Handler_read_next": 23274,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 3598,
+            "Sort_scan": 2
+          },
+          "plan_summary": [
+            "-> Sort: h.hs2_code, t.report_year, t.report_month  (actual time=104..104 rows=240 loops=1)",
+            "-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=96.8..103 rows=240 loops=1)",
+            "-> Sort: h.hs2_code, h.hs2_description, t.report_year, t.report_month  (actual time=96.8..98.4 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=39155 rows=46990) (actual time=5.83..82.2 rows=3358 loops=1)",
+            "-> Nested loop inner join  (cost=22708 rows=46990) (actual time=5.79..52.4 rows=23274 loops=1)",
+            "-> Index lookup on f using uq_trade_business_key (port_id = '1')  (cost=6262 rows=46990) (actual time=5.77..46 rows=23274 loops=1)",
+            "-> Single-row index lookup on h using PRIMARY (commodity_id = f.commodity_id)  (cost=0.25 rows=1) (actual time=108e-6..136e-6 rows=1 loops=23274)",
+            "-> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=948e-6..976e-6 rows=1 loops=23274)"
+          ],
+          "samples_seconds": [
+            0.09472359996289015,
+            0.09789050003746524,
+            0.09162239998113364,
+            0.0836037999833934,
+            0.09107269998639822,
+            0.09569159999955446,
+            0.08537349995458499
+          ],
+          "median_seconds": 0.09162239998113364,
+          "min_seconds": 0.0836037999833934,
+          "max_seconds": 0.09789050003746524
+        },
+        "mart_point": {
+          "returned_rows": 84,
+          "result_sha256": "29ad022fe8af6a9b9ef343aacd46f459e04eb23f4f2ffe35f70d360b3b9b0700",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s2_baseline_after_mart_point.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 0,
+            "Handler_read_key": 87,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 0,
+            "Sort_rows": 0,
+            "Sort_scan": 0
+          },
+          "plan_summary": [
+            "-> Nested loop inner join  (cost=38 rows=84) (actual time=0.0164..0.235 rows=84 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0087..0.0196 rows=84 loops=1)",
+            "-> Single-row index lookup on m using uq_monthly_business_key (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=0.251 rows=1) (actual time=0.00227..0.0023 rows=1 loops=84)"
+          ],
+          "samples_seconds": [
+            0.0044772999826818705,
+            0.002461099997162819,
+            0.0016875999863259494,
+            0.004698699980508536,
+            0.00397820002399385,
+            0.0022052000276744366,
+            0.0023287999792955816
+          ],
+          "median_seconds": 0.002461099997162819,
+          "min_seconds": 0.0016875999863259494,
+          "max_seconds": 0.004698699980508536
+        }
+      }
+    }
+  ]
+}
