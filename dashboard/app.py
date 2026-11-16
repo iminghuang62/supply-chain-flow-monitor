@@ -59,6 +59,23 @@ def model_results(
     return run_saved_query(query_id, params)
 
 
+@st.cache_data(ttl=60, max_entries=128)
+def country_dependency(
+    port_code: str | None, hs2_code: str | None, start_month: str, end_month: str
+) -> list[dict]:
+    """Read the selected population's top origin country per HS2 from Q2."""
+    return run_saved_query(
+        "Q2",
+        {
+            "port_code": port_code,
+            "hs2_code": hs2_code,
+            "start_ym": int(start_month.replace("-", "")),
+            "end_ym": int(end_month.replace("-", "")),
+            "row_limit": 20,
+        },
+    )
+
+
 try:
     options = filter_options()
 except (mysql.connector.Error, ValueError):
@@ -155,6 +172,39 @@ else:
             "Missing weights remain blank; reported zeros remain zero."
         )
 
+st.subheader("Country dependency")
+st.caption(
+    "Q2 ranks each HS2 group's largest origin country by its share of observed import value "
+    "within the selected ports, months, and frozen countries. USD totals and percentages "
+    "cover this selected population, not all US imports."
+)
+try:
+    country_rows = country_dependency(port_code, hs2_code, start_month, end_month)
+except (mysql.connector.Error, ValueError):
+    st.error("Country dependency could not be read from local MySQL. Check the database and try again.")
+else:
+    if country_rows:
+        st.dataframe(
+            [{
+                "HS2": row["hs2_code"],
+                "commodity": row["hs2_description"],
+                "top_country": row["top_country_name"],
+                "country_code": row["top_country_code"],
+                "top_country_share": f"{row['top_country_share_pct']:.2f}%",
+                "top_country_value_usd": row["top_country_value_usd"],
+                "total_import_value_usd": row["total_import_value_usd"],
+                "observed_countries": row["observed_country_count"],
+                "top_country_ties": row["top_country_tie_count"],
+            } for row in country_rows],
+            hide_index=True,
+        )
+        st.caption(
+            "One leading country per HS2; ties choose the lowest country code and are counted. "
+            "Observed zeros remain in the country count. Groups with zero total value have no defined share."
+        )
+    else:
+        st.info("No positive-value HS2 groups match the selected port, commodity, and months.")
+
 st.subheader("Forecasts and anomalies")
 if not model_versions:
     st.info("No Phase 9 forecast results are loaded in this local database.")
@@ -216,26 +266,3 @@ else:
         )
     else:
         st.info("No forecasts match this model, date range, port, and HS2 selection.")
-
-st.subheader("Q2 query preview")
-st.caption("The selected port, HS2 group, and month range are bound to the saved country-dependency query.")
-try:
-    rows = run_saved_query(
-        "Q2",
-        {
-            "port_code": port_code,
-            "hs2_code": hs2_code,
-            "start_ym": int(start_month.replace("-", "")),
-            "end_ym": int(end_month.replace("-", "")),
-            "row_limit": 5,
-        },
-    )
-except (mysql.connector.Error, ValueError):
-    st.error("The selected query could not be read from local MySQL. Check the database and try again.")
-    st.stop()
-
-st.write(f"Q2 preview rows (maximum 5): {len(rows)}")
-if rows:
-    st.dataframe(rows, hide_index=True)
-else:
-    st.info("No Q2 rows match these filters.")

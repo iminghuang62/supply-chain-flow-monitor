@@ -31,8 +31,7 @@ model-version selectors. Start it from the project root:
 python -m streamlit run dashboard/app.py
 ```
 
-Changing the port, HS2 group, or date range runs a bounded Q2 preview with
-those parameters. "All" port or HS2 choices bind SQL NULL. The options come
+"All" port or HS2 choices bind SQL NULL. The options come
 from actual trade facts; the model-version list comes from stored forecasts.
 The filter-choice cache expires after 60 seconds; a later app rerun reads
 new choices from MySQL.
@@ -61,3 +60,14 @@ snapshot is not replaced by the current actual. Signed anomaly scores are
 unitless training-error measures, while predictions, actuals, residuals, and
 differences are USD. If the local database has no Phase 9 rows, the app shows
 an empty state rather than fabricated model results.
+
+Phase 12.5 replaces the five-row Q2 preview with a country-dependency table
+of up to 20 HS2 groups. It uses the selected port, HS2 and inclusive months,
+independently of model results. Each row shows the leading observed origin
+country, its import value and percentage of that HS2's USD total, the total
+USD value, observed-country count, and number of countries tied for first.
+The denominator covers the frozen selected countries in the selected ports and
+months, not all US imports. Observed zero-value countries remain counted;
+zero-total groups have undefined shares and are omitted by Q2. The table uses
+the approved saved SQL in `queries/02_country_dependency.sql`; Q5 port
+diversification remains an optional later view.
