@@ -24,6 +24,17 @@ print("Q2 rows returned:", len(rows))
 PY
 ```
 
-The Streamlit entry point, filters, and views belong to steps 12.2-12.6.
-Live trend and model views require Phase 8 monthly summaries and Phase 9
-forecast/anomaly results in the local MySQL copy.
+Phase 12.2 adds `app.py` with MySQL-backed port, HS2, observed-month, and
+model-version selectors. Start it from the project root:
+
+```bash
+python -m streamlit run dashboard/app.py
+```
+
+Changing the port, HS2 group, or date range runs a bounded Q2 preview with
+those parameters. "All" port or HS2 choices bind SQL NULL. The options come
+from actual trade facts; the model-version list comes from stored forecasts.
+The filter-choice cache expires after 60 seconds; a later app rerun reads
+new choices from MySQL.
+An empty model-version list is expected until Phase 9 results are present in
+the local MySQL copy. Trend and model views follow in steps 12.3-12.4.

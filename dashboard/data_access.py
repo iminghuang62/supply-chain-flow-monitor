@@ -47,3 +47,47 @@ def run_saved_query(query_id: str, params: Mapping[str, object]) -> list[dict]:
                 connection.rollback()
         finally:
             connection.close()
+
+
+def load_filter_options() -> dict[str, list[dict]]:
+    """Read available trade filters and stored model versions from MySQL."""
+    load_dotenv(ROOT / ".env", override=False)
+    connection = connect_project_database()
+    try:
+        connection.start_transaction(
+            isolation_level="REPEATABLE READ",
+            consistent_snapshot=True,
+            readonly=True,
+        )
+        queries = {
+            "ports": """
+                SELECT p.port_code, p.port_name FROM ports p
+                WHERE EXISTS (SELECT 1 FROM trade_flows f WHERE f.port_id = p.port_id)
+                ORDER BY p.port_code
+            """,
+            "hs2": """
+                SELECT h.hs2_code, h.hs2_description FROM commodities h
+                WHERE EXISTS (SELECT 1 FROM trade_flows f WHERE f.commodity_id = h.commodity_id)
+                ORDER BY h.hs2_code
+            """,
+            "months": """
+                SELECT t.report_year, t.report_month FROM time_periods t
+                WHERE EXISTS (SELECT 1 FROM trade_flows f WHERE f.period_id = t.period_id)
+                ORDER BY t.report_year, t.report_month
+            """,
+            "model_versions": """
+                SELECT DISTINCT model_version FROM flow_forecasts ORDER BY model_version
+            """,
+        }
+        with connection.cursor(dictionary=True) as cursor:
+            options = {}
+            for name, sql in queries.items():
+                cursor.execute(sql)
+                options[name] = cursor.fetchall()
+            return options
+    finally:
+        try:
+            if connection.in_transaction:
+                connection.rollback()
+        finally:
+            connection.close()
