@@ -4,4 +4,5 @@ idna==3.20
 mysql-connector-python==26.10.0
 python-dotenv==1.2.4
 requests==2.34.2
+streamlit==1.67.0
 urllib3==2.8.0
