@@ -37,4 +37,17 @@ from actual trade facts; the model-version list comes from stored forecasts.
 The filter-choice cache expires after 60 seconds; a later app rerun reads
 new choices from MySQL.
 An empty model-version list is expected until Phase 9 results are present in
-the local MySQL copy. Trend and model views follow in steps 12.3-12.4.
+the local MySQL copy.
+
+Phase 12.3 adds the Q1 monthly trend. Choose one port and HS2 group to see
+monthly general import value (USD), MoM and YoY changes, and separate vessel,
+air, and containerized vessel shipping weights (kg). The trend reads the
+`port_commodity_monthly` mart; if it is empty, run the Phase 8 mart refresh
+against your local database first. The app fetches up to 12 months before the
+display start so the first visible month can have a correct YoY comparison.
+MoM and YoY compare only exact calendar predecessors; missing or zero bases
+show N/A. A zero current value with a positive base gives -100%. Missing
+weights stay blank, distinct from reported zero, and the weight measures are
+never summed. Missing months are not displayed as zero-valued records.
+
+Model views follow in step 12.4.
