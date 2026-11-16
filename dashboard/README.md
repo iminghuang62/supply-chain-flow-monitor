@@ -50,4 +50,14 @@ show N/A. A zero current value with a positive base gives -100%. Missing
 weights stay blank, distinct from reported zero, and the weight measures are
 never summed. Missing months are not displayed as zero-valued records.
 
-Model views follow in step 12.4.
+Phase 12.4 adds two bounded, read-only model views. Select a model version to
+show Q6 flagged anomalies for one anomaly month and Q7 actual-versus-forecast
+differences for the inclusive start/end range. Port and HS2 remain optional;
+"All" binds SQL NULL. Each view returns at most 20 rows. The Q6 table keeps
+the historical scored actual snapshot separate from the current mart actual,
+and labels revisions. The Q7 table identifies whether its actual came from a
+scored snapshot or the live mart for an unscored forecast. A stored zero
+snapshot is not replaced by the current actual. Signed anomaly scores are
+unitless training-error measures, while predictions, actuals, residuals, and
+differences are USD. If the local database has no Phase 9 rows, the app shows
+an empty state rather than fabricated model results.

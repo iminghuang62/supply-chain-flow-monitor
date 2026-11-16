@@ -1,4 +1,4 @@
-"""MySQL-backed Streamlit filters and monthly trend view."""
+"""MySQL-backed Streamlit filters, monthly trends, and model results."""
 
 import mysql.connector
 import pandas as pd
@@ -30,6 +30,33 @@ def monthly_trend(port_code: str, hs2_code: str, start_month: str, end_month: st
             "end_ym": int(end_month.replace("-", "")),
         },
     )
+
+
+@st.cache_data(ttl=60, max_entries=128)
+def model_results(
+    query_id: str,
+    model_version: str,
+    port_code: str | None,
+    hs2_code: str | None,
+    start_month: str,
+    end_month: str,
+    anomaly_month: str,
+) -> list[dict]:
+    """Read a bounded, version-specific Q6 or Q7 result from saved SQL."""
+    params = {
+        "model_version": model_version,
+        "port_code": port_code,
+        "hs2_code": hs2_code,
+        "row_limit": 20,
+    }
+    if query_id == "Q6":
+        params["selected_ym"] = int(anomaly_month.replace("-", ""))
+    elif query_id == "Q7":
+        params["start_ym"] = int(start_month.replace("-", ""))
+        params["end_ym"] = int(end_month.replace("-", ""))
+    else:
+        raise ValueError(f"Unsupported model query: {query_id}")
+    return run_saved_query(query_id, params)
 
 
 try:
@@ -68,14 +95,17 @@ model_version = st.sidebar.selectbox(
     disabled=not model_versions,
 )
 
-if not model_versions:
-    st.info("Forecast and anomaly results have not been loaded in this local database yet.")
-else:
+if model_versions:
     st.caption(f"Selected model version: {model_version or 'none'}")
 
 if start_month > end_month:
     st.warning("Start month must be no later than end month.")
     st.stop()
+
+anomaly_months = [month for month in months if start_month <= month <= end_month]
+anomaly_month = st.sidebar.selectbox(
+    "Anomaly month", anomaly_months, index=len(anomaly_months) - 1, disabled=not model_versions
+)
 
 st.subheader("Monthly import trend")
 if port_code is None or hs2_code is None:
@@ -124,6 +154,68 @@ else:
             "N/A means the comparison month is missing or its import value is zero. "
             "Missing weights remain blank; reported zeros remain zero."
         )
+
+st.subheader("Forecasts and anomalies")
+if not model_versions:
+    st.info("No Phase 9 forecast results are loaded in this local database.")
+elif model_version is None:
+    st.info("Select a model version to view its forecasts and anomalies.")
+else:
+    try:
+        anomaly_rows = model_results(
+            "Q6", model_version, port_code, hs2_code, start_month, end_month, anomaly_month
+        )
+        difference_rows = model_results(
+            "Q7", model_version, port_code, hs2_code, start_month, end_month, anomaly_month
+        )
+    except (mysql.connector.Error, ValueError):
+        st.error("Model results could not be read from local MySQL. Check the database and try again.")
+        st.stop()
+
+    st.markdown(f"**Q6 ranked anomalies · {anomaly_month}**")
+    st.caption(
+        "Flagged rows only, ranked by absolute anomaly score. Scores are signed, unitless "
+        "training-error measures; predictions, actuals, and residuals are USD."
+    )
+    if anomaly_rows:
+        st.dataframe(
+            [{
+                "period": row["period"], "port": row["port_code"], "HS2": row["hs2_code"],
+                "model_version": row["model_version"], "direction": row["direction"],
+                "anomaly_score": row["anomaly_score"],
+                "predicted_usd": row["predicted_value"],
+                "scored_actual_snapshot_usd": row["actual_value_snapshot"],
+                "current_actual_usd": row["current_actual_usd"],
+                "actual_revised": bool(row["actual_revised"]),
+                "residual_usd": row["residual_usd"],
+            } for row in anomaly_rows],
+            hide_index=True,
+        )
+    else:
+        st.info("No flagged anomalies match this model, month, port, and HS2 selection.")
+
+    st.markdown(f"**Q7 largest actual-versus-forecast differences · {start_month} to {end_month}**")
+    st.caption(
+        "Ranked by absolute USD difference. A scored actual comes from the historical snapshot; "
+        "an unscored forecast uses the current monthly mart. The revision flag compares the two actuals."
+    )
+    if difference_rows:
+        st.dataframe(
+            [{
+                "period": row["period"], "port": row["port_code"], "HS2": row["hs2_code"],
+                "model_version": row["model_version"], "actual_source": row["actual_source"],
+                "actual_usd": row["actual_value_usd"],
+                "current_actual_usd": row["current_actual_usd"],
+                "actual_revised": bool(row["actual_revised"]),
+                "predicted_usd": row["predicted_value"],
+                "difference_usd": row["difference_usd"],
+                "prediction_lower_bound_usd": row["prediction_lower_bound"],
+                "prediction_upper_bound_usd": row["prediction_upper_bound"],
+            } for row in difference_rows],
+            hide_index=True,
+        )
+    else:
+        st.info("No forecasts match this model, date range, port, and HS2 selection.")
 
 st.subheader("Q2 query preview")
 st.caption("The selected port, HS2 group, and month range are bound to the saved country-dependency query.")
