@@ -1,13 +1,14 @@
 # Supply Chain Flow Monitor
 
-Project scaffold and validated monthly extractor for Census international
-trade flows within the frozen MVP scope, with a tested Phase 4 pilot MySQL
-loader. Full-dataset loading, analytics, and dashboard implementation remain
-future work.
+This project extracts the frozen Census trade scope, validates and loads it
+into MySQL, builds monthly summaries, and supports analysis through saved SQL
+and a Streamlit dashboard. Dashboard steps 12.1–12.5 are implemented; the
+two-teammate acceptance check in 12.6 remains pending.
 
 For a teammate setting up their own computer, follow
-[the detailed teammate setup guide](TEAMMATE_SETUP.md). The team is deferring
-Git/GitHub setup; local environment matching and smoke testing need no Git.
+[the detailed teammate setup guide](TEAMMATE_SETUP.md). GitHub shares the code;
+each teammate configures their own private `.env` and receives any ignored
+database or data artifacts separately.
 
 See [Census measures and units](DATA_DICTIONARY.md) for the data dictionary,
 separate shipping-weight definitions, and storage/aggregation rules.
@@ -19,8 +20,8 @@ separate shipping-weight definitions, and storage/aggregation rules.
 - [x] Add ignore rules and a blank environment template.
 - [x] Pin the sample script's direct dependency and record version information.
 - [x] Include a small, reviewed baseline data sample.
-- [ ] Create the shared GitHub repository and push the reviewed initial commit.
-- [ ] Invite both teammates and confirm that both have accepted and can push.
+- [x] Create the shared GitHub repository and push the reviewed code.
+- [x] Confirm both teammates have access and have pushed project work.
 - [x] Confirm MySQL Server 8.4.11 through the local smoke test.
 - [x] Run the smoke test: required imports and connection to `supplychain` passed.
 - [x] Set the MVP date range to January 2019 through December 2025, inclusive.
@@ -204,8 +205,8 @@ data/raw/           Unchanged source extracts; one small sample is tracked
 data/processed/     Cleaned datasets; one small sample is tracked
 database/           Schema and migrations; local files and dumps are ignored
 pipeline/           Frozen-scope monthly extraction, selection, and date helpers
-analytics/          Future metrics and analytical transformations
-dashboard/          Future dashboard application
+analytics/          Monthly analysis, forecasting, and anomaly scoring
+dashboard/          Streamlit dashboard and read-only SQL access
 queries/            Reusable SQL source files
 experiments/        Exploratory notebooks and scripts
 tests/              Offline pipeline tests and manual MySQL smoke test
@@ -214,7 +215,7 @@ census_sample_test.py  Bounded live sample using the production extractor
 .env.example        Blank template; real .env files are ignored
 .python-version     Python baseline
 requirements.txt    Shared package-version snapshot, including smoke-test packages
-TEAMMATE_SETUP.md    Detailed local onboarding without Git
+TEAMMATE_SETUP.md    Detailed local onboarding and private credentials
 DATA_DICTIONARY.md   Census measures, units, collection status, and aggregation rules
 ```
 
@@ -443,13 +444,15 @@ license purchase. Census provides its [international trade API as a free service
 and [free API keys](https://www.census.gov/library/video/2026/adrm/requesting-a-census-data-api-key.html).
 [Python](https://www.python.org/about/) and
 [MySQL Community Edition](https://www.mysql.com/products/community/) are free
-and open source. All seven packages pinned in `requirements.txt` also have
-open-source licenses, verified from the installed distributions.
+and open source. Python dependencies are pinned in `requirements.txt`; the
+resource inventory records the earlier seven-package license check and needs
+updating for packages added during analytics and dashboard work.
 
-See [the resource and license inventory](reports/public_free_resources.md)
-for exact versions, licenses, and sources. GitHub is optional and offers a free
-plan; it is not an open-source runtime dependency. Future dashboard/modeling
-packages and new data sources must receive the same check when selected.
+See [the baseline resource and license inventory](reports/public_free_resources.md)
+for the original package checks. GitHub is optional for local execution and offers a free
+plan; it is not an open-source runtime dependency. Check the license and cost
+of each additional package or data source before making a blanket claim about
+the complete current environment.
 
 ## Python environment and versions
 
@@ -461,11 +464,13 @@ packages and new data sources must receive the same check when selected.
 | requests | 2.34.2 | Installed and import-verified in `.venv`; pinned in `requirements.txt` |
 | mysql-connector-python | 26.10.0 | Installed in `.venv`; imported as `mysql.connector` |
 | python-dotenv | 1.2.4 | Installed in `.venv`; imported as `dotenv` |
+| pandas | 3.1.1 | Installed in `.venv`; pinned for the dashboard |
+| Streamlit | 1.67.0 | Installed in `.venv`; pinned for the dashboard |
 
 MySQL Server must be installed and running separately from the Python packages.
 The Census script uses `requests`; the smoke test also needs the MySQL driver
-and dotenv loader. The current `requirements.txt` records all seven installed
-packages, including the smoke-test dependencies and transitive packages.
+and dotenv loader. The current `requirements.txt` pins nine packages, including
+the dashboard's pandas and Streamlit dependencies.
 
 On October 25, 2026, the user reported a passing smoke test against MySQL 8.4.11
 and the `supplychain` database. Package versions above were read from the local
