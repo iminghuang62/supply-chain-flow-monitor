@@ -1,8 +1,9 @@
 # Phase 12.6 Dashboard Acceptance Checklist
 
-**Status: Pending.** The local Q1 and Q2 prechecks below passed. The matching
-Phase 9 database dump, live Q6/Q7 comparison, failure checks, and both
-teammates' clean-setup sign-off are still needed. Do not mark 12.6 Done yet.
+**Status: Pending.** The local Q1/Q2 comparisons and isolated dashboard
+edge-case checks below passed. The matching Phase 9 database dump, live Q6/Q7
+comparison, and both teammates' clean-setup sign-off are still needed. Do not
+mark 12.6 Done yet.
 
 ## Verified local prechecks
 
@@ -17,10 +18,32 @@ the saved read-only SQL called with the same filters:
 | Streamlit execution | No app exceptions for this selection. | Local precheck passed |
 
 These are checks of this local database snapshot, not fixed values every
-teammate's database must reproduce. The six focused dashboard tests also pass
-for calendar gaps, zero bases, distinct missing weights, model-version filters,
-historical zero snapshots, country filters, and empty views. They do not replace
-live model-data or second-computer acceptance.
+teammate's database must reproduce.
+
+## Local edge-case checks with isolated Streamlit fixtures
+
+On 2026-11-16, the following command passed **nine tests**. The new acceptance
+tests use mocked query results and errors; they make no database writes.
+
+```bash
+.venv/bin/python -m unittest \
+  tests.test_dashboard_acceptance_local \
+  tests.test_dashboard_country_view \
+  tests.test_dashboard_model_views \
+  tests.test_dashboard_trends -v
+```
+
+| Case | Observed dashboard behavior | Status |
+| --- | --- | --- |
+| Sparse month and calendar comparisons | A series with January and March 2025 but no February displayed only the observed rows. Its USD chart retained February as a **NULL gap**, not zero. March MoM was N/A; March YoY used the exact March 2024 base and showed +100.00%. | Local fixture passed |
+| Missing versus reported zero | January's missing vessel weight remained blank while reported air weight was 0 kg; March's vessel weight was 0 kg while missing air weight stayed blank. A reported zero import value stayed zero. | Local fixture passed |
+| Unit labels | The import chart's y-axis was **USD** and the separate weight chart's y-axis was **kg**. The caption said containerized vessel overlaps vessel. | Local fixture passed |
+| Empty results | No monthly summary, no positive-value Q2 group, and no Phase 9 model rows each produced a specific explanation, with no app exception. | Local fixture passed |
+| Database errors | Simulated connection and Q2 read failures produced clear generic errors. A private-value marker in the simulated exception was not displayed. The live MySQL server was not stopped. | Local fixture passed |
+
+The existing tests also cover zero comparison bases, model-version filtering,
+historical zero actual snapshots, and country filters. These local fixtures do
+not replace live model-data or second-computer acceptance.
 
 ## Safe Phase 9 dump restore plan — prepared, not executed
 
