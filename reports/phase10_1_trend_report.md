@@ -17,7 +17,7 @@ Compared **25,200 monthly groups** from both sources in one consistent read-only
 
 Frozen-scope gaps: 0. Observed zero-import groups: 6. Selected port `2704`, HS2 `84`, 2019-01 through 2025-12: 84 observed monthly rows; missing months: [].
 
-[All fact results](generated/phase10_1/all_facts.csv), [all mart results](generated/phase10_1/all_mart.csv), [selected trend](generated/phase10_1/selected_trend.csv), and [parameters, SQL hashes and checked samples](phase10_1_trend_results.json).
+[Committed parameters, SQL hashes and checked samples](phase10_1_trend_results.json) are available in the repository. Complete CSVs are local outputs, intentionally excluded from Git: `reports/generated/phase10/step_1/all_facts.csv`, `reports/generated/phase10/step_1/all_mart.csv`, and `reports/generated/phase10/step_1/selected_trend.csv`. Use the commands below with the restored validated database to regenerate them; a Git clone alone does not contain these CSVs.
 
 Disposable MySQL fixture checks passed: missing months stay absent, reported zero remains observed, all-NULL weights remain NULL, and filtering/order agree between sources.
 

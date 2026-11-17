@@ -7,3 +7,5 @@
 /queries/*.sql text eol=lf
 /queries/validation/*.sql text eol=lf
 /experiments/*.py text eol=lf
+# Original evidence bytes must survive Windows checkouts unchanged.
+/reports/phase11_evidence/** -text whitespace=cr-at-eol

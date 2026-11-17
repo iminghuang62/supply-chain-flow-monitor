@@ -1,0 +1,8 @@
+-> Group aggregate: sum(trade_flows.general_import_value_usd), sum(trade_flows.vessel_shipping_weight_kg), sum(trade_flows.air_shipping_weight_kg), sum(trade_flows.containerized_vessel_shipping_weight_kg), count(distinct trade_flows.country_id), count(trade_flows.vessel_shipping_weight_kg), count(trade_flows.air_shipping_weight_kg), count(trade_flows.containerized_vessel_shipping_weight_kg)  (actual time=47.3..47.9 rows=84 loops=1)
+    -> Sort: t.report_year, t.report_month  (actual time=46.7..46.8 rows=1260 loops=1)
+        -> Stream results  (cost=3832 rows=5043) (actual time=7.39..45.9 rows=1260 loops=1)
+            -> Nested loop inner join  (cost=3832 rows=5043) (actual time=7.38..44.7 rows=1260 loops=1)
+                -> Filter: (f.port_id = '1')  (cost=2067 rows=5043) (actual time=7.36..43.8 rows=1260 loops=1)
+                    -> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=7.36..42.7 rows=18875 loops=1)
+                -> Filter: (((t.report_year * 100) + t.report_month) between 201901 and 202512)  (cost=0.25 rows=1) (actual time=458e-6..565e-6 rows=1 loops=1260)
+                    -> Single-row index lookup on t using PRIMARY (period_id = f.period_id)  (cost=0.25 rows=1) (actual time=232e-6..269e-6 rows=1 loops=1260)

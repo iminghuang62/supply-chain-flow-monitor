@@ -38,9 +38,9 @@ The first month of each series has no in-scope MoM base; the first 12 months hav
 
 ## Recorded outputs
 
-- [Detailed growth rows](generated/phase9_2/monthly_growth.csv): current/base dates, summary IDs, USD values and deltas, MoM/YoY percentages and statuses.
-- [Per-series summaries](generated/phase9_2/series_growth_summary.csv): coverage, defined-rate counts, median growth and unavailable-comparison counts. These medians describe each series, not aggregate trade growth.
-- [Input snapshot](generated/phase9_2/mart_snapshot.csv) and [run metadata](phase9_2_growth_results.json).
+- [Detailed growth rows](generated/phase9/step_2/monthly_growth.csv): current/base dates, summary IDs, USD values and deltas, MoM/YoY percentages and statuses.
+- [Per-series summaries](generated/phase9/step_2/series_growth_summary.csv): coverage, defined-rate counts, median growth and unavailable-comparison counts. These medians describe each series, not aggregate trade growth.
+- [Input snapshot](generated/phase9/step_2/mart_snapshot.csv) and [run metadata](phase9_2_growth_results.json).
 
 Scope hash: `5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7`. Input CSV SHA-256: `caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c`.
 
@@ -55,4 +55,4 @@ py -m analytics.monthly_growth
 py -m unittest discover -s tests -p test_monthly_growth.py -v
 ```
 
-No database rows were modified. Country concentration (9.3), model eligibility, forecasting and anomaly scoring remain subsequent steps. Keep `reports/generated/phase9_2/` with the report when sharing the detailed results.
+No database rows were modified. Country concentration (9.3), model eligibility, forecasting and anomaly scoring remain subsequent steps. Keep `reports/generated/phase9/step_2/` with the report when sharing the detailed results.

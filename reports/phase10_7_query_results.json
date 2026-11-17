@@ -31,7 +31,7 @@
         "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
       },
       "rows": 20,
-      "path": "reports/generated/phase10_7/checked_output.csv",
+      "path": "reports/generated/phase10/step_7/checked_output.csv",
       "sha256": "a90ee569fefe43064f3b4cf8af97df29c67aa5c7352c31b63ee59c094201f98c",
       "checked_example": [
         {

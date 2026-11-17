@@ -18,7 +18,7 @@ from pipeline.extract_mvp import atomic_write, json_bytes
 from pipeline.scope import ROOT, load_frozen_scope
 
 
-OUTPUT = Path("reports/generated/phase9_2")
+OUTPUT = Path("reports/generated/phase9/step_2")
 PERCENT_QUANTUM = Decimal("0.000000000001")
 
 
@@ -166,21 +166,21 @@ def run():
              "in-scope YoY base. These boundary comparisons are unavailable by design, not gaps in the mart. "
              "Very large growth percentages can arise from small positive bases and are not, by themselves, anomalies.", "",
              "## Recorded outputs", "",
-             "- [Detailed growth rows](generated/phase9_2/monthly_growth.csv): current/base dates, summary IDs, USD values and deltas, MoM/YoY percentages and statuses.",
-             "- [Per-series summaries](generated/phase9_2/series_growth_summary.csv): coverage, defined-rate counts, median growth and unavailable-comparison counts. These medians describe each series, not aggregate trade growth.",
-             "- [Input snapshot](generated/phase9_2/mart_snapshot.csv) and [run metadata](phase9_2_growth_results.json).", "",
+             "- [Detailed growth rows](generated/phase9/step_2/monthly_growth.csv): current/base dates, summary IDs, USD values and deltas, MoM/YoY percentages and statuses.",
+             "- [Per-series summaries](generated/phase9/step_2/series_growth_summary.csv): coverage, defined-rate counts, median growth and unavailable-comparison counts. These medians describe each series, not aggregate trade growth.",
+             "- [Input snapshot](generated/phase9/step_2/mart_snapshot.csv) and [run metadata](phase9_2_growth_results.json).", "",
              f"Scope hash: `{scope.sha256}`. Input CSV SHA-256: `{metadata['input_csv_sha256']}`.", "",
              (f"Input snapshot matches the recorded Phase 9.1 input: **{metadata['input_matches_phase9_1']}**."
               if "input_matches_phase9_1" in metadata else "No Phase 9.1 metadata was available for comparison."), "",
              "## Reproduce", "", "From the project directory in PowerShell:", "", "```powershell",
              "py -m analytics.monthly_growth", "py -m unittest discover -s tests -p test_monthly_growth.py -v", "```", "",
              "No database rows were modified. Country concentration (9.3), model eligibility, forecasting "
-             "and anomaly scoring remain subsequent steps. Keep `reports/generated/phase9_2/` with the report "
+             "and anomaly scoring remain subsequent steps. Keep `reports/generated/phase9/step_2/` with the report "
              "when sharing the detailed results.", ""]
     atomic_write(ROOT / "reports/phase9_2_growth_report.md", "\n".join(lines).encode("utf-8"))
     print(f"Phase 9.2 complete: {len(rows):,} calendar rows; "
           f"{counts['mom'].get('ok', 0):,} defined MoM rates, {counts['yoy'].get('ok', 0):,} defined YoY rates.")
-    print("Results: reports/phase9_2_growth_report.md and reports/generated/phase9_2/monthly_growth.csv")
+    print("Results: reports/phase9_2_growth_report.md and reports/generated/phase9/step_2/monthly_growth.csv")
     return metadata
 
 

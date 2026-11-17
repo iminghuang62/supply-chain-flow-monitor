@@ -19,7 +19,7 @@ from pipeline.scope import ROOT, load_frozen_scope
 
 
 POLICY = Path("config/phase9_evaluation_policy_v1.json")
-OUTPUT = Path("reports/generated/phase9_4")
+OUTPUT = Path("reports/generated/phase9/step_4")
 
 
 def validate_policy(scope, policy):
@@ -189,22 +189,22 @@ def run():
              "thresholds. This step defines the split for eligibility; the full prediction/input lineage "
              "audit remains step 9.6.", "",
              "## Outputs and reproduction", "",
-             "- [Series eligibility table](generated/phase9_4/series_eligibility.csv): training coverage, "
+             "- [Series eligibility table](generated/phase9/step_4/series_eligibility.csv): training coverage, "
              "consecutive history, recency, seasonal anchors, selected method, reason and holdout coverage.",
-             "- [Input snapshot](generated/phase9_4/mart_snapshot.csv) and "
+             "- [Input snapshot](generated/phase9/step_4/mart_snapshot.csv) and "
              "[run metadata](phase9_4_eligibility_results.json), including the policy, scope and input hashes.", "",
              "From the project directory in PowerShell:", "", "```powershell",
              "py -m analytics.series_eligibility",
              "py -m unittest discover -s tests -p test_series_eligibility.py -v", "```", "",
              f"Policy SHA-256: `{metadata['policy_sha256']}`. "
              f"Input snapshot SHA-256: `{metadata['input_csv_sha256']}`. "
-             "No database rows changed. Package `reports/generated/phase9_4/` with this report when sharing results. "
+             "No database rows changed. Package `reports/generated/phase9/step_4/` with this report when sharing results. "
              "The next task is 9.5: formal baseline and uncertainty specification.", ""]
     atomic_write(ROOT / "reports/phase9_4_eligibility_report.md", "\n".join(lines).encode("utf-8"))
     print(f"Phase 9.4 complete: {len(rows)} series; {methods.get('seasonal_naive_12', 0)} primary, "
           f"{methods.get('last_observed_naive', 0)} fallback, {methods.get('abstain', 0)} abstain; "
           f"{evaluation.get('eligible', 0)} evaluation eligible.")
-    print("Results: reports/phase9_4_eligibility_report.md and reports/generated/phase9_4/series_eligibility.csv")
+    print("Results: reports/phase9_4_eligibility_report.md and reports/generated/phase9/step_4/series_eligibility.csv")
     return metadata
 
 

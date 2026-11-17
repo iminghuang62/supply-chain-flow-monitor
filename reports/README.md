@@ -1,5 +1,28 @@
 # Reports
 
+## Generated output folders
+
+Generated outputs are grouped by phase, then by step:
+
+```text
+reports/generated/
+  phase9/
+    step_1/ ... step_4/   # EDA, growth, concentration, eligibility
+    runs/                # Versioned forecasting and scoring evidence
+  phase10/
+    step_1/ ... step_7/   # Saved query CSV outputs
+  phase11/
+    snapshots/           # Frozen experiment inputs
+    runs/                # Experiment plans and timings
+```
+
+The former `phase9_1`–`phase9_4` and `phase10_1`–`phase10_7` output
+folders have moved into their phase directories as `step_N`. Current reports,
+result-file paths and output commands use this layout. Report filenames stay
+unchanged. Archived source copies and historical receipts inside `runs/` retain
+their original bytes and may mention the former layout. This folder migration
+does not rerun experiments or update historical source checksums.
+
 Start with the completed phase reports:
 
 - [Phase 4 pilot report](phase4_pilot_report.md): pilot results, load checks and the decision to proceed.

@@ -215,6 +215,23 @@ def shared_changes_check():
     if fragment(3)!=fragment(4): raise ValueError('Q4 has drifted from the shared Q3 calendar-change logic.')
 
 
+def regeneration_command(number,parameters):
+    """PowerShell command reproducing recorded filters without ignored metadata."""
+    def quote(value):return "'"+str(value).replace("'","''")+"'"
+    p=parameters
+    command=f'py -m queries.workload --step {number}'
+    for key,flag in [('port_code','--port-code'),('hs2_code','--hs2-code')]:
+        if p.get(key) is not None:command+=' '+flag+' '+quote(p[key])
+    for key,flag in [('start_ym','--start-month'),('end_ym','--end-month')]:
+        value=p[key];command+=f' {flag} {value//100:04d}-{value%100:02d}'
+    command+=f" --row-limit {p['row_limit']}"
+    if number==4:command+=f" --minimum-streak {p['minimum_streak']}"
+    if number==6:
+        value=p['selected_ym'];command+=f' --month {value//100:04d}-{value%100:02d}'
+    if number in (6,7):command+=' --model-version '+quote(p['model_version'])
+    return command
+
+
 def run_step(number,params,data=None,c=None):
     from dotenv import load_dotenv
     scope=load_frozen_scope()
@@ -249,7 +266,7 @@ def run_step(number,params,data=None,c=None):
                 first=next(((a,b) for a,b in zip(actual,expected) if a!=b),None)
                 raise ValueError(f'Q{number} differs from independent reference: {first}; lengths {len(actual)}/{len(expected)}')
             suffix='_'+variant['diversification_dimension'] if number==5 else ''
-            path=ROOT/f'reports/generated/phase10_{number}/checked_output{suffix}.csv'
+            path=ROOT/f'reports/generated/phase10/step_{number}/checked_output{suffix}.csv'
             if actual: content=csv_bytes(actual)
             else:
                 import csv,io
@@ -261,7 +278,7 @@ def run_step(number,params,data=None,c=None):
             full=dict(params,row_limit=100000)
             facts=execute_query(c,'3facts',full); mart=execute_query(c,3,full)
             if facts!=mart or mart!=oracle(3,full,data): raise ValueError('Q3 full fact-versus-mart comparison failed.')
-            atomic_write(ROOT/'reports/generated/phase10_3/all_declines.csv',csv_bytes(mart) if mart else b'period\r\n')
+            atomic_write(ROOT/'reports/generated/phase10/step_3/all_declines.csv',csv_bytes(mart) if mart else b'period\r\n')
             source_comparison={'compared_declines':len(mart),'mismatches':0,'preferred_source':'validated mart',
                                'fact_sql_sha256':digest((ROOT/'queries'/SQL['3facts']).read_bytes())}
     finally:
@@ -277,10 +294,15 @@ def run_step(number,params,data=None,c=None):
     report += [f"**{key.replace('_',' ').title()}:** {value}\n" for key,value in NOTES[number].items()]
     report += [f"SQL: [Q{number}](../queries/{SQL[number]}). The query and its result ordering matched independent Python calculations on the same consistent read-only database snapshot.",'']
     for output in outputs:
-        report += [f"Parameters: `{json.dumps(output['parameters'])}`.",f"Checked rows: {output['rows']}. [Output CSV]({output['path'].removeprefix('reports/')}).",'']
+        report += [f"Parameters: `{json.dumps(output['parameters'])}`.",
+                   f"Checked rows: {output['rows']}. [Committed checked examples and parameters](phase10_{number}_query_results.json). "
+                   f"Full CSV (local, Git-ignored): `{output['path']}`. "
+                   f"Regenerate with `{regeneration_command(number,output['parameters'])}` using the restored validated database. "
+                   "This records the exact filters/model version; see `queries/README.md` for prerequisites. "
+                   "The command regenerates output from your database, not a download of the historical CSV.",'']
     if source_comparison: report += [f"All {source_comparison['compared_declines']:,} ranked and unranked decline rows match between historical fact aggregation and the validated mart. The mart is the preferred application source; retain the [fact draft](../queries/validation/03_yoy_declines_facts.sql) for reconciliation.",'']
     report += ['The separately recorded disposable-MySQL tests cover missing months, zero denominators, exact calendar joins, decline runs, version filtering and historical actual snapshots. Missing rows are never manufactured as reported zeros. This correctness check makes no unmeasured performance claim. Query notes fulfill 10.8 for this query; the final workload is selected only after all candidates are ready.','',
-               f'Reproduce in PowerShell: `py -m queries.workload --step {number}`. No database rows are modified.','']
+               'Regenerate in PowerShell using the recorded-parameter commands above. No database rows are modified.','']
     atomic_write(ROOT/f'reports/phase10_{number}_query_report.md','\n'.join(report).encode())
     print(f"Phase 10.{number} PASS: Q{number} saved; {', '.join(str(o['rows']) for o in outputs)} checked output rows; independent reference matches.",flush=True)
     return result

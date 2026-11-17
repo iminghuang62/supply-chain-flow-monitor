@@ -6,6 +6,31 @@ notebook. Move reusable logic into `pipeline/` or `analytics/`.
 
 ## Phase 11 physical-design experiments
 
+### Verify evidence received from GitHub
+
+`reports/generated/phase11/` is ignored by Git. A clone includes only the
+[representative evidence](../reports/phase11_evidence/README.md).
+
+```powershell
+py experiments/verify_phase11_delivery.py --representative
+```
+
+This standard-library-only check needs no MySQL server, `.env` or database
+package. It verifies the included subset, not the complete original run.
+
+To verify the complete run, obtain the whole `reports/generated/phase11/`
+folder privately, preserving both run directories and snapshots. Place it at
+the same path in the checkout, install project dependencies, and run:
+
+```powershell
+py -m experiments.verify_physical_design
+```
+
+Do not run `freeze` to verify the original run: it creates a new snapshot.
+The evidence README explains verification and original-snapshot re-execution.
+
+### Produce a new experiment
+
 Run from the project directory in PowerShell:
 
 ```powershell
@@ -28,6 +53,14 @@ checksums.
 measuring. It never applies experimental indexes to the source database. All
 original index definitions remain protected. The server is stopped on exit;
 its local datadir is retained for inspection.
+
+The lab also receives a unique explicit `--socket` for initialization/startup,
+not just a unique TCP port. macOS/Linux use a short private `/tmp` directory
+to avoid both the system MySQL socket and Unix socket path-length limits. The
+socket directory is cleaned up only after the temporary server stops. Windows
+uses a unique pipe name without enabling named-pipe listening. Clients continue
+to connect explicitly over loopback TCP. `tests/run_mart_checks.py` uses the
+same socket-isolation helper.
 
 Each case has two explicit warmups, plus untimed correctness/plan/counter
 probes, and seven execute-and-fetch timings. DDL, statistics refresh, result

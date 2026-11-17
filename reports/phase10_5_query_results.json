@@ -31,7 +31,7 @@
         "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
       },
       "rows": 15,
-      "path": "reports/generated/phase10_5/checked_output_country.csv",
+      "path": "reports/generated/phase10/step_5/checked_output_country.csv",
       "sha256": "ee5a087c502266ea6a8d49db2c3dda634a78a9c90d3d1904263439b2ffcba4c0",
       "checked_example": [
         {
@@ -82,7 +82,7 @@
         "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
       },
       "rows": 15,
-      "path": "reports/generated/phase10_5/checked_output_commodity.csv",
+      "path": "reports/generated/phase10/step_5/checked_output_commodity.csv",
       "sha256": "b0c804b72cdc6165c7c6bfa8186b55da83ad7724ae2ea989f04d1079eed5e379",
       "checked_example": [
         {

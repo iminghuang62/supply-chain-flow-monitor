@@ -23,10 +23,10 @@
     "mart_snapshot.csv": "7ce94e4f31eede743f8293d409045eeb100ec97ffd8e268607703d879fd36a18"
   },
   "artifacts": [
-    "reports/generated/phase9_3/country_fact_snapshot.csv",
-    "reports/generated/phase9_3/mart_snapshot.csv",
-    "reports/generated/phase9_3/country_concentration.csv",
-    "reports/generated/phase9_3/country_shares.csv",
-    "reports/generated/phase9_3/series_concentration_summary.csv"
+    "reports/generated/phase9/step_3/country_fact_snapshot.csv",
+    "reports/generated/phase9/step_3/mart_snapshot.csv",
+    "reports/generated/phase9/step_3/country_concentration.csv",
+    "reports/generated/phase9/step_3/country_shares.csv",
+    "reports/generated/phase9/step_3/series_concentration_summary.csv"
   ]
 }
