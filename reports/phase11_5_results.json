@@ -1,0 +1,4198 @@
+{
+  "phase": "11.5",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T08:01:35.719630+00:00",
+  "experiment_directory": "reports/generated/phase11/runs/20261115T075455822399Z",
+  "designs": [
+    {
+      "stage": 5,
+      "design": "baseline",
+      "added_indexes": [],
+      "build_seconds": {},
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "all_full": {
+          "returned_rows": 20,
+          "result_sha256": "718b38937a289d74df4f7144a1ced8d2d96e1eaba0c3c1139cfb34e57d0130e9",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_all_full.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 703291,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=2772..2772 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=2771..2771 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=2771..2771 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=2770..2771 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2770..2770 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=2770..2770 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=2770..2770 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=2769..2770 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=2769..2770 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2769..2769 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2768..2769 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2768..2768 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2768..2768 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2768..2768 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2767..2768 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2767..2767 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2766..2767 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2766..2766 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=2766..2766 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=2766..2766 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=2766..2766 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=2766..2766 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=55.1..1978 rows=325287 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=54.9..221 rows=378000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0251..0.168 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.094..0.491 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0041..0.0234 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.051..0.0656 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0058..0.0099 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0247..0.0306 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00444..0.00448 rows=0.861 loops=378000)"
+          ],
+          "samples_seconds": [
+            2.8881272999569774,
+            2.5233623000094667,
+            2.4019954999675974,
+            2.488951899984386,
+            2.384859099984169,
+            2.555037399986759,
+            2.576195200032089
+          ],
+          "median_seconds": 2.5233623000094667,
+          "min_seconds": 2.384859099984169,
+          "max_seconds": 2.8881272999569774
+        },
+        "all_year": {
+          "returned_rows": 20,
+          "result_sha256": "7736d8f8695ad7b3cc4aa54acb5efc268c510db06a1ec814dd3ce650df973484",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_all_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 100623,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=450..450 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=450..450 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=450..450 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=449..450 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=449..449 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=449..449 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=449..449 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=448..449 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=448..448 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=448..448 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=447..448 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=447..447 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=446..447 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=446..446 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=446..446 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=446..446 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=445..446 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=445..445 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=445..445 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=445..445 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=445..445 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=445..445 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=44.3..336 rows=46619 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=44.3..104 rows=54000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0253..0.0521 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0757..0.35 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0037..0.0201 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0332..0.048 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0052..0.0094 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0158..0.0193 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00412..0.00414 rows=0.863 loops=54000)"
+          ],
+          "samples_seconds": [
+            0.5384019000339322,
+            0.4483622999978252,
+            0.4897839999757707,
+            0.5869448000448756,
+            0.4887702000560239,
+            0.45454479998443276,
+            0.43478779995348305
+          ],
+          "median_seconds": 0.4887702000560239,
+          "min_seconds": 0.43478779995348305,
+          "max_seconds": 0.5869448000448756
+        },
+        "all_month": {
+          "returned_rows": 20,
+          "result_sha256": "3aa9278680b085d740c586447051eb2cf4f612bf076c6136af7035e2e5618021",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_all_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 8273,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=119..119 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=119..119 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=119..119 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=118..119 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=118..118 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=118..118 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=118..118 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=118..118 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=118..118 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=117..117 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=117..117 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=117..117 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=116..116 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=116..116 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=115..116 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=115..115 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=114..115 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=114..114 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=114..114 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=114..114 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=114..114 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=114..114 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=46.4..108 rows=3769 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=46.4..91.9 rows=4500 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.025..0.0367 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0911..0.362 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0218..0.0367 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0322..0.0459 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0048..0.0086 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0153..0.018 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00338..0.0034 rows=0.838 loops=4500)"
+          ],
+          "samples_seconds": [
+            0.14493220002623275,
+            0.13352909998502582,
+            0.15963720000581816,
+            0.1426052000024356,
+            0.21534100000280887,
+            0.13393850001739338,
+            0.1351645999820903
+          ],
+          "median_seconds": 0.1426052000024356,
+          "min_seconds": 0.13352909998502582,
+          "max_seconds": 0.21534100000280887
+        },
+        "point_month": {
+          "returned_rows": 20,
+          "result_sha256": "aa845c8fe360d7f55bbb4853610afaeb27ed9db71ef66dc4e2146fce0c1b9f91",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_point_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 579,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 4795,
+            "Sort_rows": 845,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=5.83..5.84 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=5.76..5.79 rows=275 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=5.76..5.76 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=4.89..5.6 rows=275 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=4.85..4.91 rows=275 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=4.76..4.8 rows=275 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=4.76..4.76 rows=275 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=4.42..4.61 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=4.41..4.47 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=4.25..4.29 rows=275 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=3.5..4.16 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=3.46..3.5 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2.79..3.39 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2.77..2.8 rows=275 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2.2..2.73 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2.17..2.21 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=1.63..2.14 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=1.6..1.64 rows=275 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=1.5..1.53 rows=275 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=1.5..1.5 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (actual time=1.39..1.42 rows=275 loops=1)",
+            "-> Aggregate using temporary table  (actual time=1.39..1.39 rows=275 loops=1)",
+            "-> Nested loop inner join  (cost=11373 rows=25200) (actual time=0.12..1.1 rows=275 loops=1)",
+            "-> Inner hash join (no condition)  (cost=2553 rows=25200) (actual time=0.108..0.162 rows=300 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.0306 rows=84) (actual time=0.0081..0.0169 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=32 rows=300) (actual time=0.0189..0.0446 rows=300 loops=1)",
+            "-> Table scan on h  (cost=0.151 rows=20) (actual time=0.0022..0.0101 rows=20 loops=1)",
+            "-> Table scan on c  (cost=1.75 rows=15) (actual time=0.0057..0.0105 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = '1', country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00296..0.00298 rows=0.917 loops=300)"
+          ],
+          "samples_seconds": [
+            0.007398099987767637,
+            0.008330299984663725,
+            0.01318770000943914,
+            0.007212499971501529,
+            0.008052900026086718,
+            0.010689199960324913,
+            0.011112800042610615
+          ],
+          "median_seconds": 0.008330299984663725,
+          "min_seconds": 0.007212499971501529,
+          "max_seconds": 0.01318770000943914
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "design": "period_first",
+      "added_indexes": [
+        "fact_period"
+      ],
+      "build_seconds": {
+        "fact_period": 0.4809691000264138
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "p11_fact_period",
+          "unique": false,
+          "columns": [
+            "period_id",
+            "port_id",
+            "country_id",
+            "commodity_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "p11_fact_period",
+          "pages": 739,
+          "bytes": 12107776
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "all_full": {
+          "returned_rows": 20,
+          "result_sha256": "718b38937a289d74df4f7144a1ced8d2d96e1eaba0c3c1139cfb34e57d0130e9",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_period_first_all_full.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 703291,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=2635..2635 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=2635..2635 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=2635..2635 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=2634..2635 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2634..2634 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=2634..2634 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=2634..2634 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=2634..2634 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=2634..2634 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2633..2633 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2632..2633 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2632..2632 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2631..2632 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2631..2631 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2631..2631 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2630..2631 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2630..2630 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2630..2630 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=2629..2629 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=2629..2629 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=2629..2629 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=2629..2629 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=48.9..1892 rows=325287 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=48.9..187 rows=378000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0251..0.152 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0773..0.355 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0039..0.0197 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0342..0.0492 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0054..0.0097 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0172..0.0202 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.0043..0.00434 rows=0.861 loops=378000)"
+          ],
+          "samples_seconds": [
+            2.6216368999448605,
+            2.641931999998633,
+            2.4750487999990582,
+            2.5120513000292704,
+            2.2675509999971837,
+            2.519376399985049,
+            2.5402659999672323
+          ],
+          "median_seconds": 2.519376399985049,
+          "min_seconds": 2.2675509999971837,
+          "max_seconds": 2.641931999998633
+        },
+        "all_year": {
+          "returned_rows": 20,
+          "result_sha256": "7736d8f8695ad7b3cc4aa54acb5efc268c510db06a1ec814dd3ce650df973484",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_period_first_all_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 100623,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=428..428 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=428..428 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=428..428 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=427..428 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=427..427 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=426..426 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=426..426 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=426..426 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=426..426 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=426..426 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=425..426 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=425..425 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=424..425 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=424..424 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=423..424 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=423..423 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=423..423 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=423..423 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=422..423 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=422..422 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=422..422 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=422..422 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=57..335 rows=46619 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=57..124 rows=54000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0245..0.0514 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0774..0.359 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0038..0.0192 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0351..0.0503 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0053..0.0099 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0165..0.0198 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00374..0.00376 rows=0.863 loops=54000)"
+          ],
+          "samples_seconds": [
+            0.48799809999763966,
+            0.5438208000268787,
+            0.509131700033322,
+            0.4985372999799438,
+            0.5636209999793209,
+            0.6198544999933802,
+            0.46208270004717633
+          ],
+          "median_seconds": 0.509131700033322,
+          "min_seconds": 0.46208270004717633,
+          "max_seconds": 0.6198544999933802
+        },
+        "all_month": {
+          "returned_rows": 20,
+          "result_sha256": "3aa9278680b085d740c586447051eb2cf4f612bf076c6136af7035e2e5618021",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_period_first_all_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 8273,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=244..244 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=244..244 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=244..244 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=242..243 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=242..242 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=242..242 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=242..242 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=241..242 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=241..241 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=241..241 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=239..241 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=239..239 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=238..239 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=238..238 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=237..238 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=237..237 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=235..236 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=235..235 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=235..235 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=235..235 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=234..235 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=234..234 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=114..225 rows=3769 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=114..202 rows=4500 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0308..0.0463 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.174..0.842 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0086..0.0489 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0728..0.108 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0111..0.0213 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0342..0.041 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00496..0.005 rows=0.838 loops=4500)"
+          ],
+          "samples_seconds": [
+            0.14141649997327477,
+            0.18889869999838993,
+            0.16692550003062934,
+            0.16675549995852634,
+            0.1274573999689892,
+            0.17708049999782816,
+            0.1507590999826789
+          ],
+          "median_seconds": 0.16675549995852634,
+          "min_seconds": 0.1274573999689892,
+          "max_seconds": 0.18889869999838993
+        },
+        "point_month": {
+          "returned_rows": 20,
+          "result_sha256": "aa845c8fe360d7f55bbb4853610afaeb27ed9db71ef66dc4e2146fce0c1b9f91",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_period_first_point_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 579,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 4795,
+            "Sort_rows": 845,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=5.96..5.96 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=5.88..5.91 rows=275 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=5.88..5.88 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=5.05..5.71 rows=275 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=5.01..5.07 rows=275 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=4.92..4.96 rows=275 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=4.92..4.92 rows=275 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=4.58..4.77 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=4.57..4.63 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=4.41..4.45 rows=275 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=3.67..4.33 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=3.63..3.67 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2.94..3.55 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2.91..2.95 rows=275 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2.34..2.87 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2.31..2.35 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=1.74..2.28 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=1.71..1.75 rows=275 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=1.6..1.63 rows=275 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=1.6..1.6 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (actual time=1.49..1.52 rows=275 loops=1)",
+            "-> Aggregate using temporary table  (actual time=1.49..1.49 rows=275 loops=1)",
+            "-> Nested loop inner join  (cost=11373 rows=25200) (actual time=0.119..1.19 rows=275 loops=1)",
+            "-> Inner hash join (no condition)  (cost=2553 rows=25200) (actual time=0.108..0.191 rows=300 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.0306 rows=84) (actual time=0.0082..0.0181 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=32 rows=300) (actual time=0.0192..0.0443 rows=300 loops=1)",
+            "-> Table scan on h  (cost=0.151 rows=20) (actual time=0.0023..0.0102 rows=20 loops=1)",
+            "-> Table scan on c  (cost=1.75 rows=15) (actual time=0.0061..0.0106 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = '1', country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00317..0.00319 rows=0.917 loops=300)"
+          ],
+          "samples_seconds": [
+            0.007023100042715669,
+            0.00698730000294745,
+            0.007903099991381168,
+            0.007120900030713528,
+            0.007221099978778511,
+            0.00729400001000613,
+            0.007395199965685606
+          ],
+          "median_seconds": 0.007221099978778511,
+          "min_seconds": 0.00698730000294745,
+          "max_seconds": 0.007903099991381168
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "design": "port_first",
+      "added_indexes": [
+        "fact_port_period"
+      ],
+      "build_seconds": {
+        "fact_port_period": 0.5044690999784507
+      },
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "p11_fact_port_period",
+          "unique": false,
+          "columns": [
+            "port_id",
+            "period_id",
+            "country_id",
+            "commodity_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "p11_fact_port_period",
+          "pages": 739,
+          "bytes": 12107776
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "all_full": {
+          "returned_rows": 20,
+          "result_sha256": "718b38937a289d74df4f7144a1ced8d2d96e1eaba0c3c1139cfb34e57d0130e9",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_port_first_all_full.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 703291,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=2783..2783 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=2783..2783 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=2783..2783 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=2782..2783 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2782..2782 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=2782..2782 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=2782..2782 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=2782..2782 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=2782..2782 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2781..2781 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2780..2781 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2780..2780 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2779..2780 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2779..2779 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2779..2779 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2778..2779 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2778..2778 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2778..2778 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=2778..2778 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=2778..2778 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=2777..2777 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=2777..2777 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=84.2..2006 rows=325287 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=84.1..244 rows=378000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0293..0.176 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0935..0.586 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0042..0.0279 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0406..0.0596 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0064..0.0116 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0196..0.0236 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00446..0.00449 rows=0.861 loops=378000)"
+          ],
+          "samples_seconds": [
+            2.6146305999718606,
+            2.5336719999904744,
+            2.6302532000117935,
+            2.4262418000143953,
+            2.593456899980083,
+            2.4343975000083447,
+            2.5034129000268877
+          ],
+          "median_seconds": 2.5336719999904744,
+          "min_seconds": 2.4262418000143953,
+          "max_seconds": 2.6302532000117935
+        },
+        "all_year": {
+          "returned_rows": 20,
+          "result_sha256": "7736d8f8695ad7b3cc4aa54acb5efc268c510db06a1ec814dd3ce650df973484",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_port_first_all_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 100623,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=542..542 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=542..542 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=542..542 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=541..542 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=540..541 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=540..540 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=540..540 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=540..540 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=540..540 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=540..540 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=538..539 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=538..538 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=537..538 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=537..537 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=535..537 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=535..536 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=535..535 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=534..535 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=534..534 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=534..534 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=534..534 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=534..534 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=62.7..421 rows=46619 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=62.7..158 rows=54000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0344..0.0684 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0765..0.359 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0037..0.0194 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0331..0.0483 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0054..0.0095 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.016..0.0192 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00468..0.00471 rows=0.863 loops=54000)"
+          ],
+          "samples_seconds": [
+            0.4978724000393413,
+            0.4953660999890417,
+            0.45677240000804886,
+            0.5025777000118978,
+            0.4510008000070229,
+            0.4533757999888621,
+            0.4829782000160776
+          ],
+          "median_seconds": 0.4829782000160776,
+          "min_seconds": 0.4510008000070229,
+          "max_seconds": 0.5025777000118978
+        },
+        "all_month": {
+          "returned_rows": 20,
+          "result_sha256": "3aa9278680b085d740c586447051eb2cf4f612bf076c6136af7035e2e5618021",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_port_first_all_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 8273,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=136..136 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=136..136 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=136..136 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=135..136 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=135..135 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=135..135 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=135..135 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=134..134 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=134..134 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=134..134 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=133..134 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=133..133 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=132..133 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=132..132 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=132..132 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=132..132 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=131..131 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=131..131 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=131..131 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=131..131 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=130..131 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=130..130 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=57.1..123 rows=3769 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=57.1..105 rows=4500 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0318..0.046 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0953..0.539 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0046..0.0394 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0409..0.06 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0065..0.0119 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0194..0.0232 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00387..0.00389 rows=0.838 loops=4500)"
+          ],
+          "samples_seconds": [
+            0.17379800003254786,
+            0.18347080005332828,
+            0.1309196999645792,
+            0.15095439995639026,
+            0.14090100000612438,
+            0.13858129997970536,
+            0.1303732999949716
+          ],
+          "median_seconds": 0.14090100000612438,
+          "min_seconds": 0.1303732999949716,
+          "max_seconds": 0.18347080005332828
+        },
+        "point_month": {
+          "returned_rows": 20,
+          "result_sha256": "aa845c8fe360d7f55bbb4853610afaeb27ed9db71ef66dc4e2146fce0c1b9f91",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_port_first_point_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 579,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 4795,
+            "Sort_rows": 845,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=10..10 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=9.94..9.98 rows=275 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=9.94..9.94 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=9.12..9.78 rows=275 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=9.08..9.14 rows=275 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=8.99..9.02 rows=275 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=8.99..8.99 rows=275 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=8.63..8.83 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=8.63..8.69 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=8.45..8.49 rows=275 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=7.52..8.35 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=7.44..7.49 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=6.21..7.29 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=6.17..6.24 rows=275 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=4.9..6.11 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=4.84..4.91 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=3.72..4.78 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=3.66..3.75 rows=275 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=3.43..3.5 rows=275 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=3.43..3.43 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (actual time=3.21..3.27 rows=275 loops=1)",
+            "-> Aggregate using temporary table  (actual time=3.21..3.21 rows=275 loops=1)",
+            "-> Nested loop inner join  (cost=11373 rows=25200) (actual time=0.212..2.52 rows=275 loops=1)",
+            "-> Inner hash join (no condition)  (cost=2553 rows=25200) (actual time=0.193..0.318 rows=300 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.0306 rows=84) (actual time=0.0143..0.0317 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=32 rows=300) (actual time=0.0349..0.0796 rows=300 loops=1)",
+            "-> Table scan on h  (cost=0.151 rows=20) (actual time=0.0042..0.0179 rows=20 loops=1)",
+            "-> Table scan on c  (cost=1.75 rows=15) (actual time=0.0103..0.0195 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = '1', country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00663..0.00668 rows=0.917 loops=300)"
+          ],
+          "samples_seconds": [
+            0.012496899988036603,
+            0.010684599983505905,
+            0.00850150000769645,
+            0.012761399964801967,
+            0.008000000030733645,
+            0.010804199962876737,
+            0.0076081000152044
+          ],
+          "median_seconds": 0.010684599983505905,
+          "min_seconds": 0.0076081000152044,
+          "max_seconds": 0.012761399964801967
+        }
+      }
+    },
+    {
+      "stage": 5,
+      "design": "baseline_after",
+      "added_indexes": [],
+      "build_seconds": {},
+      "index_inventory": [
+        {
+          "table": "commodities",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "commodities",
+          "name": "uq_commodities_code",
+          "unique": true,
+          "columns": [
+            "hs2_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "countries",
+          "name": "uq_countries_code",
+          "unique": true,
+          "columns": [
+            "country_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_run",
+          "unique": false,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "fk_quality_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "data_quality_results",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "quality_result_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "anomaly_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_anomalies",
+          "name": "uq_anomaly_forecast",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "forecast_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "flow_forecasts",
+          "name": "uq_forecast_summary_model",
+          "unique": true,
+          "columns": [
+            "summary_id",
+            "model_version"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "pipeline_runs",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "run_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "fk_monthly_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "summary_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "port_commodity_monthly",
+          "name": "uq_monthly_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "port_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "ports",
+          "name": "uq_ports_code",
+          "unique": true,
+          "columns": [
+            "port_code"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "fk_rejected_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "rejected_records",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "rejected_record_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_id_run",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "source_files",
+          "name": "uq_source_run_path",
+          "unique": true,
+          "columns": [
+            "run_id",
+            "file_path"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "fk_stage_source_run",
+          "unique": false,
+          "columns": [
+            "source_file_id",
+            "run_id"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "stage_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "stage_trade_flows",
+          "name": "uq_stage_source_row",
+          "unique": true,
+          "columns": [
+            "source_file_id",
+            "source_row_number"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "time_periods",
+          "name": "uq_time_year_month",
+          "unique": true,
+          "columns": [
+            "report_year",
+            "report_month"
+          ],
+          "directions": [
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_commodity",
+          "unique": false,
+          "columns": [
+            "commodity_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_country",
+          "unique": false,
+          "columns": [
+            "country_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_period",
+          "unique": false,
+          "columns": [
+            "period_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "fk_trade_source",
+          "unique": false,
+          "columns": [
+            "source_file_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "PRIMARY",
+          "unique": true,
+          "columns": [
+            "flow_id"
+          ],
+          "directions": [
+            "A"
+          ],
+          "expressions": [
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        },
+        {
+          "table": "trade_flows",
+          "name": "uq_trade_business_key",
+          "unique": true,
+          "columns": [
+            "port_id",
+            "country_id",
+            "commodity_id",
+            "period_id"
+          ],
+          "directions": [
+            "A",
+            "A",
+            "A",
+            "A"
+          ],
+          "expressions": [
+            null,
+            null,
+            null,
+            null
+          ],
+          "type": "BTREE",
+          "visible": "YES"
+        }
+      ],
+      "index_space": [
+        {
+          "table": "commodities",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "commodities",
+          "index": "uq_commodities_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "countries",
+          "index": "uq_countries_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "data_quality_results",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_run",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "data_quality_results",
+          "index": "fk_quality_source_run",
+          "pages": 28,
+          "bytes": 458752
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "PRIMARY",
+          "pages": 20,
+          "bytes": 327680
+        },
+        {
+          "table": "flow_anomalies",
+          "index": "uq_anomaly_forecast",
+          "pages": 7,
+          "bytes": 114688
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "PRIMARY",
+          "pages": 31,
+          "bytes": 507904
+        },
+        {
+          "table": "flow_forecasts",
+          "index": "uq_forecast_summary_model",
+          "pages": 29,
+          "bytes": 475136
+        },
+        {
+          "table": "pipeline_runs",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "PRIMARY",
+          "pages": 161,
+          "bytes": 2637824
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_commodity",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "fk_monthly_period",
+          "pages": 33,
+          "bytes": 540672
+        },
+        {
+          "table": "port_commodity_monthly",
+          "index": "uq_monthly_business_key",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "ports",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "ports",
+          "index": "uq_ports_code",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "rejected_records",
+          "index": "fk_rejected_source",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "source_files",
+          "index": "PRIMARY",
+          "pages": 97,
+          "bytes": 1589248
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_id_run",
+          "pages": 4,
+          "bytes": 65536
+        },
+        {
+          "table": "source_files",
+          "index": "uq_source_run_path",
+          "pages": 10,
+          "bytes": 163840
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "PRIMARY",
+          "pages": 2341,
+          "bytes": 38354944
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "fk_stage_source_run",
+          "pages": 611,
+          "bytes": 10010624
+        },
+        {
+          "table": "stage_trade_flows",
+          "index": "uq_stage_source_row",
+          "pages": 545,
+          "bytes": 8929280
+        },
+        {
+          "table": "time_periods",
+          "index": "PRIMARY",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "time_periods",
+          "index": "uq_time_year_month",
+          "pages": 1,
+          "bytes": 16384
+        },
+        {
+          "table": "trade_flows",
+          "index": "PRIMARY",
+          "pages": 2084,
+          "bytes": 34144256
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_commodity",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_country",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_period",
+          "pages": 417,
+          "bytes": 6832128
+        },
+        {
+          "table": "trade_flows",
+          "index": "fk_trade_source",
+          "pages": 481,
+          "bytes": 7880704
+        },
+        {
+          "table": "trade_flows",
+          "index": "uq_trade_business_key",
+          "pages": 995,
+          "bytes": 16302080
+        }
+      ],
+      "cases": {
+        "all_full": {
+          "returned_rows": 20,
+          "result_sha256": "718b38937a289d74df4f7144a1ced8d2d96e1eaba0c3c1139cfb34e57d0130e9",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_after_all_full.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 703291,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=2646..2646 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=2646..2646 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=2646..2646 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=2645..2646 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2645..2645 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=2645..2645 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=2645..2645 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=2645..2645 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=2645..2645 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2638..2638 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2637..2638 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2637..2637 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2636..2637 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2636..2636 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2635..2636 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=2635..2635 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=2633..2635 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=2633..2633 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=2633..2633 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=2633..2633 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=2633..2633 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=2633..2633 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=51.4..1918 rows=325287 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=51.4..215 rows=378000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0249..0.163 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.0737..0.368 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0041..0.0199 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0329..0.0478 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0054..0.0095 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0161..0.0194 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00432..0.00434 rows=0.861 loops=378000)"
+          ],
+          "samples_seconds": [
+            2.6672744000097737,
+            2.572138999996241,
+            2.5358463000156917,
+            2.559269899968058,
+            2.374572900007479,
+            2.3766023999778554,
+            2.5057967999600805
+          ],
+          "median_seconds": 2.5358463000156917,
+          "min_seconds": 2.374572900007479,
+          "max_seconds": 2.6672744000097737
+        },
+        "all_year": {
+          "returned_rows": 20,
+          "result_sha256": "7736d8f8695ad7b3cc4aa54acb5efc268c510db06a1ec814dd3ce650df973484",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_after_all_year.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 100623,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=521..521 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=521..521 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=521..521 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=520..521 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=520..520 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=520..520 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=520..520 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=520..520 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=520..520 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=519..519 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=519..519 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=519..519 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=518..518 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=518..518 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=517..518 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=517..517 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=516..517 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=516..516 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=516..516 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=516..516 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=516..516 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=516..516 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=116..410 rows=46619 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=116..183 rows=54000 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0459..0.0815 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.273..1.03 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0068..0.044 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0616..0.217 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0095..0.144 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0291..0.0349 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00399..0.00401 rows=0.863 loops=54000)"
+          ],
+          "samples_seconds": [
+            0.574892100004945,
+            0.506864900002256,
+            0.554766999965068,
+            0.47817929997108877,
+            0.4608081000042148,
+            0.5738702999660745,
+            0.4831640999764204
+          ],
+          "median_seconds": 0.506864900002256,
+          "min_seconds": 0.4608081000042148,
+          "max_seconds": 0.574892100004945
+        },
+        "all_month": {
+          "returned_rows": 20,
+          "result_sha256": "3aa9278680b085d740c586447051eb2cf4f612bf076c6136af7035e2e5618021",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_after_all_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 8273,
+            "Handler_read_next": 99,
+            "Handler_read_rnd_next": 5245,
+            "Sort_rows": 920,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=203..203 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=203..203 rows=300 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=203..203 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=201..202 rows=300 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=201..201 rows=300 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=201..201 rows=300 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=201..201 rows=300 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=200..201 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=200..200 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=200..200 rows=300 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=199..200 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=198..199 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=197..198 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=197..197 rows=300 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=196..197 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=196..196 rows=300 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=195..196 rows=300 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=195..195 rows=300 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=195..195 rows=300 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=195..195 rows=300 loops=1)",
+            "-> Table scan on <temporary>  (actual time=195..195 rows=300 loops=1)",
+            "-> Aggregate using temporary table  (actual time=195..195 rows=300 loops=1)",
+            "-> Nested loop inner join  (cost=170583 rows=378000) (actual time=70.4..185 rows=3769 loops=1)",
+            "-> Inner hash join (no condition)  (cost=38283 rows=378000) (actual time=70.3..160 rows=4500 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.00374 rows=84) (actual time=0.0439..0.0688 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=475 rows=4500) (actual time=0.148..0.541 rows=4500 loops=1)",
+            "-> Table scan on h  (cost=0.011 rows=20) (actual time=0.0048..0.0417 rows=20 loops=1)",
+            "-> Inner hash join (no condition)  (cost=24.5 rows=225) (actual time=0.0352..0.0514 rows=225 loops=1)",
+            "-> Table scan on c  (cost=0.117 rows=15) (actual time=0.0052..0.0104 rows=15 loops=1)",
+            "-> Covering index scan on p using uq_ports_code  (cost=1.75 rows=15) (actual time=0.0173..0.0205 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = p.port_id, country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00528..0.00531 rows=0.838 loops=4500)"
+          ],
+          "samples_seconds": [
+            0.13680490001570433,
+            0.1750940999481827,
+            0.1336015000124462,
+            0.1335331000154838,
+            0.13685370003804564,
+            0.17158199998084456,
+            0.1366406999877654
+          ],
+          "median_seconds": 0.13680490001570433,
+          "min_seconds": 0.1335331000154838,
+          "max_seconds": 0.1750940999481827
+        },
+        "point_month": {
+          "returned_rows": 20,
+          "result_sha256": "aa845c8fe360d7f55bbb4853610afaeb27ed9db71ef66dc4e2146fce0c1b9f91",
+          "plan_path": "reports/generated/phase11/runs/20261115T075455822399Z/plans/s5_baseline_after_point_month.txt",
+          "session_counters_one_execution": {
+            "Created_tmp_disk_tables": 0,
+            "Created_tmp_tables": 13,
+            "Handler_read_key": 579,
+            "Handler_read_next": 84,
+            "Handler_read_rnd_next": 4795,
+            "Sort_rows": 845,
+            "Sort_scan": 4
+          },
+          "plan_summary": [
+            "-> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=10.9..10.9 rows=20 loops=1)",
+            "-> Table scan on ranked  (cost=2.5..2.5 rows=0) (actual time=10.9..10.9 rows=275 loops=1)",
+            "-> Materialize CTE ranked  (cost=0..0 rows=0) (actual time=10.9..10.9 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(`(shares.country_value_usd = shares.largest_country_value)`) OVER (PARTITION BY shares.hs2_code )   (cost=0 rows=0) (actual time=10..10.7 rows=275 loops=1)",
+            "-> Sort: shares.hs2_code  (cost=2.85..2.85 rows=0) (actual time=9.99..10 rows=275 loops=1)",
+            "-> Table scan on shares  (cost=2.5..2.5 rows=0) (actual time=9.9..9.94 rows=275 loops=1)",
+            "-> Materialize CTE shares  (cost=0..0 rows=0) (actual time=9.9..9.9 rows=275 loops=1)",
+            "-> Window aggregate: row_number() OVER (PARTITION BY country_totals.hs2_code ORDER BY country_totals.country_value_usd desc,country_totals.country_code )   (actual time=9.56..9.75 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code, country_totals.country_value_usd DESC, country_totals.country_code  (actual time=9.56..9.61 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=9.39..9.43 rows=275 loops=1)",
+            "-> Window aggregate with buffering: max(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=8.65..9.32 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=8.61..8.65 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(```(country_totals.country_value_usd > 0)```) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=7.9..8.52 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=7.87..7.91 rows=275 loops=1)",
+            "-> Window aggregate with buffering: count(0) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=7.29..7.84 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (cost=2.5..2.5 rows=0) (actual time=7.26..7.29 rows=275 loops=1)",
+            "-> Window aggregate with buffering: sum(country_totals.country_value_usd) OVER (PARTITION BY country_totals.hs2_code )   (cost=0 rows=0) (actual time=6.7..7.22 rows=275 loops=1)",
+            "-> Sort: country_totals.hs2_code  (cost=2.85..2.85 rows=0) (actual time=6.66..6.71 rows=275 loops=1)",
+            "-> Table scan on country_totals  (cost=2.5..2.5 rows=0) (actual time=6.55..6.58 rows=275 loops=1)",
+            "-> Materialize CTE country_totals  (cost=0..0 rows=0) (actual time=6.55..6.55 rows=275 loops=1)",
+            "-> Table scan on <temporary>  (actual time=2..2.04 rows=275 loops=1)",
+            "-> Aggregate using temporary table  (actual time=2..2 rows=275 loops=1)",
+            "-> Nested loop inner join  (cost=11373 rows=25200) (actual time=0.172..1.6 rows=275 loops=1)",
+            "-> Inner hash join (no condition)  (cost=2553 rows=25200) (actual time=0.157..0.234 rows=300 loops=1)",
+            "-> Covering index scan on t using uq_time_year_month  (cost=0.0306 rows=84) (actual time=0.0119..0.0237 rows=84 loops=1)",
+            "-> Inner hash join (no condition)  (cost=32 rows=300) (actual time=0.0302..0.066 rows=300 loops=1)",
+            "-> Table scan on h  (cost=0.151 rows=20) (actual time=0.0042..0.0148 rows=20 loops=1)",
+            "-> Table scan on c  (cost=1.75 rows=15) (actual time=0.0096..0.0161 rows=15 loops=1)",
+            "-> Single-row index lookup on f using uq_trade_business_key (port_id = '1', country_id = c.country_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00425..0.00434 rows=0.917 loops=300)"
+          ],
+          "samples_seconds": [
+            0.007198600040283054,
+            0.007078700000420213,
+            0.01487970002926886,
+            0.0074912000563926995,
+            0.007348500017542392,
+            0.010063800029456615,
+            0.008211700012907386
+          ],
+          "median_seconds": 0.0074912000563926995,
+          "min_seconds": 0.007078700000420213,
+          "max_seconds": 0.01487970002926886
+        }
+      }
+    }
+  ]
+}

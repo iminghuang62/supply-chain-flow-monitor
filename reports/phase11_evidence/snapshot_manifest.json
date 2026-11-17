@@ -1,0 +1,1224 @@
+{
+  "snapshot_id": "20261115T075123236491Z",
+  "source_database": "supplychain",
+  "source_port": 3306,
+  "source_zone": "+00:00",
+  "source_isolation": "REPEATABLE-READ",
+  "settings": {
+    "version": "26.7.0",
+    "version_comment": "MySQL Community Server - GPL",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "innodb_buffer_pool_size": 134217728,
+    "innodb_page_size": 16384,
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on",
+    "innodb_stats_persistent": 1,
+    "innodb_stats_persistent_sample_pages": 20,
+    "tmp_table_size": 26214400,
+    "max_heap_table_size": 16777216,
+    "sort_buffer_size": 262144,
+    "join_buffer_size": 262144,
+    "innodb_flush_log_at_trx_commit": 1,
+    "sync_binlog": 1,
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_0900_ai_ci"
+  },
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "physical_memory_bytes": 16869351424
+  },
+  "tables": {
+    "commodities": {
+      "ddl": "CREATE TABLE `commodities` (\n  `commodity_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `hs2_code` char(2) NOT NULL,\n  `hs2_description` text NOT NULL,\n  PRIMARY KEY (`commodity_id`),\n  UNIQUE KEY `uq_commodities_code` (`hs2_code`)\n) ENGINE=InnoDB AUTO_INCREMENT=21 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "commodity_id"
+      ],
+      "columns": [
+        "commodity_id",
+        "hs2_code",
+        "hs2_description"
+      ],
+      "rows": 20,
+      "logical_sha256": "19ede46f39aa9c3ef3f21700f064b9172427c8443e0fd4693509454306a683c9",
+      "compressed_sha256": "aaa2779aba69a727ba5a715cfee1e8a22267358df65802bc548b29a0f4eaabe9"
+    },
+    "countries": {
+      "ddl": "CREATE TABLE `countries` (\n  `country_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `country_code` char(4) NOT NULL,\n  `country_name` varchar(255) NOT NULL,\n  PRIMARY KEY (`country_id`),\n  UNIQUE KEY `uq_countries_code` (`country_code`)\n) ENGINE=InnoDB AUTO_INCREMENT=16 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "country_id"
+      ],
+      "columns": [
+        "country_id",
+        "country_code",
+        "country_name"
+      ],
+      "rows": 15,
+      "logical_sha256": "de431b3385c7543d16a67a592ae74bb0f73c949a7579546ea4297e257baa431e",
+      "compressed_sha256": "5855f9635efdd5f78c91ab695e26ab56312c36e9a384a94a3acd784a4f479cf6"
+    },
+    "data_quality_results": {
+      "ddl": "CREATE TABLE `data_quality_results` (\n  `quality_result_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `run_id` bigint unsigned NOT NULL,\n  `source_file_id` bigint unsigned DEFAULT NULL,\n  `rule_name` varchar(100) NOT NULL,\n  `status` enum('pass','warning','fail') NOT NULL,\n  `affected_rows` bigint unsigned NOT NULL DEFAULT '0',\n  `details` text,\n  `checked_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`quality_result_id`),\n  KEY `fk_quality_run` (`run_id`),\n  KEY `fk_quality_source_run` (`source_file_id`,`run_id`),\n  CONSTRAINT `fk_quality_run` FOREIGN KEY (`run_id`) REFERENCES `pipeline_runs` (`run_id`),\n  CONSTRAINT `fk_quality_source_run` FOREIGN KEY (`source_file_id`, `run_id`) REFERENCES `source_files` (`source_file_id`, `run_id`)\n) ENGINE=InnoDB AUTO_INCREMENT=13910 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "quality_result_id"
+      ],
+      "columns": [
+        "quality_result_id",
+        "run_id",
+        "source_file_id",
+        "rule_name",
+        "status",
+        "affected_rows",
+        "details",
+        "checked_at"
+      ],
+      "rows": 13898,
+      "logical_sha256": "9d7377c4fa6fe2bed3fea42973db964ef34da50c11dd0e1d60457357ece8da76",
+      "compressed_sha256": "0670a1a216f7f4768718c61df1846e04b3df922700b36abd5a12794cebe817c9"
+    },
+    "flow_anomalies": {
+      "ddl": "CREATE TABLE `flow_anomalies` (\n  `anomaly_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `forecast_id` bigint unsigned NOT NULL,\n  `actual_value_snapshot` decimal(24,0) NOT NULL,\n  `residual` decimal(24,2) NOT NULL,\n  `anomaly_score` double NOT NULL,\n  `direction` enum('high','low','normal') NOT NULL,\n  `is_anomaly` tinyint(1) NOT NULL,\n  `scored_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`anomaly_id`),\n  UNIQUE KEY `uq_anomaly_forecast` (`forecast_id`),\n  CONSTRAINT `fk_anomaly_forecast` FOREIGN KEY (`forecast_id`) REFERENCES `flow_forecasts` (`forecast_id`),\n  CONSTRAINT `chk_anomaly_actual` CHECK ((`actual_value_snapshot` >= 0)),\n  CONSTRAINT `chk_anomaly_boolean` CHECK ((`is_anomaly` in (0,1))),\n  CONSTRAINT `chk_anomaly_direction` CHECK ((((`is_anomaly` = 0) and (`direction` = _utf8mb4'normal')) or ((`is_anomaly` = 1) and (`direction` in (_utf8mb4'high',_utf8mb4'low'))))),\n  CONSTRAINT `chk_anomaly_residual_direction` CHECK (((`direction` = _utf8mb4'normal') or ((`direction` = _utf8mb4'high') and (`residual` > 0)) or ((`direction` = _utf8mb4'low') and (`residual` < 0))))\n) ENGINE=InnoDB AUTO_INCREMENT=3601 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "anomaly_id"
+      ],
+      "columns": [
+        "anomaly_id",
+        "forecast_id",
+        "actual_value_snapshot",
+        "residual",
+        "anomaly_score",
+        "direction",
+        "is_anomaly",
+        "scored_at"
+      ],
+      "rows": 3600,
+      "logical_sha256": "aafbd8e7c2ff70e8f6f588cf109adc7179b1d893fa5ac95d9f8cb30292c471a5",
+      "compressed_sha256": "616ef9729b88a5eb25efffae5b82834c145f47bcddfe25abb5805722e716c513"
+    },
+    "flow_forecasts": {
+      "ddl": "CREATE TABLE `flow_forecasts` (\n  `forecast_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `summary_id` bigint unsigned NOT NULL,\n  `model_version` varchar(100) NOT NULL,\n  `predicted_value` decimal(24,2) NOT NULL,\n  `prediction_lower_bound` decimal(24,2) DEFAULT NULL,\n  `prediction_upper_bound` decimal(24,2) DEFAULT NULL,\n  `scored_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`forecast_id`),\n  UNIQUE KEY `uq_forecast_summary_model` (`summary_id`,`model_version`),\n  CONSTRAINT `fk_forecast_summary` FOREIGN KEY (`summary_id`) REFERENCES `port_commodity_monthly` (`summary_id`),\n  CONSTRAINT `chk_forecast_bound_order` CHECK ((`prediction_lower_bound` <= `prediction_upper_bound`)),\n  CONSTRAINT `chk_forecast_bound_pair` CHECK ((((`prediction_lower_bound` is null) and (`prediction_upper_bound` is null)) or ((`prediction_lower_bound` is not null) and (`prediction_upper_bound` is not null))))\n) ENGINE=InnoDB AUTO_INCREMENT=3601 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "forecast_id"
+      ],
+      "columns": [
+        "forecast_id",
+        "summary_id",
+        "model_version",
+        "predicted_value",
+        "prediction_lower_bound",
+        "prediction_upper_bound",
+        "scored_at"
+      ],
+      "rows": 3600,
+      "logical_sha256": "c416a7dbd59595dc9cae8e18731b679c15d080a1136a35254862bb48432c0ca7",
+      "compressed_sha256": "7b1859803f179f47a8a7a46b1dafe6176328fad964aaab1c6f892f232a93b0eb"
+    },
+    "pipeline_runs": {
+      "ddl": "CREATE TABLE `pipeline_runs` (\n  `run_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `pipeline_name` varchar(100) NOT NULL,\n  `scope_version` varchar(30) NOT NULL,\n  `scope_sha256` char(64) NOT NULL,\n  `started_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  `finished_at` datetime(6) DEFAULT NULL,\n  `status` enum('running','success','failed') NOT NULL DEFAULT 'running',\n  `error_message` text,\n  PRIMARY KEY (`run_id`),\n  CONSTRAINT `chk_runs_timestamps` CHECK (((`finished_at` is null) or (`finished_at` >= `started_at`)))\n) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "run_id"
+      ],
+      "columns": [
+        "run_id",
+        "pipeline_name",
+        "scope_version",
+        "scope_sha256",
+        "started_at",
+        "finished_at",
+        "status",
+        "error_message"
+      ],
+      "rows": 7,
+      "logical_sha256": "551cca3a94cadeb91f43b610bde5de7b6aeff299b571be6b143310973dc22e28",
+      "compressed_sha256": "69b1fbc64ac7a55c897533668ede1c6cfe8622879479c50aafb0b699011481fb"
+    },
+    "port_commodity_monthly": {
+      "ddl": "CREATE TABLE `port_commodity_monthly` (\n  `summary_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `port_id` int unsigned NOT NULL,\n  `commodity_id` int unsigned NOT NULL,\n  `period_id` int unsigned NOT NULL,\n  `total_general_import_value` decimal(24,0) NOT NULL,\n  `total_vessel_shipping_weight_kg` decimal(24,0) DEFAULT NULL,\n  `total_air_shipping_weight_kg` decimal(24,0) DEFAULT NULL,\n  `total_containerized_vessel_shipping_weight_kg` decimal(24,0) DEFAULT NULL,\n  `observed_country_count` tinyint unsigned NOT NULL,\n  `vessel_weight_observed_count` tinyint unsigned NOT NULL,\n  `air_weight_observed_count` tinyint unsigned NOT NULL,\n  `container_weight_observed_count` tinyint unsigned NOT NULL,\n  `refreshed_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`summary_id`),\n  UNIQUE KEY `uq_monthly_business_key` (`port_id`,`commodity_id`,`period_id`),\n  KEY `fk_monthly_commodity` (`commodity_id`),\n  KEY `fk_monthly_period` (`period_id`),\n  CONSTRAINT `fk_monthly_commodity` FOREIGN KEY (`commodity_id`) REFERENCES `commodities` (`commodity_id`),\n  CONSTRAINT `fk_monthly_period` FOREIGN KEY (`period_id`) REFERENCES `time_periods` (`period_id`),\n  CONSTRAINT `fk_monthly_port` FOREIGN KEY (`port_id`) REFERENCES `ports` (`port_id`),\n  CONSTRAINT `chk_monthly_air` CHECK ((`total_air_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_monthly_air_observation` CHECK ((((`air_weight_observed_count` = 0) and (`total_air_shipping_weight_kg` is null)) or ((`air_weight_observed_count` > 0) and (`total_air_shipping_weight_kg` is not null)))),\n  CONSTRAINT `chk_monthly_container` CHECK ((`total_containerized_vessel_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_monthly_container_observation` CHECK ((((`container_weight_observed_count` = 0) and (`total_containerized_vessel_shipping_weight_kg` is null)) or ((`container_weight_observed_count` > 0) and (`total_containerized_vessel_shipping_weight_kg` is not null)))),\n  CONSTRAINT `chk_monthly_countries` CHECK ((`observed_country_count` between 1 and 15)),\n  CONSTRAINT `chk_monthly_value` CHECK ((`total_general_import_value` >= 0)),\n  CONSTRAINT `chk_monthly_vessel` CHECK ((`total_vessel_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_monthly_vessel_observation` CHECK ((((`vessel_weight_observed_count` = 0) and (`total_vessel_shipping_weight_kg` is null)) or ((`vessel_weight_observed_count` > 0) and (`total_vessel_shipping_weight_kg` is not null)))),\n  CONSTRAINT `chk_monthly_weight_counts` CHECK (((`vessel_weight_observed_count` <= `observed_country_count`) and (`air_weight_observed_count` <= `observed_country_count`) and (`container_weight_observed_count` <= `observed_country_count`)))\n) ENGINE=InnoDB AUTO_INCREMENT=32768 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "summary_id"
+      ],
+      "columns": [
+        "summary_id",
+        "port_id",
+        "commodity_id",
+        "period_id",
+        "total_general_import_value",
+        "total_vessel_shipping_weight_kg",
+        "total_air_shipping_weight_kg",
+        "total_containerized_vessel_shipping_weight_kg",
+        "observed_country_count",
+        "vessel_weight_observed_count",
+        "air_weight_observed_count",
+        "container_weight_observed_count",
+        "refreshed_at"
+      ],
+      "rows": 25200,
+      "logical_sha256": "df2b3ba515304483e5e06ee2e1c9b8e28507a567039c162b62a55b07d5fd3902",
+      "compressed_sha256": "54cc145d69d735f252816b7779d63b8fb55436fddc95634b84cdbd0f500d663f"
+    },
+    "ports": {
+      "ddl": "CREATE TABLE `ports` (\n  `port_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `port_code` char(4) NOT NULL,\n  `port_name` varchar(255) NOT NULL,\n  PRIMARY KEY (`port_id`),\n  UNIQUE KEY `uq_ports_code` (`port_code`)\n) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "port_id"
+      ],
+      "columns": [
+        "port_id",
+        "port_code",
+        "port_name"
+      ],
+      "rows": 15,
+      "logical_sha256": "e67c2626ddfe54ec90bda1577101b329d359db35271aa83b493767a3810406c1",
+      "compressed_sha256": "defcf8cd389d9b81105e5a0406959061afcd64f72e6fd067c7b1011293c68b00"
+    },
+    "rejected_records": {
+      "ddl": "CREATE TABLE `rejected_records` (\n  `rejected_record_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `source_file_id` bigint unsigned NOT NULL,\n  `raw_record` json NOT NULL,\n  `rejection_reason` text NOT NULL,\n  `rejected_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`rejected_record_id`),\n  KEY `fk_rejected_source` (`source_file_id`),\n  CONSTRAINT `fk_rejected_source` FOREIGN KEY (`source_file_id`) REFERENCES `source_files` (`source_file_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "rejected_record_id"
+      ],
+      "columns": [
+        "rejected_record_id",
+        "source_file_id",
+        "raw_record",
+        "rejection_reason",
+        "rejected_at"
+      ],
+      "rows": 0,
+      "logical_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "compressed_sha256": "8d64a892941b45b4a3b54888db1889c20f276d36872bc0347acad3609ee19789"
+    },
+    "source_files": {
+      "ddl": "CREATE TABLE `source_files` (\n  `source_file_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `run_id` bigint unsigned NOT NULL,\n  `file_path` varchar(512) NOT NULL,\n  `endpoint` varchar(512) NOT NULL,\n  `request_parameters` json NOT NULL,\n  `retrieved_at` datetime(6) NOT NULL,\n  `source_last_update` varchar(64) DEFAULT NULL,\n  `payload_sha256` char(64) NOT NULL,\n  `response_size_bytes` bigint unsigned DEFAULT NULL,\n  `http_status` smallint unsigned NOT NULL,\n  `raw_row_count` bigint unsigned NOT NULL,\n  PRIMARY KEY (`source_file_id`),\n  UNIQUE KEY `uq_source_run_path` (`run_id`,`file_path`),\n  UNIQUE KEY `uq_source_id_run` (`source_file_id`,`run_id`),\n  CONSTRAINT `fk_source_run` FOREIGN KEY (`run_id`) REFERENCES `pipeline_runs` (`run_id`),\n  CONSTRAINT `chk_source_http_status` CHECK ((`http_status` between 100 and 599))\n) ENGINE=InnoDB AUTO_INCREMENT=1281 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "source_file_id"
+      ],
+      "columns": [
+        "source_file_id",
+        "run_id",
+        "file_path",
+        "endpoint",
+        "request_parameters",
+        "retrieved_at",
+        "source_last_update",
+        "payload_sha256",
+        "response_size_bytes",
+        "http_status",
+        "raw_row_count"
+      ],
+      "rows": 1279,
+      "logical_sha256": "06fd066a004d0f1277566c1052ad528eaa6577843d354251c8fc982b278ddac8",
+      "compressed_sha256": "93fe1289e55285b2713d06e460684204651d4461ad084d2f909791b14e36074b"
+    },
+    "stage_trade_flows": {
+      "ddl": "CREATE TABLE `stage_trade_flows` (\n  `stage_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `run_id` bigint unsigned NOT NULL,\n  `source_file_id` bigint unsigned NOT NULL,\n  `source_row_number` int unsigned NOT NULL,\n  `period` char(7) NOT NULL,\n  `port_code` char(4) NOT NULL,\n  `country_code` char(4) NOT NULL,\n  `hs2_code` char(2) NOT NULL,\n  `general_import_value_usd` decimal(20,0) NOT NULL,\n  `vessel_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `air_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `containerized_vessel_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `quality_flags` text,\n  PRIMARY KEY (`stage_id`),\n  UNIQUE KEY `uq_stage_source_row` (`source_file_id`,`source_row_number`),\n  KEY `fk_stage_source_run` (`source_file_id`,`run_id`),\n  CONSTRAINT `fk_stage_source_run` FOREIGN KEY (`source_file_id`, `run_id`) REFERENCES `source_files` (`source_file_id`, `run_id`),\n  CONSTRAINT `chk_stage_air` CHECK ((`air_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_stage_container` CHECK ((`containerized_vessel_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_stage_value` CHECK ((`general_import_value_usd` >= 0)),\n  CONSTRAINT `chk_stage_vessel` CHECK ((`vessel_shipping_weight_kg` >= 0))\n) ENGINE=InnoDB AUTO_INCREMENT=330296 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "stage_id"
+      ],
+      "columns": [
+        "stage_id",
+        "run_id",
+        "source_file_id",
+        "source_row_number",
+        "period",
+        "port_code",
+        "country_code",
+        "hs2_code",
+        "general_import_value_usd",
+        "vessel_shipping_weight_kg",
+        "air_shipping_weight_kg",
+        "containerized_vessel_shipping_weight_kg",
+        "quality_flags"
+      ],
+      "rows": 330014,
+      "logical_sha256": "e242e002cd58e748d7df54d256e5f95c391f7f8b9e25f7b4f5d7b68f0c7f85b4",
+      "compressed_sha256": "86eb54121c4576db81aed135f30d7b2170db8f432d627d6315831b1078171114"
+    },
+    "time_periods": {
+      "ddl": "CREATE TABLE `time_periods` (\n  `period_id` int unsigned NOT NULL AUTO_INCREMENT,\n  `report_year` smallint unsigned NOT NULL,\n  `report_month` tinyint unsigned NOT NULL,\n  PRIMARY KEY (`period_id`),\n  UNIQUE KEY `uq_time_year_month` (`report_year`,`report_month`),\n  CONSTRAINT `chk_time_month` CHECK ((`report_month` between 1 and 12)),\n  CONSTRAINT `chk_time_year` CHECK ((`report_year` between 1900 and 9999))\n) ENGINE=InnoDB AUTO_INCREMENT=85 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "period_id"
+      ],
+      "columns": [
+        "period_id",
+        "report_year",
+        "report_month"
+      ],
+      "rows": 84,
+      "logical_sha256": "66af6887f1359527d166ba909c6c2fd2c40f6d81372fbf66ca88d7c5c3fcc142",
+      "compressed_sha256": "08764ca7e112a044c3c60a7f891b3fc9b1c4071a84b515d8c855d39642ca2abe"
+    },
+    "trade_flows": {
+      "ddl": "CREATE TABLE `trade_flows` (\n  `flow_id` bigint unsigned NOT NULL AUTO_INCREMENT,\n  `port_id` int unsigned NOT NULL,\n  `country_id` int unsigned NOT NULL,\n  `commodity_id` int unsigned NOT NULL,\n  `period_id` int unsigned NOT NULL,\n  `source_file_id` bigint unsigned NOT NULL,\n  `general_import_value_usd` decimal(20,0) NOT NULL,\n  `vessel_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `air_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `containerized_vessel_shipping_weight_kg` decimal(20,0) DEFAULT NULL,\n  `loaded_at` datetime(6) NOT NULL DEFAULT (utc_timestamp(6)),\n  PRIMARY KEY (`flow_id`),\n  UNIQUE KEY `uq_trade_business_key` (`port_id`,`country_id`,`commodity_id`,`period_id`),\n  KEY `fk_trade_country` (`country_id`),\n  KEY `fk_trade_commodity` (`commodity_id`),\n  KEY `fk_trade_period` (`period_id`),\n  KEY `fk_trade_source` (`source_file_id`),\n  CONSTRAINT `fk_trade_commodity` FOREIGN KEY (`commodity_id`) REFERENCES `commodities` (`commodity_id`),\n  CONSTRAINT `fk_trade_country` FOREIGN KEY (`country_id`) REFERENCES `countries` (`country_id`),\n  CONSTRAINT `fk_trade_period` FOREIGN KEY (`period_id`) REFERENCES `time_periods` (`period_id`),\n  CONSTRAINT `fk_trade_port` FOREIGN KEY (`port_id`) REFERENCES `ports` (`port_id`),\n  CONSTRAINT `fk_trade_source` FOREIGN KEY (`source_file_id`) REFERENCES `source_files` (`source_file_id`),\n  CONSTRAINT `chk_trade_air_weight` CHECK ((`air_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_trade_container_weight` CHECK ((`containerized_vessel_shipping_weight_kg` >= 0)),\n  CONSTRAINT `chk_trade_value` CHECK ((`general_import_value_usd` >= 0)),\n  CONSTRAINT `chk_trade_vessel_weight` CHECK ((`vessel_shipping_weight_kg` >= 0))\n) ENGINE=InnoDB AUTO_INCREMENT=325569 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci",
+      "primary_key": [
+        "flow_id"
+      ],
+      "columns": [
+        "flow_id",
+        "port_id",
+        "country_id",
+        "commodity_id",
+        "period_id",
+        "source_file_id",
+        "general_import_value_usd",
+        "vessel_shipping_weight_kg",
+        "air_shipping_weight_kg",
+        "containerized_vessel_shipping_weight_kg",
+        "loaded_at"
+      ],
+      "rows": 325287,
+      "logical_sha256": "0bdb3f4ac5fb8688e22643c2da63c52ab07008eb4b0264deb83621ebd3793130",
+      "compressed_sha256": "e86f32055bfd29727b1d4e970bfb898d436aa1b3b44aa8515e2b19b7c087ba0f"
+    }
+  },
+  "baseline_indexes": [
+    {
+      "table": "commodities",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "commodity_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "commodities",
+      "name": "uq_commodities_code",
+      "unique": true,
+      "columns": [
+        "hs2_code"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "countries",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "country_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "countries",
+      "name": "uq_countries_code",
+      "unique": true,
+      "columns": [
+        "country_code"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "data_quality_results",
+      "name": "fk_quality_run",
+      "unique": false,
+      "columns": [
+        "run_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "data_quality_results",
+      "name": "fk_quality_source_run",
+      "unique": false,
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "data_quality_results",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "quality_result_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "flow_anomalies",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "anomaly_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "flow_anomalies",
+      "name": "uq_anomaly_forecast",
+      "unique": true,
+      "columns": [
+        "forecast_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "flow_forecasts",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "forecast_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "flow_forecasts",
+      "name": "uq_forecast_summary_model",
+      "unique": true,
+      "columns": [
+        "summary_id",
+        "model_version"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "pipeline_runs",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "run_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "port_commodity_monthly",
+      "name": "fk_monthly_commodity",
+      "unique": false,
+      "columns": [
+        "commodity_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "port_commodity_monthly",
+      "name": "fk_monthly_period",
+      "unique": false,
+      "columns": [
+        "period_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "port_commodity_monthly",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "summary_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "port_commodity_monthly",
+      "name": "uq_monthly_business_key",
+      "unique": true,
+      "columns": [
+        "port_id",
+        "commodity_id",
+        "period_id"
+      ],
+      "directions": [
+        "A",
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "ports",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "port_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "ports",
+      "name": "uq_ports_code",
+      "unique": true,
+      "columns": [
+        "port_code"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "rejected_records",
+      "name": "fk_rejected_source",
+      "unique": false,
+      "columns": [
+        "source_file_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "rejected_records",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "rejected_record_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "source_files",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "source_file_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "source_files",
+      "name": "uq_source_id_run",
+      "unique": true,
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "source_files",
+      "name": "uq_source_run_path",
+      "unique": true,
+      "columns": [
+        "run_id",
+        "file_path"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "stage_trade_flows",
+      "name": "fk_stage_source_run",
+      "unique": false,
+      "columns": [
+        "source_file_id",
+        "run_id"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "stage_trade_flows",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "stage_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "stage_trade_flows",
+      "name": "uq_stage_source_row",
+      "unique": true,
+      "columns": [
+        "source_file_id",
+        "source_row_number"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "time_periods",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "period_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "time_periods",
+      "name": "uq_time_year_month",
+      "unique": true,
+      "columns": [
+        "report_year",
+        "report_month"
+      ],
+      "directions": [
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "fk_trade_commodity",
+      "unique": false,
+      "columns": [
+        "commodity_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "fk_trade_country",
+      "unique": false,
+      "columns": [
+        "country_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "fk_trade_period",
+      "unique": false,
+      "columns": [
+        "period_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "fk_trade_source",
+      "unique": false,
+      "columns": [
+        "source_file_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "PRIMARY",
+      "unique": true,
+      "columns": [
+        "flow_id"
+      ],
+      "directions": [
+        "A"
+      ],
+      "expressions": [
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    },
+    {
+      "table": "trade_flows",
+      "name": "uq_trade_business_key",
+      "unique": true,
+      "columns": [
+        "port_id",
+        "country_id",
+        "commodity_id",
+        "period_id"
+      ],
+      "directions": [
+        "A",
+        "A",
+        "A",
+        "A"
+      ],
+      "expressions": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "type": "BTREE",
+      "visible": "YES"
+    }
+  ],
+  "constraints": [
+    [
+      "commodities",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "commodities",
+      "uq_commodities_code",
+      "UNIQUE"
+    ],
+    [
+      "countries",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "countries",
+      "uq_countries_code",
+      "UNIQUE"
+    ],
+    [
+      "data_quality_results",
+      "fk_quality_run",
+      "FOREIGN KEY"
+    ],
+    [
+      "data_quality_results",
+      "fk_quality_source_run",
+      "FOREIGN KEY"
+    ],
+    [
+      "data_quality_results",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "flow_anomalies",
+      "chk_anomaly_actual",
+      "CHECK"
+    ],
+    [
+      "flow_anomalies",
+      "chk_anomaly_boolean",
+      "CHECK"
+    ],
+    [
+      "flow_anomalies",
+      "chk_anomaly_direction",
+      "CHECK"
+    ],
+    [
+      "flow_anomalies",
+      "chk_anomaly_residual_direction",
+      "CHECK"
+    ],
+    [
+      "flow_anomalies",
+      "fk_anomaly_forecast",
+      "FOREIGN KEY"
+    ],
+    [
+      "flow_anomalies",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "flow_anomalies",
+      "uq_anomaly_forecast",
+      "UNIQUE"
+    ],
+    [
+      "flow_forecasts",
+      "chk_forecast_bound_order",
+      "CHECK"
+    ],
+    [
+      "flow_forecasts",
+      "chk_forecast_bound_pair",
+      "CHECK"
+    ],
+    [
+      "flow_forecasts",
+      "fk_forecast_summary",
+      "FOREIGN KEY"
+    ],
+    [
+      "flow_forecasts",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "flow_forecasts",
+      "uq_forecast_summary_model",
+      "UNIQUE"
+    ],
+    [
+      "pipeline_runs",
+      "chk_runs_timestamps",
+      "CHECK"
+    ],
+    [
+      "pipeline_runs",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_air",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_air_observation",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_container",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_container_observation",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_countries",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_value",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_vessel",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_vessel_observation",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "chk_monthly_weight_counts",
+      "CHECK"
+    ],
+    [
+      "port_commodity_monthly",
+      "fk_monthly_commodity",
+      "FOREIGN KEY"
+    ],
+    [
+      "port_commodity_monthly",
+      "fk_monthly_period",
+      "FOREIGN KEY"
+    ],
+    [
+      "port_commodity_monthly",
+      "fk_monthly_port",
+      "FOREIGN KEY"
+    ],
+    [
+      "port_commodity_monthly",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "port_commodity_monthly",
+      "uq_monthly_business_key",
+      "UNIQUE"
+    ],
+    [
+      "ports",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "ports",
+      "uq_ports_code",
+      "UNIQUE"
+    ],
+    [
+      "rejected_records",
+      "fk_rejected_source",
+      "FOREIGN KEY"
+    ],
+    [
+      "rejected_records",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "source_files",
+      "chk_source_http_status",
+      "CHECK"
+    ],
+    [
+      "source_files",
+      "fk_source_run",
+      "FOREIGN KEY"
+    ],
+    [
+      "source_files",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "source_files",
+      "uq_source_id_run",
+      "UNIQUE"
+    ],
+    [
+      "source_files",
+      "uq_source_run_path",
+      "UNIQUE"
+    ],
+    [
+      "stage_trade_flows",
+      "chk_stage_air",
+      "CHECK"
+    ],
+    [
+      "stage_trade_flows",
+      "chk_stage_container",
+      "CHECK"
+    ],
+    [
+      "stage_trade_flows",
+      "chk_stage_value",
+      "CHECK"
+    ],
+    [
+      "stage_trade_flows",
+      "chk_stage_vessel",
+      "CHECK"
+    ],
+    [
+      "stage_trade_flows",
+      "fk_stage_source_run",
+      "FOREIGN KEY"
+    ],
+    [
+      "stage_trade_flows",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "stage_trade_flows",
+      "uq_stage_source_row",
+      "UNIQUE"
+    ],
+    [
+      "time_periods",
+      "chk_time_month",
+      "CHECK"
+    ],
+    [
+      "time_periods",
+      "chk_time_year",
+      "CHECK"
+    ],
+    [
+      "time_periods",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "time_periods",
+      "uq_time_year_month",
+      "UNIQUE"
+    ],
+    [
+      "trade_flows",
+      "chk_trade_air_weight",
+      "CHECK"
+    ],
+    [
+      "trade_flows",
+      "chk_trade_container_weight",
+      "CHECK"
+    ],
+    [
+      "trade_flows",
+      "chk_trade_value",
+      "CHECK"
+    ],
+    [
+      "trade_flows",
+      "chk_trade_vessel_weight",
+      "CHECK"
+    ],
+    [
+      "trade_flows",
+      "fk_trade_commodity",
+      "FOREIGN KEY"
+    ],
+    [
+      "trade_flows",
+      "fk_trade_country",
+      "FOREIGN KEY"
+    ],
+    [
+      "trade_flows",
+      "fk_trade_period",
+      "FOREIGN KEY"
+    ],
+    [
+      "trade_flows",
+      "fk_trade_port",
+      "FOREIGN KEY"
+    ],
+    [
+      "trade_flows",
+      "fk_trade_source",
+      "FOREIGN KEY"
+    ],
+    [
+      "trade_flows",
+      "PRIMARY",
+      "PRIMARY KEY"
+    ],
+    [
+      "trade_flows",
+      "uq_trade_business_key",
+      "UNIQUE"
+    ]
+  ],
+  "frozen_sql_sha256": {
+    "queries/01_monthly_trend.sql": "9503106ea418bd8d6ec035bd14c9e3a4faca31d487c0aec630f8aa93516266c9",
+    "queries/02_country_dependency.sql": "9f31bbf89950937114965e0c0be516f929ca487ab533f17d72c93d331625e995",
+    "queries/03_yoy_declines.sql": "5fa826b49baf0fbf0f923750bcfd67abd77d4d64e768ade9fa4c0c8e8f7b7028",
+    "queries/04_persistent_declines.sql": "8d1ad2ab72a163b7c1eb00713d762dca87bdb3ea8766df2c92fb33cc4b626fba",
+    "queries/05_port_diversification.sql": "153998f4f61a8ca3dd75ba655de74342e9343ffa65a2601acde782a014edb440",
+    "queries/06_ranked_anomalies.sql": "436afc07bf3c9b66d8d8d0c8e4cd78bde63c414ab0e1c3a17328943b797825da",
+    "queries/07_forecast_differences.sql": "d30f4ebfd239e9b84d160c2e832a42af76612f2e811a5c431ae9c8ccdc903b31",
+    "queries/validation/01_monthly_trend_facts.sql": "917af401a131cb46bacd56b0e24f1773de43ebb7cda36fed2bef74f20b8fc3d2",
+    "queries/validation/03_yoy_declines_facts.sql": "bbc3123c9078a43a5d06f8ae4c6e05af478be3de93371cf1579e3760e8f05b30"
+  },
+  "query_set_sha256": "b4b230e18f5b55795d79e4ac4709a9e688c74d30abcfe32fd7fd2bb50653bf27",
+  "protocol": {
+    "warmups": 2,
+    "measured_repeats": 7,
+    "seed": 20261114,
+    "timing": "perf_counter around cursor.execute plus full fetchall; excludes hashing, EXPLAIN, DDL and ANALYZE",
+    "cache": "warmed, one dedicated server; no cache flushing; same connection and fixed settings",
+    "statistics": "ANALYZE TABLE after restore and index changes; persistent stats recorded",
+    "order": "baseline first and last; candidate designs shuffled with fixed seed; cases shuffled within measured rounds",
+    "equivalence": "every timed/warm result compared to baseline rows by canonical SHA-256",
+    "space": "mysql.innodb_index_stats size pages times innodb_page_size after ANALYZE",
+    "retention": "no required or redundant indexes removed; optional designs need >=15% and >=1ms median improvement, no >=15% and >=1ms regression on their tested cases",
+    "source_mutations": false,
+    "common_parameters": {
+      "port_code": null,
+      "hs2_code": null,
+      "start_ym": 201901,
+      "end_ym": 202512,
+      "row_limit": 20,
+      "selected_ym": 202503,
+      "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+      "minimum_streak": 3,
+      "diversification_dimension": "country"
+    }
+  },
+  "data_sha256": "441742afdabbc484107df004a4d7e19e19606e319a490d070d80261530e1980a"
+}

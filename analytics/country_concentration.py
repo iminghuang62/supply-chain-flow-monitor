@@ -17,7 +17,7 @@ from pipeline.mysql_connection import connect_project_database
 from pipeline.scope import ROOT, load_frozen_scope
 
 
-OUTPUT = Path("reports/generated/phase9_3")
+OUTPUT = Path("reports/generated/phase9/step_3")
 
 
 def ratio(numerator, denominator, multiplier=1):
@@ -218,20 +218,20 @@ def run():
              *[f"| {r['port_code']} | {r['hs2_code']} | {r['period']} | {r['top_country_code']} | "
                f"{r['top_country_share_pct']:.2f} | {r['hhi_0_to_1']:.4f} | {r['total_import_value_usd']:,} |" for r in ranked[:10]],
              "", "## Outputs and reproducibility", "",
-             "- [Monthly concentration table](generated/phase9_3/country_concentration.csv).",
-             "- [Individual country values and shares](generated/phase9_3/country_shares.csv), linked to `flow_id` and `summary_id`.",
-             "- [Per-series summaries](generated/phase9_3/series_concentration_summary.csv).",
-             "- [Fact input snapshot](generated/phase9_3/country_fact_snapshot.csv), [mart reconciliation snapshot](generated/phase9_3/mart_snapshot.csv) and [run metadata with input hashes](phase9_3_concentration_results.json).", "",
+             "- [Monthly concentration table](generated/phase9/step_3/country_concentration.csv).",
+             "- [Individual country values and shares](generated/phase9/step_3/country_shares.csv), linked to `flow_id` and `summary_id`.",
+             "- [Per-series summaries](generated/phase9/step_3/series_concentration_summary.csv).",
+             "- [Fact input snapshot](generated/phase9/step_3/country_fact_snapshot.csv), [mart reconciliation snapshot](generated/phase9/step_3/mart_snapshot.csv) and [run metadata with input hashes](phase9_3_concentration_results.json).", "",
              "From the project directory in PowerShell:", "", "```powershell",
              "py -m analytics.country_concentration",
              "py -m unittest discover -s tests -p test_country_concentration.py -v", "```", "",
-             f"Scope hash: `{scope.sha256}`. Keep the detailed `reports/generated/phase9_3/` files "
+             f"Scope hash: `{scope.sha256}`. Keep the detailed `reports/generated/phase9/step_3/` files "
              "with this report when sharing results. No MySQL rows were modified. "
              "Series eligibility (9.4), baseline specification and held-out evaluation remain subsequent tasks.", ""]
     atomic_write(ROOT / "reports/phase9_3_concentration_report.md", "\n".join(lines).encode("utf-8"))
     print(f"Phase 9.3 complete: {len(facts):,} country facts; {len(table):,} groups; "
           f"{len(valid):,} defined concentration groups; {len(table)-len(valid)} zero-total groups.")
-    print("Results: reports/phase9_3_concentration_report.md and reports/generated/phase9_3/country_concentration.csv")
+    print("Results: reports/phase9_3_concentration_report.md and reports/generated/phase9/step_3/country_concentration.csv")
     return metadata
 
 

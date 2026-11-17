@@ -54,10 +54,10 @@ Sorted by HHI descending, then USD total descending to show larger groups first 
 
 ## Outputs and reproducibility
 
-- [Monthly concentration table](generated/phase9_3/country_concentration.csv).
-- [Individual country values and shares](generated/phase9_3/country_shares.csv), linked to `flow_id` and `summary_id`.
-- [Per-series summaries](generated/phase9_3/series_concentration_summary.csv).
-- [Fact input snapshot](generated/phase9_3/country_fact_snapshot.csv), [mart reconciliation snapshot](generated/phase9_3/mart_snapshot.csv) and [run metadata with input hashes](phase9_3_concentration_results.json).
+- [Monthly concentration table](generated/phase9/step_3/country_concentration.csv).
+- [Individual country values and shares](generated/phase9/step_3/country_shares.csv), linked to `flow_id` and `summary_id`.
+- [Per-series summaries](generated/phase9/step_3/series_concentration_summary.csv).
+- [Fact input snapshot](generated/phase9/step_3/country_fact_snapshot.csv), [mart reconciliation snapshot](generated/phase9/step_3/mart_snapshot.csv) and [run metadata with input hashes](phase9_3_concentration_results.json).
 
 From the project directory in PowerShell:
 
@@ -66,4 +66,4 @@ py -m analytics.country_concentration
 py -m unittest discover -s tests -p test_country_concentration.py -v
 ```
 
-Scope hash: `5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7`. Keep the detailed `reports/generated/phase9_3/` files with this report when sharing results. No MySQL rows were modified. Series eligibility (9.4), baseline specification and held-out evaluation remain subsequent tasks.
+Scope hash: `5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7`. Keep the detailed `reports/generated/phase9/step_3/` files with this report when sharing results. No MySQL rows were modified. Series eligibility (9.4), baseline specification and held-out evaluation remain subsequent tasks.

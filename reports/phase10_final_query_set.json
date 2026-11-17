@@ -1,0 +1,57 @@
+{
+  "phase": "10.9",
+  "status": "complete",
+  "selected_query_count": 7,
+  "selection_basis": "All seven task-defined application questions are correct and validated; five historical and two model-result queries.",
+  "queries": [
+    {
+      "id": "Q1",
+      "sql_file": "queries/01_monthly_trend.sql",
+      "sql_sha256": "9503106ea418bd8d6ec035bd14c9e3a4faca31d487c0aec630f8aa93516266c9",
+      "question": "Monthly port-HS2 trend"
+    },
+    {
+      "id": "Q2",
+      "sql_file": "queries/02_country_dependency.sql",
+      "sql_sha256": "9f31bbf89950937114965e0c0be516f929ca487ab533f17d72c93d331625e995",
+      "question": "Which commodities depend most on one origin country within the selected ports and months?"
+    },
+    {
+      "id": "Q3",
+      "sql_file": "queries/03_yoy_declines.sql",
+      "sql_sha256": "5fa826b49baf0fbf0f923750bcfd67abd77d4d64e768ade9fa4c0c8e8f7b7028",
+      "question": "Which observed port-HS2 months have the largest year-over-year percentage import-value declines?"
+    },
+    {
+      "id": "Q4",
+      "sql_file": "queries/04_persistent_declines.sql",
+      "sql_sha256": "8d1ad2ab72a163b7c1eb00713d762dca87bdb3ea8766df2c92fb33cc4b626fba",
+      "question": "Which port-HS2 series have maximal runs of at least three consecutive months of YoY declines?"
+    },
+    {
+      "id": "Q5",
+      "sql_file": "queries/05_port_diversification.sql",
+      "sql_sha256": "153998f4f61a8ca3dd75ba655de74342e9343ffa65a2601acde782a014edb440",
+      "question": "Which ports are most diversified by observed origin-country or commodity import-value shares?"
+    },
+    {
+      "id": "Q6",
+      "sql_file": "queries/06_ranked_anomalies.sql",
+      "sql_sha256": "436afc07bf3c9b66d8d8d0c8e4cd78bde63c414ab0e1c3a17328943b797825da",
+      "question": "What are the highest-ranked flagged anomalies for one selected month and explicit model version?"
+    },
+    {
+      "id": "Q7",
+      "sql_file": "queries/07_forecast_differences.sql",
+      "sql_sha256": "d30f4ebfd239e9b84d160c2e832a42af76612f2e811a5c431ae9c8ccdc903b31",
+      "question": "Which forecasts have the largest absolute USD differences from their recorded actuals, with model version?"
+    }
+  ],
+  "validation_companions_count_as_additional_queries": false,
+  "Q5_dimensions": "country and commodity modes of one parameterized query",
+  "use_for": [
+    "dashboard",
+    "physical-design experiments",
+    "project report"
+  ]
+}

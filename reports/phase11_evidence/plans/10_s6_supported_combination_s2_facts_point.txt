@@ -1,0 +1,5 @@
+-> Group aggregate: sum(f.general_import_value_usd), sum(f.vessel_shipping_weight_kg), sum(f.air_shipping_weight_kg), sum(f.containerized_vessel_shipping_weight_kg), count(distinct f.country_id), count(f.vessel_shipping_weight_kg), count(f.air_shipping_weight_kg), count(f.containerized_vessel_shipping_weight_kg)  (cost=625 rows=84) (actual time=0.177..6.73 rows=84 loops=1)
+    -> Nested loop inner join  (cost=383 rows=1049) (actual time=0.0883..5.46 rows=1260 loops=1)
+        -> Filter: (((t.report_year * 100) + t.report_month) between 201901 and 202512)  (cost=8.65 rows=84) (actual time=0.0287..0.108 rows=84 loops=1)
+            -> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.026..0.0531 rows=84 loops=1)
+        -> Index lookup on f using p11_fact_pcp (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=3.23 rows=12.5) (actual time=0.0517..0.0612 rows=15 loops=84)

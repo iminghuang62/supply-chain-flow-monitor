@@ -1,0 +1,16 @@
+{
+  "phase": "10.8",
+  "status": "complete",
+  "query_count": 7,
+  "documentation": "SQL headers and per-query reports include all required notes and checked examples",
+  "isolated_edge_tests": "pass",
+  "queries": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ]
+}

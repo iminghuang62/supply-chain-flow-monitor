@@ -1,0 +1,100 @@
+{
+  "phase": "10.7",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:50.401145+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/07_forecast_differences.sql",
+  "sql_sha256": "d30f4ebfd239e9b84d160c2e832a42af76612f2e811a5c431ae9c8ccdc903b31",
+  "notes": {
+    "question": "Which forecasts have the largest absolute USD differences from their recorded actuals, with model version?",
+    "sources": "flow_forecasts, monthly mart, optional flow_anomalies and three dimensions",
+    "joins": "Forecast -> summary -> dimensions; LEFT JOIN unique anomaly.forecast_id preserves unscored forecasts without multiplying rows.",
+    "grouping": "None: one forecast row for the explicit version.",
+    "filters": "Explicit model_version, inclusive range, optional port/HS2, bound row limit.",
+    "sorting": "Absolute USD difference descending, port, HS2, period, forecast ID.",
+    "units": "USD actual/prediction/difference/bounds and UTC forecast scoring time.",
+    "missing_zero": "Prefer historical scored snapshot including zero; unscored rows use observed live mart actual labelled live_mart_unscored. Revision flags prevent silent substitution."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 20,
+      "path": "reports/generated/phase10/step_7/checked_output.csv",
+      "sha256": "a90ee569fefe43064f3b4cf8af97df29c67aa5c7352c31b63ee59c094201f98c",
+      "checked_example": [
+        {
+          "forecast_id": 349,
+          "summary_id": 2342,
+          "port_code": "1012",
+          "port_name": "JFK INTERNATIONAL AIRPORT, NY",
+          "hs2_code": "71",
+          "hs2_description": "NATURAL OR CULTURED PEARLS, PRECIOUS OR SEMIPRECIOUS STONES, PRECIOUS METALS; PRECIOUS METAL CLAD METALS, ARTICLES THEREOF; IMITATION JEWELRY; COIN",
+          "period": "2025-01",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_source": "scored_snapshot",
+          "actual_value_usd": "24327343584",
+          "current_actual_usd": "24327343584",
+          "actual_revised": 0,
+          "predicted_value": "1719782007.00",
+          "difference_usd": "22607561577.00",
+          "prediction_lower_bound": "0.00",
+          "prediction_upper_bound": "5447028227.00",
+          "forecast_scored_at": "2026-11-13 03:03:00.149155"
+        },
+        {
+          "forecast_id": 350,
+          "summary_id": 2343,
+          "port_code": "1012",
+          "port_name": "JFK INTERNATIONAL AIRPORT, NY",
+          "hs2_code": "71",
+          "hs2_description": "NATURAL OR CULTURED PEARLS, PRECIOUS OR SEMIPRECIOUS STONES, PRECIOUS METALS; PRECIOUS METAL CLAD METALS, ARTICLES THEREOF; IMITATION JEWELRY; COIN",
+          "period": "2025-02",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_source": "scored_snapshot",
+          "actual_value_usd": "19634464288",
+          "current_actual_usd": "19634464288",
+          "actual_revised": 0,
+          "predicted_value": "1493146758.00",
+          "difference_usd": "18141317530.00",
+          "prediction_lower_bound": "0.00",
+          "prediction_upper_bound": "5220392978.00",
+          "forecast_scored_at": "2026-11-13 03:03:00.149155"
+        },
+        {
+          "forecast_id": 3147,
+          "summary_id": 5368,
+          "port_code": "3901",
+          "port_name": "CHICAGO, IL",
+          "hs2_code": "29",
+          "hs2_description": "ORGANIC CHEMICALS",
+          "period": "2025-03",
+          "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e",
+          "actual_source": "scored_snapshot",
+          "actual_value_usd": "17524854856",
+          "current_actual_usd": "17524854856",
+          "actual_revised": 0,
+          "predicted_value": "386101822.00",
+          "difference_usd": "17138753034.00",
+          "prediction_lower_bound": "0.00",
+          "prediction_upper_bound": "1300482995.00",
+          "forecast_scored_at": "2026-11-13 03:03:00.149155"
+        }
+      ]
+    }
+  ],
+  "source_comparison": null,
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

@@ -1,0 +1,12 @@
+-> Sort: p.port_code, h.hs2_code, t.report_year, t.report_month  (actual time=178..191 rows=25200 loops=1)
+    -> Stream results  (cost=11373 rows=25200) (actual time=0.141..129 rows=25200 loops=1)
+        -> Nested loop inner join  (cost=11373 rows=25200) (actual time=0.133..95.8 rows=25200 loops=1)
+            -> Inner hash join (no condition)  (cost=2553 rows=25200) (actual time=0.119..5.08 rows=25200 loops=1)
+                -> Filter: (((t.report_year * 100) + t.report_month) between 201901 and 202512)  (cost=0.0306 rows=84) (actual time=0.0119..0.138 rows=84 loops=1)
+                    -> Covering index scan on t using uq_time_year_month  (cost=0.0306 rows=84) (actual time=0.0096..0.0583 rows=84 loops=1)
+                -> Hash
+                    -> Inner hash join (no condition)  (cost=32 rows=300) (actual time=0.033..0.0592 rows=300 loops=1)
+                        -> Table scan on h  (cost=0.151 rows=20) (actual time=0.0031..0.0114 rows=20 loops=1)
+                        -> Hash
+                            -> Table scan on p  (cost=1.75 rows=15) (actual time=0.0144..0.0202 rows=15 loops=1)
+            -> Single-row index lookup on m using uq_monthly_business_key (port_id = p.port_id, commodity_id = h.commodity_id, period_id = t.period_id)  (cost=0.25 rows=1) (actual time=0.00339..0.00342 rows=1 loops=25200)

@@ -1,0 +1,50 @@
+{
+  "machine": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+    "logical_cpus": 16,
+    "python": "3.14.2 (tags/v3.14.2:df79316, Dec  5 2025, 17:18:21) [MSC v.1944 64 bit (AMD64)]",
+    "physical_memory_bytes": 16869351424
+  },
+  "source_settings": {
+    "version": "26.7.0",
+    "version_comment": "MySQL Community Server - GPL",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "innodb_buffer_pool_size": 134217728,
+    "innodb_page_size": 16384,
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on",
+    "innodb_stats_persistent": 1,
+    "innodb_stats_persistent_sample_pages": 20,
+    "tmp_table_size": 26214400,
+    "max_heap_table_size": 16777216,
+    "sort_buffer_size": 262144,
+    "join_buffer_size": 262144,
+    "innodb_flush_log_at_trx_commit": 1,
+    "sync_binlog": 1,
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_0900_ai_ci"
+  },
+  "lab_settings": {
+    "version": "26.7.0",
+    "version_comment": "MySQL Community Server - GPL",
+    "sql_mode": "ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION",
+    "innodb_buffer_pool_size": 134217728,
+    "innodb_page_size": 16384,
+    "optimizer_switch": "index_merge=on,index_merge_union=on,index_merge_sort_union=on,index_merge_intersection=on,engine_condition_pushdown=on,index_condition_pushdown=on,mrr=on,mrr_cost_based=on,block_nested_loop=on,batched_key_access=off,materialization=on,semijoin=on,loosescan=on,firstmatch=on,duplicateweedout=on,subquery_materialization_cost_based=on,use_index_extensions=on,condition_fanout_filter=on,derived_merge=on,use_invisible_indexes=off,skip_scan=on,hash_join=on,subquery_to_derived=off,prefer_ordering_index=on,hypergraph_optimizer=off,derived_condition_pushdown=on,hash_set_operations=on",
+    "innodb_stats_persistent": 1,
+    "innodb_stats_persistent_sample_pages": 20,
+    "tmp_table_size": 16777216,
+    "max_heap_table_size": 16777216,
+    "sort_buffer_size": 262144,
+    "join_buffer_size": 262144,
+    "innodb_flush_log_at_trx_commit": 1,
+    "sync_binlog": 1,
+    "character_set_server": "utf8mb4",
+    "collation_server": "utf8mb4_0900_ai_ci"
+  },
+  "binary_version": "C:\\Program Files\\MySQL\\MySQL Server 26.7\\bin\\mysqld.exe  Ver 26.7.0 for Win64 on x86_64 (MySQL Community Server - GPL)",
+  "port": 61639,
+  "datadir": "database/local/phase11_20261115T075455822399Z",
+  "snapshot": "reports/generated/phase11/snapshots/20261115T075123236491Z",
+  "parent_experiment_directory": "reports/generated/phase11/runs/20261115T075455822399Z"
+}

@@ -1,0 +1,76 @@
+{
+  "phase": "10.4",
+  "status": "complete",
+  "checked_at_utc": "2026-11-15T04:21:39.794112+00:00",
+  "read_only": true,
+  "scope_sha256": "5b99bbffbaafeda6c965e0bab2d053b54f7c50d67f7bb046bf82b4b75f2548b7",
+  "sql_file": "queries/04_persistent_declines.sql",
+  "sql_sha256": "8d1ad2ab72a163b7c1eb00713d762dca87bdb3ea8766df2c92fb33cc4b626fba",
+  "notes": {
+    "question": "Which port-HS2 series have maximal runs of at least three consecutive months of YoY declines?",
+    "sources": "Validated monthly mart and dimensions; identical Q3 calendar-change CTE.",
+    "joins": "Same exact-calendar YoY self-join as Q3, then gaps/islands grouping by calendar index minus row number.",
+    "grouping": "Port-HS2 and maximal consecutive decline island; return start, end, length, worst/mean monthly percentages.",
+    "filters": "Runs wholly inside selected range; optional port/HS2; minimum_streak >=3; bound row limit.",
+    "sorting": "Run length descending, worst percentage ascending, port, HS2 and start.",
+    "units": "Calendar months and unweighted monthly YoY percentage summaries.",
+    "missing_zero": "A missing or non-declining month breaks a run. Missing months are not bridged; zero bases do not form declines."
+  },
+  "validation": "exact rows and ordering match independent Python grouping/ranking over raw database tables",
+  "outputs": [
+    {
+      "parameters": {
+        "port_code": null,
+        "hs2_code": null,
+        "start_ym": 201901,
+        "end_ym": 202512,
+        "row_limit": 20,
+        "minimum_streak": 3,
+        "diversification_dimension": "country",
+        "selected_ym": 202503,
+        "model_version": "sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e"
+      },
+      "rows": 20,
+      "path": "reports/generated/phase10/step_4/checked_output.csv",
+      "sha256": "5f949df198dd75b686de6def901b8d2b71c6df3903549ec0b38577281f025b1a",
+      "checked_example": [
+        {
+          "port_code": "1601",
+          "port_name": "CHARLESTON, SC",
+          "hs2_code": "76",
+          "hs2_description": "ALUMINUM AND ARTICLES THEREOF",
+          "decline_start": "2023-02",
+          "decline_end": "2025-08",
+          "consecutive_months": 31,
+          "worst_yoy_growth_pct": "-52.737761269601",
+          "mean_yoy_growth_pct": "-25.994892290469"
+        },
+        {
+          "port_code": "1003",
+          "port_name": "NEWARK, NJ",
+          "hs2_code": "61",
+          "hs2_description": "ARTICLES OF APPAREL AND CLOTHING ACCESSORIES, KNITTED OR CROCHETED",
+          "decline_start": "2022-10",
+          "decline_end": "2025-03",
+          "consecutive_months": 30,
+          "worst_yoy_growth_pct": "-53.962862150202",
+          "mean_yoy_growth_pct": "-19.862130141312"
+        },
+        {
+          "port_code": "3801",
+          "port_name": "DETROIT, MI",
+          "hs2_code": "94",
+          "hs2_description": "FURNITURE;BEDDING,MATTRESSES,SUPPORTS,CUSHIONS,STUFFED FURNISH;LUMINAIRES,LIGHTING FITTINGS,NESOI;ILLUMINATED SIGNS,NAME-PLATES ETC;PREFAB BUILDINGS",
+          "decline_start": "2023-08",
+          "decline_end": "2025-12",
+          "consecutive_months": 29,
+          "worst_yoy_growth_pct": "-40.846292956303",
+          "mean_yoy_growth_pct": "-23.446129621719"
+        }
+      ]
+    }
+  ],
+  "source_comparison": null,
+  "mismatched_rows": 0,
+  "step10_8": "query notes and edge-case checks recorded as this query was written"
+}

@@ -18,7 +18,7 @@ from pipeline.mysql_connection import connect_project_database
 from pipeline.scope import ROOT, load_frozen_scope
 
 
-OUTPUT = Path("reports/generated/phase9_1")
+OUTPUT = Path("reports/generated/phase9/step_1")
 WINDOW = 6
 SHIFT_THRESHOLD = 2.0
 
@@ -268,12 +268,12 @@ def run():
                if seasonal_available else "No complete nonzero annual profiles are available for seasonal comparison."), "",
               f"The level-shift screen flags {len(ranked)} series for review. The table below lists the largest ratios in either direction; those flags do not establish why a shift occurred or whether it should be considered anomalous.", "",
               "## Figures and series notes", "",
-              "- [Monthly totals](generated/phase9_1/monthly_import_trend.png): observed values across the frozen scope, USD billions.",
-              "- [Coverage](generated/phase9_1/month_coverage.png): missing, observed zero and observed positive are separate states.",
-              "- [Seasonal profiles](generated/phase9_1/seasonal_profiles.png): each complete nonzero year is divided by its own monthly mean before averaging by calendar month. Missing or all-zero years are excluded; unavailable ratios remain missing.",
-              "- [All 300 series](generated/phase9_1/all_series_trends.pdf): one panel per frozen port-HS2 series; gaps stay gaps. Dotted lines mark review candidates.",
-              "- [Series notes](generated/phase9_1/series_notes.csv): coverage, zero counts, first/last observed dates, first/last 12-calendar-month means, lag-12 log1p correlation and strongest level-shift screen per series.",
-              "- [Seasonal values](generated/phase9_1/seasonal_profiles.csv) and [level-shift candidates](generated/phase9_1/level_shift_candidates.csv).", "",
+              "- [Monthly totals](generated/phase9/step_1/monthly_import_trend.png): observed values across the frozen scope, USD billions.",
+              "- [Coverage](generated/phase9/step_1/month_coverage.png): missing, observed zero and observed positive are separate states.",
+              "- [Seasonal profiles](generated/phase9/step_1/seasonal_profiles.png): each complete nonzero year is divided by its own monthly mean before averaging by calendar month. Missing or all-zero years are excluded; unavailable ratios remain missing.",
+              "- [All 300 series](generated/phase9/step_1/all_series_trends.pdf): one panel per frozen port-HS2 series; gaps stay gaps. Dotted lines mark review candidates.",
+              "- [Series notes](generated/phase9/step_1/series_notes.csv): coverage, zero counts, first/last observed dates, first/last 12-calendar-month means, lag-12 log1p correlation and strongest level-shift screen per series.",
+              "- [Seasonal values](generated/phase9/step_1/seasonal_profiles.csv) and [level-shift candidates](generated/phase9/step_1/level_shift_candidates.csv).", "",
               "## Interpretation rules", "",
               "Trend comparison uses the first and last 12 calendar months only when both windows are complete. If the first window's mean is zero, its ratio is undefined, not infinity.", "",
               "Lag-12 correlation pairs observed values exactly 12 calendar months apart after log1p transformation; it requires at least 12 pairs and nonzero variance. It is descriptive: persistence or trend can also create correlation, so it does not prove seasonality.", "",
@@ -284,7 +284,7 @@ def run():
               "", "## Reproducibility and next steps", "", "Run from the project directory in PowerShell:", "",
               "```powershell", "py -m analytics.explore_monthly_mart", "```", "",
               "Install plotting dependencies if needed with `py -m pip install -r requirements-analytics.txt`.", "",
-              f"Scope hash: `{scope.sha256}`. Input CSV hash: `{metadata['input_csv_sha256']}`. The exported [mart snapshot](generated/phase9_1/mart_snapshot.csv) and [run metadata](phase9_1_eda_results.json) identify the analyzed inputs. Generated figures and detailed CSVs are local artifacts under `reports/generated/phase9_1/`; package that directory when sharing the report.", "",
+              f"Scope hash: `{scope.sha256}`. Input CSV hash: `{metadata['input_csv_sha256']}`. The exported [mart snapshot](generated/phase9/step_1/mart_snapshot.csv) and [run metadata](phase9_1_eda_results.json) identify the analyzed inputs. Generated figures and detailed CSVs are local artifacts under `reports/generated/phase9/step_1/`; package that directory when sharing the report.", "",
               "This exploration describes the full frozen 2019-2025 window. It has not trained a model, performed held-out evaluation, or written forecast/anomaly rows. For the later evaluation, specify the split and baseline independently, fit transformations and thresholds on training data only, and do not tune them using held-out outcomes or the full-window review candidates. No future or missing months have been manufactured as zero-valued actuals. Growth rates, country concentration, eligibility, forecasting and anomaly scoring remain later Phase 9 steps.", ""]
     atomic_write(ROOT / "reports/phase9_1_eda_report.md", "\n".join(report).encode("utf-8"))
     print(f"Phase 9.1 complete: {len(panel)} series, {len(rows):,} observed months, "
