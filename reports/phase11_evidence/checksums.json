@@ -1,0 +1,24 @@
+{
+  "scope": "representative subset",
+  "data_sha256": "441742afdabbc484107df004a4d7e19e19606e319a490d070d80261530e1980a",
+  "files": {
+    "README.md": "e0ce17472712208aa5754a064b8b004f0423a63b00ddcc97da139055ef995d2f",
+    "representative_cases.json": "d6b55dd515f0b5576c1ca0c0a9c164a966a0d0eb6f9c971d2397db1214254e77",
+    "snapshot_manifest.json": "e8bcc52299fec075fe50ec1c6406942a677beed4ce90df151caf216d0b75af4e",
+    "first_pass_environment.json": "bfa19ba1fc23381f5280c43dfe9a155623e9adf30e0291dfbba76970f5a16025",
+    "followup_environment.json": "356e9df49c7703e940d3cb85af08b7feb07f83571a64b51a6f2072a48e13a3b8",
+    "comparison.png": "cd6b150b84f85da1c54e21c327e64b465fe09bd96d11e33165c96517ec78cd4f",
+    "plans/01_s2_baseline_facts_point.txt": "c1e99d2da2d61a0a3e49833103e72973b4f7d7977548f7d1e1ce55091cc72bbc",
+    "plans/02_s2_fact_pcp_facts_point.txt": "c7c39209fc64d6bccb5dda56a578cbcccefa8c32f260438737d701e85e899887",
+    "plans/03_s3_baseline_anomaly_march.txt": "a4c17803c71ab5b8ca50748ed0734c1bd529d273fd786714e6753f9ca5953290",
+    "plans/04_s3_baseline_after_anomaly_march.txt": "08f4dd3411ad77a36fd2874ed39921f744fb876c3c65188cec411b8361b76946",
+    "plans/05_s3_absolute_only_anomaly_march.txt": "c98f8af59309beacc57f2f693845b83c23d4d8331a374e1e68064b47175266a6",
+    "plans/06_s4_baseline_facts_all_full.txt": "aa4847506fcdf92a6a9e37e2d5acfb8624eda7663e380254ceff7f1db9a3e5f1",
+    "plans/07_s4_baseline_mart_all_full.txt": "9b3a25a28554d5dd4d8b749bbeef0d67080462e0556e8087eaeecb1f139a23cb",
+    "plans/08_s5_baseline_point_month.txt": "b914ebc0c064efa3f4e0672eb71e7e653f853aacc33664d75b1fc55d44902cd9",
+    "plans/09_s6_required_control_s2_facts_point.txt": "ddab7b64fd766e8c2724e4ca060162088f83ed21cd576768ad6af2297c4b6680",
+    "plans/10_s6_supported_combination_s2_facts_point.txt": "eaef5c920fc01fcb4446eb9681a0dcdf2425e168b3fb60c3438ae6245f44e531",
+    "plans/11_s6_required_control_s3_anomaly_march.txt": "05399dd877438c5f33416f744e6184a9fefa75ecfe64d4913f443d5cd5a8a4da",
+    "plans/12_s6_supported_combination_s3_anomaly_march.txt": "7e0ef1692cfc251bcf6af25288dc546e2ab9d023498d85383c22605a04aeb475"
+  }
+}

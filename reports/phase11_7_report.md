@@ -64,3 +64,29 @@ The source database retains its original required indexes and data. Trial succes
 | s5_point_month | 17.672 | 18.043 | -0.371 |
 
 The follow-up control was slower than the original pass across several cases. Keep each candidate paired with its own pass's control; do not mix absolute timings across passes. Anomaly gains were smaller in the follow-up than in the isolated first-pass trials and are not a universal speed guarantee. The retained lab combination satisfies the stated no-material-regression check; production adoption still needs validation under its actual load.
+
+## Shared evidence and verification
+
+`reports/generated/phase11/` is ignored by Git. A clone includes the
+[representative evidence](phase11_evidence/README.md): 12 original plans and
+84 recorded timings, with environment details and a frozen snapshot manifest.
+
+Repository-only verification (Python standard library; no MySQL or `.env`):
+
+```powershell
+py experiments/verify_phase11_delivery.py --representative
+```
+
+For complete evidence, obtain the entire `reports/generated/phase11/` folder
+privately and place it at the same path in the checkout. Keep both run
+subdirectories and the snapshots; the later run does not replace the first.
+Then install the project dependencies and run:
+
+```powershell
+py -m experiments.verify_physical_design
+```
+
+This checks recorded plans, timing summaries and result equivalence without
+starting MySQL. It does not re-execute SQL or reproduce identical timings.
+See the representative README for original-snapshot rerun instructions.
+Do not run `freeze` to verify the old snapshot: it creates a new snapshot.

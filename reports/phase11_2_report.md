@@ -73,3 +73,29 @@ The following numbers are measured warmed execute-and-fetch medians; plan excerp
 The required-only plan reads the commodity index then filters port. The port/commodity candidates reduce unrelated fact reads. The three-column candidate can drive from ordered time periods and seek port, commodity and period together, whereas the two-column candidate still joins calendar rows for the selected facts. The actual saved loops and sort nodes, rather than index names alone, establish these differences.
 
 Commodity-only median: required 118.30 ms, commodity-first alternative 140.11 ms. A column-order alternative can improve one case and regress another; the retention rule checks both. Added mart prefixes duplicate the protected unique key and are rejected even if small timing variations appear.
+
+## Shared evidence and verification
+
+`reports/generated/phase11/` is ignored by Git. A clone includes the
+[representative evidence](phase11_evidence/README.md): 12 original plans and
+84 recorded timings, with environment details and a frozen snapshot manifest.
+
+Repository-only verification (Python standard library; no MySQL or `.env`):
+
+```powershell
+py experiments/verify_phase11_delivery.py --representative
+```
+
+For complete evidence, obtain the entire `reports/generated/phase11/` folder
+privately and place it at the same path in the checkout. Keep both run
+subdirectories and the snapshots; the later run does not replace the first.
+Then install the project dependencies and run:
+
+```powershell
+py -m experiments.verify_physical_design
+```
+
+This checks recorded plans, timing summaries and result equivalence without
+starting MySQL. It does not re-execute SQL or reproduce identical timings.
+See the representative README for original-snapshot rerun instructions.
+Do not run `freeze` to verify the old snapshot: it creates a new snapshot.

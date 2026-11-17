@@ -51,8 +51,8 @@ Phase 9.1 already explored the full dataset, including 2025. This is therefore a
 
 ## Outputs and reproduction
 
-- [Series eligibility table](generated/phase9_4/series_eligibility.csv): training coverage, consecutive history, recency, seasonal anchors, selected method, reason and holdout coverage.
-- [Input snapshot](generated/phase9_4/mart_snapshot.csv) and [run metadata](phase9_4_eligibility_results.json), including the policy, scope and input hashes.
+- [Series eligibility table](generated/phase9/step_4/series_eligibility.csv): training coverage, consecutive history, recency, seasonal anchors, selected method, reason and holdout coverage.
+- [Input snapshot](generated/phase9/step_4/mart_snapshot.csv) and [run metadata](phase9_4_eligibility_results.json), including the policy, scope and input hashes.
 
 From the project directory in PowerShell:
 
@@ -61,4 +61,4 @@ py -m analytics.series_eligibility
 py -m unittest discover -s tests -p test_series_eligibility.py -v
 ```
 
-Policy SHA-256: `7095761e8080d7ed782eff65c1189f60a81a52c154b1d3b9616b419d7ee6d313`. Input snapshot SHA-256: `caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c`. No database rows changed. Package `reports/generated/phase9_4/` with this report when sharing results. The next task is 9.5: formal baseline and uncertainty specification.
+Policy SHA-256: `7095761e8080d7ed782eff65c1189f60a81a52c154b1d3b9616b419d7ee6d313`. Input snapshot SHA-256: `caa29d6346d1f5946cf1b9ef803528bd43d438c06fce8fd6807965f519621f4c`. No database rows changed. Package `reports/generated/phase9/step_4/` with this report when sharing results. The next task is 9.5: formal baseline and uncertainty specification.

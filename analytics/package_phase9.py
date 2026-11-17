@@ -38,7 +38,7 @@ def public_files(folder):
         paths.update(p for p in ROOT.glob(pattern) if p.is_file())
     paths.update(ROOT / name for name in [".gitattributes", "requirements.txt", "requirements-analytics.txt"])
     for step in (1,2,3,4):
-        paths.update(p for p in (ROOT / f"reports/generated/phase9_{step}").rglob("*") if p.is_file())
+        paths.update(p for p in (ROOT / f"reports/generated/phase9/step_{step}").rglob("*") if p.is_file())
     paths.update(p for p in folder.rglob("*") if p.is_file())
     for path in paths:
         if not path.resolve().is_relative_to(ROOT.resolve()) or path.name.startswith(".env") or ".aws" in path.parts:

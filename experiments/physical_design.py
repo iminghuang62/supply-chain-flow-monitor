@@ -26,6 +26,7 @@ import mysql.connector
 from analytics.phase9_common import digest, immutable, serializable
 from pipeline.extract_mvp import atomic_write, json_bytes
 from pipeline.mysql_connection import connect_project_database
+from pipeline.mysql_runtime import isolated_mysql_socket
 from pipeline.scope import ROOT
 
 
@@ -513,6 +514,11 @@ def judge_candidate(before,after,design,required):
 
 
 def run_lab(binary,refine=False):
+    with isolated_mysql_socket() as mysql_socket:
+        return _run_lab(binary,refine,mysql_socket)
+
+
+def _run_lab(binary,refine,mysql_socket):
     snapshot,manifest=load_snapshot()
     stamp=datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     folder=BASE/"runs"/stamp;folder.mkdir(parents=True)
@@ -537,10 +543,10 @@ def run_lab(binary,refine=False):
     try:
         with log.open("ab" if refine else "wb") as output:
             if not refine:
-                subprocess.run([str(binary),"--no-defaults","--initialize-insecure",f"--basedir={binary.parent.parent}",f"--datadir={local/'data'}"],
+                subprocess.run([str(binary),"--no-defaults","--initialize-insecure",f"--basedir={binary.parent.parent}",f"--datadir={local/'data'}",f"--socket={mysql_socket}"],
                                stdout=output,stderr=output,check=True,timeout=120,**flags)
             server=subprocess.Popen([str(binary),"--no-defaults",f"--basedir={binary.parent.parent}",f"--datadir={local/'data'}",
-                                     "--bind-address=127.0.0.1",f"--port={port}","--mysqlx=OFF","--skip-log-bin",
+                                     f"--socket={mysql_socket}","--bind-address=127.0.0.1",f"--port={port}","--mysqlx=OFF","--skip-log-bin",
                                      f"--innodb-buffer-pool-size={manifest['settings']['innodb_buffer_pool_size']}"],stdout=output,stderr=output,**flags)
         deadline=time.monotonic()+60
         while time.monotonic()<deadline:
@@ -559,7 +565,7 @@ def run_lab(binary,refine=False):
         verify_data(c,manifest);protected_indexes(c,manifest)
         lab_settings=scalar_settings(c)
         immutable(folder/"environment.json",json_bytes({"machine":machine(),"source_settings":manifest["settings"],"lab_settings":lab_settings,
-                                                       "binary_version":version,"port":port,"datadir":local.relative_to(ROOT).as_posix(),"snapshot":snapshot.relative_to(ROOT).as_posix(),
+                                                       "binary_version":version,"port":port,"socket":mysql_socket,"datadir":local.relative_to(ROOT).as_posix(),"snapshot":snapshot.relative_to(ROOT).as_posix(),
                                                        "parent_experiment_directory":parent.relative_to(ROOT).as_posix() if parent else None}))
         print("Copied snapshot verified; starting warmed design experiments.",flush=True)
         if refine:

@@ -79,3 +79,29 @@ period_id is on port_commodity_monthly; anomaly_score is on flow_anomalies. One 
 The required-only controls changed join order: the initial plan starts with forecasts and probes anomalies; the later control starts by filtering anomalies before looking up forecasts. Thus part of the elapsed-time change occurs without any new index. Refreshed sampled estimates can alter that choice; cache/load variability is also not excluded. The result is not evidence that an unused month or version index caused the gain.
 
 The anomaly expression-index plan uses its is_anomaly prefix to retrieve flagged rows, but the complete ABS(score)/ABS(residual)/cross-table tie ordering still has a Sort node. A signed-score index and the expression index both provide filtering access here; do not claim that either eliminates the full leaderboard sort. Candidates not used in a material-gain plan are excluded by the conservative attribution check.
+
+## Shared evidence and verification
+
+`reports/generated/phase11/` is ignored by Git. A clone includes the
+[representative evidence](phase11_evidence/README.md): 12 original plans and
+84 recorded timings, with environment details and a frozen snapshot manifest.
+
+Repository-only verification (Python standard library; no MySQL or `.env`):
+
+```powershell
+py experiments/verify_phase11_delivery.py --representative
+```
+
+For complete evidence, obtain the entire `reports/generated/phase11/` folder
+privately and place it at the same path in the checkout. Keep both run
+subdirectories and the snapshots; the later run does not replace the first.
+Then install the project dependencies and run:
+
+```powershell
+py -m experiments.verify_physical_design
+```
+
+This checks recorded plans, timing summaries and result equivalence without
+starting MySQL. It does not re-execute SQL or reproduce identical timings.
+See the representative README for original-snapshot rerun instructions.
+Do not run `freeze` to verify the old snapshot: it creates a new snapshot.

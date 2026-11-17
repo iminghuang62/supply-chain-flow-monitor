@@ -31,7 +31,7 @@
         "model_version": "not_used_for_historical_query"
       },
       "rows": 20,
-      "path": "reports/generated/phase10_2/checked_output.csv",
+      "path": "reports/generated/phase10/step_2/checked_output.csv",
       "sha256": "00c1923bbfc92377cedc036dd63abdd7d0a50e7d381c59ee1db7cc4ed37dab40",
       "checked_example": [
         {

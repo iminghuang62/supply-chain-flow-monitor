@@ -58,7 +58,7 @@ Plotting dependencies are listed in `requirements-analytics.txt`. The command
 reads the monthly mart in a consistent read-only snapshot and writes a
 [report](../reports/phase9_1_eda_report.md), run metadata, detailed CSV notes,
 coverage and seasonal figures, and a PDF of all 300 frozen port-HS2 series.
-Detailed artifacts are under `reports/generated/phase9_1/`; keep that directory
+Detailed artifacts are under `reports/generated/phase9/step_1/`; keep that directory
 with the report when sharing results. Missing months remain distinct from
 reported zeros. Level-shift flags are exploratory candidates, not confirmed
 breaks or scored anomalies. No forecasts or anomaly rows are written.
@@ -78,7 +78,7 @@ py -m unittest discover -s tests -p test_monthly_growth.py -v
 
 The command reads the mart without database writes and records exact-calendar
 MoM and YoY USD changes and growth percentages in
-`reports/generated/phase9_2/monthly_growth.csv`. The
+`reports/generated/phase9/step_2/monthly_growth.csv`. The
 [growth report](../reports/phase9_2_growth_report.md) explains the formula and
 availability statuses. Missing observations are never replaced with zero;
 percentages with a zero base are undefined, including zero-to-zero comparisons.
@@ -95,7 +95,7 @@ with the mart in one read-only snapshot. The
 [concentration report](../reports/phase9_3_concentration_report.md) documents
 country shares, top-country and top-three shares, HHI and effective country
 count. Detailed tables and input snapshots are under
-`reports/generated/phase9_3/`. Denominators cover only the frozen country
+`reports/generated/phase9/step_3/`. Denominators cover only the frozen country
 population. All-zero groups have undefined concentration; absent countries
 are not manufactured as zero observations.
 
@@ -114,7 +114,7 @@ the final three training months; otherwise the method abstains. At least six
 observed holdout months are required for per-series evaluation. Zeros remain
 observations. Method choice uses training availability only. The
 [eligibility report](../reports/phase9_4_eligibility_report.md) and
-`reports/generated/phase9_4/series_eligibility.csv` record the decisions.
+`reports/generated/phase9/step_4/series_eligibility.csv` record the decisions.
 
 ## Phase 9.5 baseline specification
 

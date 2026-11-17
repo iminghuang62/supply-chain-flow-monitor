@@ -57,3 +57,29 @@ The selected-port/month case can use the protected fact business key after resol
 -> Sort: top_country_share_pct DESC, ranked.total_import_value_usd DESC, ranked.hs2_code, limit input to 20 row(s) per chunk  (cost=2.85..2.85 rows=0) (actual time=10..10 rows=20 loops=1)
 ```
 
+
+## Shared evidence and verification
+
+`reports/generated/phase11/` is ignored by Git. A clone includes the
+[representative evidence](phase11_evidence/README.md): 12 original plans and
+84 recorded timings, with environment details and a frozen snapshot manifest.
+
+Repository-only verification (Python standard library; no MySQL or `.env`):
+
+```powershell
+py experiments/verify_phase11_delivery.py --representative
+```
+
+For complete evidence, obtain the entire `reports/generated/phase11/` folder
+privately and place it at the same path in the checkout. Keep both run
+subdirectories and the snapshots; the later run does not replace the first.
+Then install the project dependencies and run:
+
+```powershell
+py -m experiments.verify_physical_design
+```
+
+This checks recorded plans, timing summaries and result equivalence without
+starting MySQL. It does not re-execute SQL or reproduce identical timings.
+See the representative README for original-snapshot rerun instructions.
+Do not run `freeze` to verify the old snapshot: it creates a new snapshot.

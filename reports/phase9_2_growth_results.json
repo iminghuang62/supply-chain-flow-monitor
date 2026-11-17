@@ -29,9 +29,9 @@
     }
   },
   "artifacts": [
-    "reports/generated/phase9_2/mart_snapshot.csv",
-    "reports/generated/phase9_2/monthly_growth.csv",
-    "reports/generated/phase9_2/series_growth_summary.csv"
+    "reports/generated/phase9/step_2/mart_snapshot.csv",
+    "reports/generated/phase9/step_2/monthly_growth.csv",
+    "reports/generated/phase9/step_2/series_growth_summary.csv"
   ],
   "input_matches_phase9_1": true
 }

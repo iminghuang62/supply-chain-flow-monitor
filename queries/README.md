@@ -54,12 +54,27 @@ inclusive YYYYMM values. Queries only read the project database.
 
 ## Validation and meaning
 
+For Q6/Q7 regeneration after a Git clone, use the explicit `--model-version`
+shown in the report's recorded regeneration command. That bypasses the default
+lookup in the ignored Phase 9 run directory. The matching Phase 9 forecasts
+and scores must already be present in the restored database. Regeneration
+still needs the project database and its local connection settings; the
+committed checked examples can be reviewed without either.
+
 Query rows and ordering are checked against independent Python grouping,
 calendar matching and ranking over raw database tables in a consistent
 read-only snapshot. Q1/Q3 additionally compare full fact and mart results.
 Each SQL header and report documents question, parameters, sources, joins,
 filters, grouping, sorting, units and missing/zero behavior as it is written.
-Checked examples are under `reports/generated/phase10_N/`.
+Committed JSON results (`reports/phase10_1_trend_results.json` and
+`reports/phase10_N_query_results.json` for N=2-7) contain checked examples,
+parameters and query/result checksums and are available directly from the PR.
+Complete CSVs under `reports/generated/phase10/step_N/` are local, Git-ignored
+outputs, not downloadable repository evidence. Regenerate them with the
+commands above against the restored validated database. Match the recorded
+parameters/model version to compare the historical examples; a changed database
+can produce different regenerated results. Reports link to committed examples
+and show CSV paths as text rather than broken GitHub hyperlinks.
 
 Missing months/countries are not zero-filled. A zero base has undefined growth;
 a positive base declining to observed zero is -100%. A missing or non-declining
@@ -83,6 +98,12 @@ py tests/run_mart_checks.py --mysqld "C:\Program Files\MySQL\MySQL Server 26.7\b
 The disposable test server uses no project `.env`. Ten tests cover gaps,
 zero/NULL values, calendar alignment, decline runs, diversification, multiple
 model versions, signed-score ordering, source revisions and unscored forecasts.
+
+Both temporary-server runners use an automatically selected TCP port **and**
+a unique explicit MySQL socket. On macOS/Linux the socket is kept in a short
+private `/tmp/scfm-mysql-*/mysql.sock` directory and removed after server
+shutdown. On Windows the socket option gets a unique pipe name; named-pipe
+listening is not enabled. This avoids the system server's default socket.
 
 See the [final report](../reports/phase10_final_report.md) and
 [selected query set](../reports/phase10_final_query_set.json). These are

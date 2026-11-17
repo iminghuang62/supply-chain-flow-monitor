@@ -13,7 +13,17 @@ from pipeline.scope import ROOT
 
 
 def run():
+    if not (BASE/'latest_snapshot.json').is_file():
+        raise SystemExit('Complete Phase 11 evidence is not included by a Git clone alone. '
+                         'Use py experiments/verify_phase11_delivery.py --representative, '
+                         'or obtain the complete reports/generated/phase11 folder privately; see reports/phase11_evidence/README.md.')
     snapshot,manifest=load_snapshot()
+    previous_inventory=BASE/'evidence_sha256.json'
+    if previous_inventory.is_file():
+        for name,expected in json.loads(previous_inventory.read_bytes()).items():
+            path=(ROOT/name).resolve()
+            if not path.is_relative_to(BASE.resolve()) or hashlib.sha256(path.read_bytes()).hexdigest()!=expected:
+                raise ValueError('Original evidence checksum mismatch; inventory was not regenerated: '+name)
     latest=json.loads((BASE/'latest_run.json').read_bytes())
     current=ROOT/latest['directory']
     directories={current}
@@ -72,7 +82,10 @@ def run():
             'evidence_inventory':'reports/generated/phase11/evidence_sha256.json'}
     atomic_write(ROOT/'reports/phase11_evidence_verification_results.json',json_bytes(result))
     final=ROOT/'reports/phase11_final_report.md'
-    text=final.read_text(encoding='utf-8').split('\n## Final verification\n')[0]
+    content=final.read_text(encoding='utf-8')
+    shared_marker='\n## Shared evidence and verification\n'
+    original,separator,shared=content.partition(shared_marker)
+    text=original.split('\n## Final verification\n')[0]
     text += (f'\n## Final verification\n\n{trials} trial records, {plans} EXPLAIN ANALYZE plans and '
              f'{samples:,} measured executions passed sample-summary and result-equivalence checks. '
              'All 13 original table checksums and all original index definitions matched the frozen baseline at the recorded final source verification. '
@@ -82,6 +95,7 @@ def run():
              'Six decision-rule/snapshot-precision unit checks also passed; reproduce them with '
              '`py -m unittest discover -s tests -p test_physical_design.py -v`. '
              'Run `py -m experiments.verify_physical_design` to verify archived evidence without starting MySQL.\n')
+    if separator:text+=shared_marker+shared
     atomic_write(final,text.encode())
     print(f'Phase 11 verification PASS: {trials} trial records, {plans} actual plans, {samples} measured timings; all hashes, results and summaries agree.')
     return result

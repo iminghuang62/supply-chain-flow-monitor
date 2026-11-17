@@ -41,7 +41,7 @@
   "observed_holdout_rows": 3600,
   "potential_scoreable_observed_holdout_rows": 3600,
   "artifacts": [
-    "reports/generated/phase9_4/mart_snapshot.csv",
-    "reports/generated/phase9_4/series_eligibility.csv"
+    "reports/generated/phase9/step_4/mart_snapshot.csv",
+    "reports/generated/phase9/step_4/series_eligibility.csv"
   ]
 }

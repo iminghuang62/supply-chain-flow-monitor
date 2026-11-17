@@ -19,7 +19,7 @@ from pipeline.scope import ROOT, load_frozen_scope
 
 
 FILES = {"mart": "queries/01_monthly_trend.sql", "facts": "queries/validation/01_monthly_trend_facts.sql"}
-OUTPUT = ROOT / "reports/generated/phase10_1"
+OUTPUT = ROOT / "reports/generated/phase10/step_1"
 
 
 def execute_trend(connection, parameters, source):
@@ -118,8 +118,10 @@ def run(*, port="2704", hs2="84", start=None, end=None):
             "across keys, labels, all four measure totals and all four observation counts.", "",
             f"Frozen-scope gaps: {len(expected-actual)}. Observed zero-import groups: {len(zero_rows)}. "
             f"Selected port `{port}`, HS2 `{hs2}`, {start} through {end}: {len(selected)} observed monthly rows; missing months: {selected_missing}.", "",
-            "[All fact results](generated/phase10_1/all_facts.csv), [all mart results](generated/phase10_1/all_mart.csv), "
-            "[selected trend](generated/phase10_1/selected_trend.csv), and [parameters, SQL hashes and checked samples](phase10_1_trend_results.json).", "",
+            "[Committed parameters, SQL hashes and checked samples](phase10_1_trend_results.json) are available in the repository. "
+            "Complete CSVs are local outputs, intentionally excluded from Git: `reports/generated/phase10/step_1/all_facts.csv`, "
+            "`reports/generated/phase10/step_1/all_mart.csv`, and `reports/generated/phase10/step_1/selected_trend.csv`. "
+            "Use the commands below with the restored validated database to regenerate them; a Git clone alone does not contain these CSVs.", "",
             fixture_note, "",
             "## Source decision and workload status", "",
             "Use the validated monthly mart for this monthly trend: its grain directly matches the application question and the full results equal aggregation of facts. "
