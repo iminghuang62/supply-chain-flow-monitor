@@ -28,7 +28,7 @@ Start with the completed phase reports:
 - [Phase 4 pilot report](phase4_pilot_report.md): pilot results, load checks and the decision to proceed.
 - [Phase 5 extraction report and Phase 6 handoff](phase5_extraction_report.md): final dataset, measurements and teammate instructions.
 - [Phase 5 handoff results](phase5_handoff_results.json): evidence hashes and the verified dataset snapshot.
-- [Phase 12.6 acceptance checklist](phase12_6_acceptance_checklist.md): verified Phase 9 restore, live Q1/Q2/Q6/Q7 dashboard comparisons, and pending second-teammate sign-off.
+- [Phase 12.6 acceptance checklist](phase12_6_acceptance_checklist.md): verified Phase 9 restore, live Q1/Q2/Q6/Q7 dashboard comparisons, Windows acceptance, and both teammates' sign-offs.
 
 Phases 5, 6, and 7 are complete. The final Phase 7 load and size report is
 [here](phase7_5_full_load_report.md).

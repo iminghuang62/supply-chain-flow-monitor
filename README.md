@@ -2,8 +2,8 @@
 
 This project extracts the frozen Census trade scope, validates and loads it
 into MySQL, builds monthly summaries, and supports analysis through saved SQL
-and a Streamlit dashboard. Dashboard steps 12.1–12.5 are implemented; the
-two-teammate acceptance check in 12.6 remains pending.
+and a Streamlit dashboard. Dashboard steps 12.1–12.6 are complete; both
+teammates signed off on the live and local acceptance checks on 2026-11-18.
 
 For a teammate setting up their own computer, follow
 [the detailed teammate setup guide](TEAMMATE_SETUP.md). GitHub shares the code;
