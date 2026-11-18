@@ -1,0 +1,26 @@
+{
+  "stage": "candidate",
+  "database": "isolated Phase 13 restored copy",
+  "server_version": "8.4.11",
+  "query": "queries/validation/01_monthly_trend_facts.sql",
+  "parameters": {
+    "port_code": "2704",
+    "hs2_code": "84",
+    "start_ym": 201901,
+    "end_ym": 202512
+  },
+  "returned_rows": 84,
+  "result_sha256": "a16c11eac4b26178b50416c140f08e448b2785f5bfaf28822970e7df7393ed5c",
+  "warmups": 2,
+  "samples_ms": [
+    2.016,
+    1.964,
+    1.907,
+    1.92,
+    1.951,
+    1.891,
+    1.878
+  ],
+  "median_ms": 1.92,
+  "explain_analyze": "-> Group aggregate: sum(f.general_import_value_usd), sum(f.vessel_shipping_weight_kg), sum(f.air_shipping_weight_kg), sum(f.containerized_vessel_shipping_weight_kg), count(distinct f.country_id), count(f.vessel_shipping_weight_kg), count(f.air_shipping_weight_kg), count(f.containerized_vessel_shipping_weight_kg)  (cost=493 rows=84) (actual time=0.0382..1.41 rows=84 loops=1)\n    -> Nested loop inner join  (cost=385 rows=1076) (actual time=0.0194..1.12 rows=1260 loops=1)\n        -> Filter: (((t.report_year * 100) + t.report_month) between 201901 and 202512)  (cost=8.65 rows=84) (actual time=0.00675..0.0166 rows=84 loops=1)\n            -> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.00629..0.0113 rows=84 loops=1)\n        -> Index lookup on f using p11_fact_pcp (port_id='1', commodity_id='14', period_id=t.period_id)  (cost=3.22 rows=12.8) (actual time=0.0106..0.0126 rows=15 loops=84)\n"
+}

@@ -10,6 +10,11 @@ For a teammate setting up their own computer, follow
 each teammate configures their own private `.env` and receives any ignored
 database or data artifacts separately.
 
+For a final clean-clone check, follow the [Phase 13 runbook](reports/phase13_integration_runbook.md)
+and its [integration results](reports/phase13_integration_report.md). The isolated
+technical check passed on MySQL 8.4.11; the two-person demo-path review remains
+to be recorded before Phase 13 is marked fully complete.
+
 See [Census measures and units](DATA_DICTIONARY.md) for the data dictionary,
 separate shipping-weight definitions, and storage/aggregation rules.
 
