@@ -1,10 +1,11 @@
 # Phase 12.6 Dashboard Acceptance Checklist
 
-**Status: Pending teammate sign-off.** The matching Phase 9 dump was received,
-restored into an isolated MySQL 8.4.11 review instance, and checked against the
-live dashboard for Q1/Q2/Q6/Q7. The local edge-case tests also passed. A clean
-setup and acceptance sign-off on the second teammate's computer are still
-needed before marking 12.6 Done.
+**Status: Done — acceptance checks completed and both named sign-offs recorded.**
+The original MySQL 8.4.11 isolated-review
+checks are retained below. On 2026-11-18, Tester 2 installed requirements in a
+fresh Windows virtual environment, passed the smoke test, launched the live
+dashboard, compared Q1/Q2 and the top-ranked Q6/Q7 rows with saved SQL, and
+passed all nine dashboard tests. Both teammates signed off on 2026-11-18.
 
 ## Verified local prechecks
 
@@ -158,7 +159,57 @@ MYSQL_DATABASE=supplychain_phase9_review .venv/bin/python -m streamlit run dashb
 A later normal `python -m streamlit run dashboard/app.py` reads the original
 `MYSQL_DATABASE=supplychain` from `.env` again.
 
-## Final two-teammate acceptance — still pending
+## Tester 2 Windows acceptance — 2026-11-18
+
+Results below were performed by Tester 2 and confirmed from the screenshots
+and command outputs supplied during acceptance. They are not a second set of
+commands rerun by the assistant.
+
+- Code: `master`, commit `507d6af` (Phase 12 PR #9 merge).
+- Setup: existing updated checkout with a fresh `.venv-phase12`; installed
+  `requirements.txt`. This was a fresh Python environment, not a separate clone.
+- Database: existing local `supplychain`, MySQL **26.7.0**.
+- Verified rows: **25,200** monthly summaries, **3,600** forecasts, and
+  **3,600** anomalies with non-NULL scores. No data-count discrepancy found.
+- Model: `sn12-emp90-v1-bee9d892e6d8-ff51b427-7095761e` (3,600 forecasts).
+- Smoke test and browser launch: passed, using the tester's private local
+  `.env`. No credentials are included in this record.
+
+### Live dashboard versus saved SQL
+
+Q1/Q2 used port **2704**, HS2 **84**, and display month **2025-01**. Q1's SQL
+comparison also fetched 2024-01 through 2025-01 to calculate the exact prior
+calendar month/year rates used by the dashboard.
+
+| Check | SQL and dashboard comparison | Result |
+| --- | --- | --- |
+| Q1 import value | 5,494,955,403 USD | Pass |
+| Q1 weights | Vessel 386,140,390 kg; air 5,304 kg; containerized vessel 377,940,718 kg, displayed separately | Pass |
+| Q1 growth | MoM +37.34%; YoY +40.23% | Pass |
+| Q2 dependency | CHINA, country code 5700; 2,648,479,518 USD out of 5,494,955,403 USD; SQL share 48.198380582926%, displayed as 48.20% | Pass |
+| Q6 | All ports/HS2, explicit model above, 2025-12; SQL returned 18 flagged rows. Top row: port 3801, HS2 61, high, score 7.912711521628 (display 7.9127), prediction 1,246,097 USD, snapshot/current actual both 10,374,057 USD, residual +9,127,960 USD, revision flag 0/unchecked | Top-ranked row matched |
+| Q7 | All ports/HS2, explicit model above, 2019-01 through 2025-12; SQL returned 20 rows. Top row: 2025-01, port 1012, HS2 71, `scored_snapshot`, snapshot/current actual both 24,327,343,584 USD, prediction 1,719,782,007 USD, difference +22,607,561,577 USD, bounds 0–5,447,028,227 USD, revision flag 0/unchecked | Top-ranked row matched |
+
+The live Q6/Q7 comparisons checked all displayed fields of the first-ranked
+row; they did not perform an automated comparison of every returned row.
+No inconsistency was found in the checks performed. Percentage and score
+display rounding matched the SQL values.
+
+### Edge-case tests
+
+The tester ran this command from the project root in a second PowerShell
+terminal while the dashboard remained open:
+
+```powershell
+.\.venv-phase12\Scripts\python.exe -m unittest tests.test_dashboard_acceptance_local tests.test_dashboard_country_view tests.test_dashboard_model_views tests.test_dashboard_trends -v
+```
+
+Result: **9 tests passed in 3.181 seconds; OK**. Fixtures cover sparse months,
+missing versus zero values, empty results, unit labels, model filtering and
+safe database-error display. These simulated cases do not modify the live
+database or require stopping its MySQL service.
+
+## Final two-teammate acceptance — signed off 2026-11-18
 
 Use the **same database snapshot, filters, and model version** for direct SQL
 and dashboard comparisons. Record the actual result for each teammate; do not
@@ -166,13 +217,13 @@ assume the local precheck values above will match a revised snapshot.
 
 | Check | Tester 1 result/evidence | Tester 2 result/evidence |
 | --- | --- | --- |
-| Clean setup: requirements install, smoke test, and Streamlit launch | Isolated restore and smoke passed; human sign-off pending | Pending |
-| Q1 displayed USD, separate kg weights, MoM/YoY versus saved Q1 | Live local comparison passed | Pending |
-| Q2 leading country, USD denominator, and share versus saved Q2 | Live local comparison passed | Pending |
-| Q6 flagged row, explicit model version, signed score, scored actual snapshot, current actual, revision flag versus saved Q6 | Live local comparison passed | Pending |
-| Q7 forecast, actual source, USD difference, bounds, and revisions versus saved Q7 | Live local comparison passed | Pending |
-| Sparse month, missing versus zero, empty-result, and USD/kg label checks | Local fixture checks passed | Pending |
-| Wrong model version and database-connection error show safe, clear states | Local fixture checks passed | Pending |
+| Clean setup: requirements install, smoke test, and Streamlit launch | Isolated restore and smoke passed; signed off 2026-11-18 | Passed on Windows with fresh `.venv-phase12` in updated checkout; private local `.env`; MySQL 26.7.0 |
+| Q1 displayed USD, separate kg weights, MoM/YoY versus saved Q1 | Live local comparison passed | Passed for port 2704 / HS2 84 / 2025-01; values recorded above |
+| Q2 leading country, USD denominator, and share versus saved Q2 | Live local comparison passed | Passed with identical filters; CHINA, 48.20% |
+| Q6 flagged row, explicit model version, signed score, scored actual snapshot, current actual, revision flag versus saved Q6 | Live local comparison passed | Top-ranked row matched all displayed fields; 18 SQL rows; 2025-12 |
+| Q7 forecast, actual source, USD difference, bounds, and revisions versus saved Q7 | Live local comparison passed | Top-ranked row matched all displayed fields; 20 SQL rows; 2019-01–2025-12 |
+| Sparse month, missing versus zero, empty-result, and USD/kg label checks | Local fixture checks passed | Passed dashboard fixture tests; 9 tests overall, OK |
+| Wrong model version and database-connection error show safe, clear states | Local fixture checks passed | Passed dashboard fixture tests; 9 tests overall, OK |
 
-Sign-off: Tester 1 __________  Date __________; Tester 2 __________  Date __________.
-Only after every row is checked should Phase 12.6 change to Done.
+Sign-off: Tester 1 _Jui-Ching Yu_  Date 2026-11-18; Tester 2 _I-Ming Huang_  Date 2026-11-18.
+Both named sign-offs and the recorded checks are complete; Phase 12.6 is Done.
