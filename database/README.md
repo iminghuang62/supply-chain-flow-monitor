@@ -14,8 +14,10 @@ already exist. Do not rerun them against an existing schema or run the upgrade
 migration after these corrected CREATE scripts.
 
 The schema keeps the agreed 12 permanent conceptual tables. Operational staging
-is separate and is implemented by the Phase 4 loader. The ER diagram
-and normalization notes remain separate outstanding Phase 3 deliverables.
+is separate and is implemented by the Phase 4 loader. The [ER diagram](ERD.md)
+shows all 13 physical tables and their declared foreign keys; it describes
+schema structure, not current table population. The final report explains the
+fact grain, keys, normalization choices, and derived monthly mart.
 
 ## Upgrade an original Phase 3 database
 

@@ -1,0 +1,794 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames*,x11names*}{xcolor}
+%
+\documentclass[
+  11pt,
+  letterpaper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Supply Chain Flow Monitor Database Design and Query Performance},
+  pdfauthor={I-Ming Huang and Jui-Ching Yu},
+  colorlinks=true,
+  linkcolor={Maroon},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+\hypersetup{hidelinks} % links remain clickable without colored text
+\urlstyle{same} % disable monospaced font for URLs
+\usepackage[margin=0.85in]{geometry}
+\usepackage{pdflscape}
+\usepackage{float}
+\usepackage{listings}
+\newcommand{\passthrough}[1]{#1}
+\lstset{defaultdialect=[5.3]Lua}
+\lstset{defaultdialect=[x86masm]Assembler}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  columns=fullflexible
+}
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+
+\title{Supply Chain Flow Monitor Database Design and Query Performance}
+\author{I-Ming Huang and Jui-Ching Yu}
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\textbf{Course:} DSCI 551, Foundations of Data Management, Fall 2026\\
+\textbf{Google Drive submission folder:}
+\url{https://drive.google.com/drive/folders/17pTFIQbyiw7mpOYASQmKbUeXVWTlQDEN?usp=sharing}
+
+\hypertarget{introduction-and-scope}{%
+\section{1. Introduction and scope}\label{introduction-and-scope}}
+We chose to study U.S. import flows because national totals can hide changes in where goods enter the country and which countries supply them. For example, total imports of a commodity may remain steady even as a particular port becomes more reliant on one source country. Monthly Census data gave us a way to examine these shifts across ports, commodities, and countries of origin.
+
+Supply Chain Flow Monitor uses public U.S. Census monthly import data to
+study trade trends and sourcing concentration for a fixed set of ports,
+origin countries, and two-digit Harmonized System (HS2) commodity
+groups. We selected 15 ports, 20 HS2 groups, and 15 origins using
+2019--2023 import values, then held that selection fixed from January
+2019 through December 2025. The resulting MySQL database contains
+325,287 country-detail facts and 25,200 monthly summaries; saved SQL and
+a Streamlit dashboard make those records available for analysis.
+
+This report focuses on database design and measured query performance.
+In an isolated experiment, a supporting composite index reduced the
+port--HS2 fact trend's warmed median from 41.32 to 7.08 ms; an
+equivalent query against the monthly mart measured 2.10 ms. These are
+local results for the documented workload and snapshot, not general
+speed guarantees. Forecasts and anomaly scores provide a downstream
+application for the same database.
+
+Seven saved queries ask how monthly import value changes, which origins
+account for the largest shares, where year-over-year declines persist,
+and which 2025 observations differ from a historical baseline. They use
+both country-detail and monthly-summary records. The team pursued the
+course's deeper MySQL physical-design analysis option, comparing index
+choices, selectivity, joins, sorting, and preaggregation with
+\passthrough{\lstinline!EXPLAIN ANALYZE!} plans and repeated timings.
+
+The data source is the public Census International Trade
+\passthrough{\lstinline!imports/porths!} API. Its variable catalog identifies \passthrough{\lstinline!GEN_VAL_MO!} as monthly
+general import value and \passthrough{\lstinline!COMM_LVL=HS2!} as
+two-digit commodity totals. Census defines general imports as physical merchandise arrivals that may enter
+consumption channels, warehouses, or foreign-trade zones. These are
+aggregate statistical records, not shipment-level transactions.
+
+We chose the scope using cumulative 2019--2023
+\passthrough{\lstinline!GEN_VAL_MO!}, before the 2024--2025 analysis
+window:
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.30}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.30}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.40}}@{}}
+\toprule
+Selection & Rule and denominator & 2019--2023 value coverage \\
+\midrule
+\endhead
+15 ports & Highest-value ports across all commodities and origins,
+divided by all candidate-port value & \textbf{59.06\%} \\
+20 HS2 groups & Highest-value groups within the selected ports, divided
+by all-commodity value in those ports & \textbf{83.23\%} \\
+15 origins & Highest-value individual origins within the selected ports
+and HS2 groups, divided by all-origin value in that restricted
+population & \textbf{80.40\%} \\
+\bottomrule
+\end{longtable}
+
+These percentages have different denominators and must not be described
+as one national coverage percentage. Coverage also varies by individual
+port--commodity cell. Frozen configuration prevents the list of included
+members from changing between months, which would otherwise confound
+trends. The final scope has 84 months, 15 ports, 20 HS2 groups, and 15
+origins.
+
+\hypertarget{acquisition-units-and-quality}{%
+\section{2. Acquisition, units, and
+quality}\label{acquisition-units-and-quality}}
+
+The extractor sent detailed HS2 requests for each of 84 months and 15
+ports: \textbf{1,260 month--port batches}. Each request selected the
+frozen HS2 and origin codes and required
+\passthrough{\lstinline!SUMMARY_LVL=DET!} and
+\passthrough{\lstinline!COMM_LVL=HS2!}. A successful full run used
+1,251 new API responses and nine verified caches, producing 325,287 raw
+and processed detail records. It saved one raw JSON, metadata JSON, and
+processed CSV per batch, for 3,780 files. A cached rerun made zero HTTP
+requests and preserved the dataset fingerprint. The downloaded files are
+ignored by Git and transferred separately with their manifest and
+checksums.
+
+The four stored monthly measures are general import value in
+\textbf{USD} and separate vessel, air, and containerized-vessel shipping
+weights in \textbf{kg}. They are parsed as exact nonnegative whole
+numbers; USD is never added to kg. Containerized vessel weight overlaps
+vessel weight, so summing the two would double-count part of the same
+traffic. Missing optional weights remain SQL
+\passthrough{\lstinline!NULL!}; a reported zero stays zero. Missing
+required import value or invalid identifiers would be rejected rather
+than converted to zero. The submitted data dictionary records each source field, unit, and storage rule.
+
+Quality processing checked required fields, reporting levels, codes,
+numeric bounds, scope membership, duplicate business keys, and agreement
+between raw JSON and saved CSV. It assigned one final outcome to each
+raw row. For the approved snapshot, \textbf{325,287 raw = 325,287
+accepted + 0 excluded + 0 rejected}; all 13,860 Phase 6 full-run rule
+results passed with no warning or failed result. There were 325,287 observed keys out
+of 378,000 possible frozen combinations, or \textbf{86.05\% occupancy}.
+The other 52,713 combinations are missing observations, not
+source-reported zeros. This occupancy figure is distinct from the
+value-coverage figures above.
+
+Phase 7 linked source files to approved facts and quality results in
+transactions. Its first full load added 323,053 facts and recognized
+2,234 unchanged pilot facts; a repeat created no new facts. A December 5
+read-only check of the restored
+\passthrough{\lstinline!supplychain_phase9_review!} database found
+325,287 facts, 25,200 monthly summaries, 3,600 forecasts, and 3,600
+scored rows. Its 13 tables occupied an estimated 142.41 MiB (75.58 MiB
+table data and 66.83 MiB secondary indexes). The matching Phase 9
+handoff dump is identified by SHA-256
+\passthrough{\lstinline!1318c7262a28ea3d529fc9b52fe352bca4a632a2b6ff0784da56913fb42b6772!};
+the checksum was verified against the supplied dump. These counts and
+allocated-space estimates describe this restored snapshot.
+
+\hypertarget{logical-schema-and-integrity}{%
+\section{3. Logical schema and
+integrity}\label{logical-schema-and-integrity}}
+
+The project has 12 permanent conceptual tables.
+\passthrough{\lstinline!ports!}, \passthrough{\lstinline!countries!},
+\passthrough{\lstinline!commodities!}, and
+\passthrough{\lstinline!time_periods!} identify each fact dimension.
+\passthrough{\lstinline!trade_flows!} contains country-detail monthly
+measures, while \passthrough{\lstinline!port_commodity_monthly!} is a
+derived summary table. \passthrough{\lstinline!pipeline_runs!} and
+\passthrough{\lstinline!source_files!} record acquisition/loading
+provenance; \passthrough{\lstinline!data_quality_results!} and
+\passthrough{\lstinline!rejected_records!} preserve audit outcomes.
+\passthrough{\lstinline!flow_forecasts!} and
+\passthrough{\lstinline!flow_anomalies!} store versioned model outputs.
+\passthrough{\lstinline!stage_trade_flows!} is an operational staging
+table outside the 12-table conceptual count. The reviewed local MySQL
+schema had \textbf{13 physical tables, 96 columns, and 15 declared
+foreign keys} on 2026-11-18. These are structural counts, not row counts. The submitted CREATE scripts define the schema.
+
+The fact grain is one \textbf{port × origin country × HS2 × month}. Its
+surrogate \passthrough{\lstinline!flow_id!} is the primary key, while
+\passthrough{\lstinline!UNIQUE(port_id, country_id, commodity_id, period_id)!}
+enforces the business grain. The four dimension foreign keys prevent
+orphan detail rows; \passthrough{\lstinline!source_file_id!} links
+each fact to its saved input. The mart has one \textbf{port × HS2 ×
+month} row, enforced by
+\passthrough{\lstinline!UNIQUE(port_id, commodity_id, period_id)!}.
+Forecasts use
+\passthrough{\lstinline!UNIQUE(summary_id, model_version)!} and
+anomalies use a unique forecast reference. The same-run composite
+foreign key in quality results prevents a quality result from referring
+to a source file from another run.
+
+Figure~\ref{fig:schema} shows the main relationships at a readable scale; Appendix B
+retains the full schema diagram.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.5\textheight,keepaspectratio]{figures/schema.png}
+\caption{Main schema structure. Dimensions identify country-level facts; the monthly mart summarizes those facts, and versioned model results refer to mart rows. Run and source tables preserve lineage. This figure describes structure, not table population.}
+\label{fig:schema}
+\end{figure}
+
+Separating labels into dimensions means port names and HS2 descriptions
+are stored once instead of repeated with every country-month measure. At
+the fact grain, the measure columns depend on the entire natural
+business key. The source run/file tables separate provenance from
+measurements. This gives the core fact representation atomic columns and
+avoids partial-key label dependencies, consistent with the project's
+1NF/2NF design goal. The mart intentionally stores preaggregated values
+for query speed and is checked against the facts rather than treated as
+independent source data.
+
+The schema also checks nonnegative values, valid calendar months, paired
+forecast bounds, anomaly direction versus residual sign, and consistency
+between each monthly weight total's \passthrough{\lstinline!NULL!}
+status and its observation count. A reported zero weight must still have
+an observed count; an entirely missing weight is
+\passthrough{\lstinline!NULL!} with count zero. Writing connections set
+UTC, and audit defaults use UTC expressions. These guards complement the
+pipeline's validation; they do not establish that every Census
+observation is factually correct.
+
+\hypertarget{monthly-mart-and-application-sql}{%
+\section{4. Monthly mart and application
+SQL}\label{monthly-mart-and-application-sql}}
+
+The mart groups the 325,287 country facts into \textbf{25,200 observed
+port--HS2--month summaries}. It sums general import value and each
+weight separately, and counts observed countries and non-NULL weights.
+All 15 × 20 × 84 port--HS2--month groups happen to be observed in this
+snapshot; the build does not manufacture zero rows for absent groups. A
+read-only group-by-group check found no incorrect, missing, extra, or
+duplicate summaries. A refresh test preserved summary IDs for unchanged
+or revised groups, important because forecasts reference those IDs.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}@{}}
+\toprule
+Query & Application question & Main source and database operation \\
+\midrule
+\endhead
+Q1
+& How did one port--HS2 series change by month? & Mart filtering,
+dimension joins, and calendar ordering; dashboard computes MoM/YoY \\
+Q2
+& Which origin dominates selected commodities? & Country facts,
+grouping, share denominator, ranking and joins \\
+Q3
+& Which observed months have the largest YoY value declines? & Mart,
+exact-calendar comparison and sorting \\
+Q4
+& Which series have at least three consecutive YoY decline months? &
+Mart, consecutive-month logic and grouping \\
+Q5
+& Which ports have more diversified origins or commodities? & Country
+facts, share calculations and ranking \\
+Q6
+& Which flagged observations rank highest for a month and model version?
+& Forecast/anomaly joins, filter and absolute-score ordering \\
+Q7
+& Which forecasts have the largest actual-versus-predicted USD gap? &
+Forecast, scored snapshot, current mart actual and ranking \\
+\bottomrule
+\end{longtable}
+
+All seven SQL files document parameters, joins, filters, units, sorting
+and missing/zero behavior, with independently checked outputs. Q1 and Q3
+were compared with country-fact calculations before using the mart. Q2
+and Q5 still read facts because the mart intentionally loses country
+detail. Q6/Q7 require an explicit model version and distinguish
+historical scored actuals from current values after possible source
+revisions.
+
+Appendix A prints the saved Q1, Q2, and Q6 statements. The application's named placeholders are bound through
+\passthrough{\lstinline!mysql.connector!}.
+
+\hypertarget{physical-database-design-and-measured-plans}{%
+\section{5. Physical database design and performance analysis}\label{physical-database-design-and-measured-plans}}
+\subsection*{5.1 Physical database design}
+We froze the seven-query workload and a 13-table data snapshot, then ran
+controlled experiments on a \textbf{separate MySQL 26.7.0 laboratory
+server}. The source database retained its original keys and indexes. The
+lab preserved all required primary, unique, foreign-key, and
+constraint-supporting indexes, refreshed statistics after each design,
+warmed each query twice, and measured seven full execute-and-fetch runs.
+It also saved \passthrough{\lstinline!EXPLAIN ANALYZE!} trees, output
+hashes, actual rows/loops, sort counters, index pages, and before/after
+controls. This distinguishes measured client latency from instrumented plan iterator times.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.33}}@{}}
+\toprule
+Physical support & Implemented where & Workload role and decision \\
+\midrule
+\endhead
+Required primary, unique, and foreign-key-supporting indexes & Main
+schema and lab baseline & Preserve integrity and ordinary joins; never
+removed in experiments. \\
+Fact \passthrough{\lstinline!(port_id, commodity_id, period_id)!}
+trial, \passthrough{\lstinline!fact_pcp!} & Isolated lab only &
+Supported port--HS2 fact trend and aggregate reads; retained in the
+final \textbf{lab} combination after the workload check. \\
+Anomaly flagged/absolute-score trial,
+\passthrough{\lstinline!anomaly_abs!} & Isolated lab only & Helped
+filter flagged rows; retained in the final \textbf{lab} combination,
+although the leaderboard still sorts. \\
+Additional mart-prefix, period-first, port-first, and other anomaly
+trials & Isolated lab only & Compared and rejected when redundant with
+protected indexes, unused in material-gain plans, or unsupported across
+the measured workload. \\
+\bottomrule
+\end{longtable}
+
+The submitted source database has \textbf{no deployed optional Phase 11
+indexes}. The optional-index plans and timings below describe the
+isolated lab, not the live dashboard.
+
+\subsection*{5.2 Query processing and performance analysis}
+The first representative workload is a Q1-style port--HS2 trend
+aggregated from facts. The required-index plan looked up about
+\textbf{18,875} fact rows through
+\passthrough{\lstinline!fk_trade_commodity!}, filtered to the selected
+port, grouped to \textbf{84} returned months, and sorted by calendar
+year/month. The trial
+\passthrough{\lstinline!(port_id, commodity_id, period_id)!} index
+let the optimizer seek a much narrower port/commodity/period
+combination; the saved plan shows about \textbf{15 fact rows per loop
+across 84 loops}. Its warmed median was \textbf{7.08 ms}, versus
+\textbf{41.32 ms} with required indexes. InnoDB's secondary indexes
+provide B+ tree-style access: internal pages guide the search, and
+ordered leaf records hold the indexed columns plus each row's primary-key
+value. Placing port and commodity first lets the trial plan seek to that
+pair for each month, so fewer fact rows reach later joins and
+aggregation; the index also consumes pages and adds write-maintenance
+work. The leftmost column order matters: the fact table's
+required business key places \passthrough{\lstinline!country_id!}
+between \passthrough{\lstinline!port_id!} and
+\passthrough{\lstinline!commodity_id!}, so it is not the same access
+path for this predicate. The experiment did not
+assume that ordering by the joined calendar fields was automatically
+supplied by the surrogate period index; the actual sort nodes decide
+that question.
+
+Selected verbatim \passthrough{\lstinline!EXPLAIN ANALYZE!} lines from
+\passthrough{\lstinline!01_s2_baseline_facts_point.txt!} and
+\passthrough{\lstinline!02_s2_fact_pcp_facts_point.txt!} follow;
+the submitted experiment materials contain the complete plans:
+
+\noindent\textit{Required-index plan:}
+\begin{lstlisting}
+-> Sort: t.report_year, t.report_month  (actual time=46.7..46.8 rows=1260 loops=1)
+-> Index lookup on f using fk_trade_commodity (commodity_id = '14')  (cost=2067 rows=34708) (actual time=7.36..42.7 rows=18875 loops=1)
+\end{lstlisting}
+
+\noindent\textit{Trial fact-index plan:}
+\begin{lstlisting}
+-> Covering index scan on t using uq_time_year_month  (cost=8.65 rows=84) (actual time=0.0119..0.0273 rows=84 loops=1)
+-> Index lookup on f using p11_fact_pcp (port_id = '1', commodity_id = '14', period_id = t.period_id)  (cost=3.35 rows=13.3) (actual time=0.0284..0.0309 rows=15 loops=84)
+\end{lstlisting}
+
+The first plan reads many facts for the selected commodity before
+applying the port filter. The second drives from observed periods and
+uses all three indexed fact columns per lookup. These instrumented
+iterator times are distinct from the seven-run execute-and-fetch medians
+reported below. The complete trial plan has no Sort node; index-provided
+ordering must be verified from the executed plan rather than inferred
+from the index definition alone.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.21}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.29}}
+  >{\raggedleft\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.29}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 6\tabcolsep) * \real{0.21}}@{}}
+\toprule
+Frozen Phase 11 workload & Required-index median & Alternative median &
+Interpretation \\
+\midrule
+\endhead
+Point port--HS2 fact trend, 84 rows & \textbf{41.32 ms} & \textbf{7.08
+ms} with \passthrough{\lstinline!fact_pcp!} & More selective fact
+lookup; about \textbf{9.98 MB} of extra allocated index pages in this
+trial \\
+Equivalent point trend from mart & \textbf{41.32 ms} from facts &
+\textbf{2.10 ms} from mart & Country aggregation was done once during
+mart maintenance \\
+Full-range 25,200-row aggregation & \textbf{3.252 s} from facts &
+\textbf{0.416 s} from mart & Smaller preaggregated input; refresh and
+storage are separate costs \\
+March anomaly leaderboard, 19 flags & \textbf{11.56 ms} first
+required-only pass & \textbf{2.68 ms} with
+\passthrough{\lstinline!anomaly_abs!} & Index filtered flagged rows;
+complete \passthrough{\lstinline!ABS(score)!} and joined tie ordering
+still sorted \\
+\bottomrule
+\end{longtable}
+
+The broad fact-versus-mart comparison returned equivalent checked
+output. A supporting fact index reduced that full-range fact aggregation
+to \textbf{2.698 s}, still slower than the \textbf{0.407 s} mart query
+in that same candidate stage. The mart therefore helps this read
+workload but duplicates derived totals and requires refresh after
+approved fact changes.
+
+An independent Phase 13 clean-clone check restored the matching dataset
+into an isolated \textbf{MySQL 8.4.11} database and reran the 84-row
+port--HS2 fact trend with required indexes and then with
+\passthrough{\lstinline!p11_fact_pcp!}. Both result hashes matched.
+After two warmups, seven execute-and-fetch samples had medians of
+\textbf{17.853 ms} and \textbf{1.920 ms}, respectively. The
+required-index plan read about 18,875 commodity facts and sorted 1,260
+joined rows; the trial plan used about 15 fact rows per period across 84
+loops and had no corresponding explicit sort node. The trial index was
+dropped after measurement. These values are a separate-machine
+reproducibility check, not additional samples pooled into the Phase 11
+medians.
+
+The anomaly case shows why an index name alone cannot explain a plan.
+Month restriction lives in
+\passthrough{\lstinline!port_commodity_monthly!}, while signed
+\passthrough{\lstinline!anomaly_score!} lives in
+\passthrough{\lstinline!flow_anomalies!}; one ordinary composite index
+cannot cross those tables. The query orders by absolute score and
+additional joined tie fields. The trial
+\passthrough{\lstinline!anomaly_abs!} index helped locate
+\passthrough{\lstinline!is_anomaly=1!} rows, yet
+\passthrough{\lstinline!EXPLAIN ANALYZE!} still showed an explicit sort.
+A later required-only control changed join order and measured
+\textbf{4.65 ms} without that new index, so the entire first-pass gain
+cannot be attributed to the index. An explicit sort is observed; whether
+it stayed in memory or spilled is not asserted without supporting
+evidence.
+
+Selected verbatim lines from
+\passthrough{\lstinline!03_s3_baseline_anomaly_march.txt!} and
+\passthrough{\lstinline!05_s3_absolute_only_anomaly_march.txt!}
+show the changed access path and the remaining sort:
+
+\noindent\textit{Required-index first pass:}
+\begin{lstlisting}
+-> Table scan on f  (cost=357 rows=3495) (actual time=0.0427..0.891 rows=3600 loops=1)
+-> Single-row index lookup on a using uq_anomaly_forecast (forecast_id = f.forecast_id)  (cost=0.25 rows=1) (actual time=0.00207..0.0021 rows=1 loops=3600)
+-> Sort: `abs(a.anomaly_score)` DESC, `abs(a.residual)` DESC, p.port_code, h.hs2_code, period, f.forecast_id, limit input to 20 row(s) per chunk  (actual time=11.5..11.5 rows=19 loops=1)
+\end{lstlisting}
+
+\noindent\textit{Trial anomaly index:}
+\begin{lstlisting}
+-> Index lookup on a using p11_anomaly_abs (is_anomaly = 1)  (cost=34.4 rows=194) (actual time=0.233..0.779 rows=194 loops=1)
+-> Sort: `abs(a.anomaly_score)` DESC, `abs(a.residual)` DESC, p.port_code, h.hs2_code, period, f.forecast_id, limit input to 20 row(s) per chunk  (actual time=4.59..4.6 rows=19 loops=1)
+\end{lstlisting}
+
+The submitted experiment materials contain the full plans and later required-only control. The baseline used nested-loop indexed probes; a hash or merge strategy would be a theoretical alternative
+for some joins, but this plan does not show one. We therefore explain
+the executed loops and row counts instead of claiming an unobserved
+algorithm.
+
+The Q2 country-detail experiment varied predicate selectivity: the full
+seven-year case qualified all \textbf{325,287} facts, while a selected
+port/month qualified \textbf{275}, or \textbf{0.085\%}. The required
+business-key access already supported the narrow case. Extra
+period-first and port-first indexes did not consistently improve
+end-to-end performance because joins, grouping, window ranking and
+sorting remained. Small dimension scans are not automatically defects.
+
+The team's final optional \textbf{lab} combination was
+\passthrough{\lstinline!fact_pcp!} plus
+\passthrough{\lstinline!anomaly_abs!}. No optional index was installed
+on the source database. The extra fact index used about \textbf{9.98 MB}
+and the anomaly index about \textbf{0.13 MB} of allocated pages in their
+individual trials. Index entries also add maintenance work on writes,
+but the team did \textbf{not} benchmark write throughput. The decision
+rule required material improvement, no material workload regression,
+actual plan use of the candidate index, and no redundant required-key
+prefix. Timings are local warmed medians on one fixed snapshot and
+setting profile; different machines, cache states, optimizer statistics
+or data revisions may yield different plans.
+
+Figure~\ref{fig:performance} summarizes the time-series trial. The submitted experiment materials contain the full comparison, plans, and seven-sample timings.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.5\textheight,keepaspectratio]{figures/performance.png}
+\caption{Warmed median time for the port--HS2 trend: 41.32 ms with required indexes, 7.08 ms with the trial fact index, and 2.10 ms for the equivalent preaggregated mart query. Local measurements are not universal speed guarantees.}
+\label{fig:performance}
+\end{figure}
+
+\hypertarget{forecasts-anomalies-and-dashboard}{%
+\section{6. Forecasts, anomalies, and
+dashboard}\label{forecasts-anomalies-and-dashboard}}
+
+The mart contains \textbf{300 complete port--HS2 series}. Phase 9
+trained on 2019--2024 observations and predicted observed 2025 months
+using a same-calendar-month-last-year baseline; the reference repeated
+the last training value. Across 3,600 held-out observations, pooled MAE
+was \textbf{USD 122.88 million} versus \textbf{USD 123.91 million} for
+the reference, although the main model improved per-series MAE for only
+111 of 300 series. Its empirical training-error band covered 86.06\%
+of 2025 actuals, not a guaranteed 90\%.
+
+The 3,600 forecasts and 3,600 scored rows retain model version,
+historical actual, prediction, residual, score, and direction. A fixed
+absolute score threshold of 3 flagged 194 rows. These are cases for
+review, not verified supply-chain incidents; there are no independent
+incident labels.
+
+Streamlit executes saved read-only SQL with bound filters. It shows
+USD values and separate kg weights, distinguishes missing from zero,
+and displays Q1/Q2 trends and country shares plus Q6/Q7 model results.
+Fixture tests, live SQL-to-dashboard checks, and both teammates' Phase
+12.6 acceptance passed on 2026-11-18. A database error does not expose
+credentials.
+
+\hypertarget{reproducibility-limitations-and-next-steps}{%
+\section{7. Reproducibility, limitations, and next
+steps}\label{reproducibility-limitations-and-next-steps}}
+
+Phase 13 tested code revision
+\passthrough{\lstinline!31d52ab10f352a34e419cb75aff8f1bd002a6718!}.
+The submission package uses later Git revision
+\passthrough{\lstinline!e835215fed11290a425370df9b7e39f7ad2f1214!}
+as its code base; its local documentation additions are individually
+hashed in \passthrough{\lstinline!PACKAGE_MANIFEST.json!}. Its matching Phase 9
+database handoff is identified by the verified dump checksum in
+Section~2. The approved extracted-data fingerprint is
+\passthrough{\lstinline!3e18b47079b21ca653f1d1e4fdcf7269ea8eaa761636d4c387dad4b395881a37!}.
+
+The documented code bundle contains schema, configuration, pinned dependencies,
+pipeline code, saved SQL, and representative plans. Full extracts and
+dumps are transferred separately with manifests and checksums; the code
+bundle alone lacks those bytes. Each teammate uses private credentials.
+A repeat needs the approved snapshot, model version, SQL parameters,
+and experiment settings.
+
+A clean-clone Phase 13 check restored matching data into MySQL 8.4.11,
+reconciled 1,260 sources and 325,287 facts, verified 25,200 monthly
+summaries, passed Q1--Q7 and nine dashboard tests, and repeated a 259-row
+load with zero new facts. The Q1 result hash matched before and after
+its index trial. This supports the tested candidate.
+
+Results cover the selected population, not all U.S. imports. Census
+revisions can change historical values. The model has no confirmed
+incident labels and may miss new regimes. Physical timings are from a
+local read workload, not concurrent or write-throughput tests. The
+dashboard is a local demonstration.
+
+\hypertarget{findings-and-lessons-learned}{%
+\section{8. Findings and lessons
+learned}\label{findings-and-lessons-learned}}
+
+The experiment shows that \textbf{access path depends on predicate and
+grain}. The protected fact key preserves uniqueness but does not give
+the port--commodity trend the leading columns it needs. The trial
+composite index improved that query; the mart was faster for repeated
+monthly totals but must be refreshed after approved fact changes.
+Country-level Q2 still requires detail facts. Alternative Q2 indexes
+did not consistently help, and the anomaly leaderboard still sorted
+after its flagged-row index filtered input. Join order changed between
+required-only controls. Decisions therefore require actual plans, row
+counts, output equality, and repeated timings, with storage and write
+costs considered before deployment.
+Future work should benchmark the optional indexes under concurrent dashboard queries and measure their impact on fact loads and mart refreshes before deployment.
+
+\hypertarget{team-contributions-and-submission-materials}{%
+\section{9. Team contributions and submission
+materials}\label{team-contributions-and-submission-materials}}
+
+Both authors reviewed and approved the contribution allocation below.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.25}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 2\tabcolsep) * \real{0.75}}@{}}
+\toprule
+Member & Main contributions \\
+\midrule
+\endhead
+Jui-Ching Yu & Frozen-scope extraction, Phase 4 pilot, Phase 5--7
+validation/loading and handoff, Phase 12 dashboard and acceptance
+preparation, and Phase 13 integration verification. \\
+I-Ming Huang & Phase 3 schema, Phase 8 mart, Phase 9 modeling, Phase 10
+saved SQL workload, and Phase 11 physical-design experiments. \\
+Both & Scope and schema review, interpretation of plans and model
+limits, and final report review. \\
+\bottomrule
+\end{longtable}
+
+The submission ZIP contains the documented code revision and
+individually hashed documentation additions, the README and runbooks,
+schema and ERD, pinned dependencies, saved SQL, tests, Phase 11 plans
+and timings, and demo notes. It also contains the approved raw and
+processed-data archive and the complete Phase 9 MySQL dump with its
+checksum, manifest, verification SQL, and restore instructions. The
+report PDF is a separate submission file. The package excludes private
+\passthrough{\lstinline!.env!} files, API keys, MySQL passwords, and
+local credential scripts. \passthrough{\lstinline!PACKAGE_MANIFEST.json!}
+inventories and hashes its files.
+
+\hypertarget{references}{%
+\section{References}\label{references}}
+
+\begin{enumerate}
+\item U.S. Census Bureau. \emph{Time Series International Trade: Monthly
+U.S. Imports by Port and Harmonized System (HS) Code}. Census Data API.
+Dataset and variable catalog:
+\url{https://api.census.gov/data/timeseries/intltrade/imports/porths.html};
+\url{https://api.census.gov/data/timeseries/intltrade/imports/porths/variables.html}.
+\item U.S. Census Bureau. \emph{International Trade Definitions}.
+\url{https://www.census.gov/foreign-trade/reference/definitions/index.html}.
+\item Oracle. \emph{MySQL 8.4 Reference Manual}: ``Clustered and
+Secondary Indexes,'' ``EXPLAIN Statement,'' ``Multiple-Column Indexes,''
+and ``ORDER BY Optimization.''
+\url{https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html};
+\url{https://dev.mysql.com/doc/refman/8.4/en/explain.html};
+\url{https://dev.mysql.com/doc/refman/8.4/en/multiple-column-indexes.html};
+\url{https://dev.mysql.com/doc/refman/8.4/en/order-by-optimization.html}.
+\end{enumerate}
+All web sources were accessed December 5, 2026.
+
+
+\hypertarget{appendix-a-representative-saved-sql}{%
+\section{Appendix A: representative saved
+SQL}\label{appendix-a-representative-saved-sql}}
+
+These are the project's actual parameterized SELECT statements. Q1's
+application question is the monthly value/weight trend for selected port
+and HS2 codes; its main operations are indexed filtering, joins to
+labels and ordered output from the mart. The fact-based aggregation used for the physical experiment is included in the submitted query files.
+
+\begin{lstlisting}[language=SQL]
+SELECT p.port_code, p.port_name, h.hs2_code, h.hs2_description,
+       CONCAT(t.report_year, '-', LPAD(t.report_month, 2, '0')) AS period,
+       m.total_general_import_value AS import_value_usd,
+       m.total_vessel_shipping_weight_kg AS vessel_weight_kg,
+       m.total_air_shipping_weight_kg AS air_weight_kg,
+       m.total_containerized_vessel_shipping_weight_kg AS container_weight_kg,
+       m.observed_country_count,
+       m.vessel_weight_observed_count,
+       m.air_weight_observed_count,
+       m.container_weight_observed_count
+FROM port_commodity_monthly m
+JOIN ports p ON p.port_id = m.port_id
+JOIN commodities h ON h.commodity_id = m.commodity_id
+JOIN time_periods t ON t.period_id = m.period_id
+WHERE (%(port_code)s IS NULL OR p.port_code = %(port_code)s)
+  AND (%(hs2_code)s IS NULL OR h.hs2_code = %(hs2_code)s)
+  AND (t.report_year * 100 + t.report_month) BETWEEN %(start_ym)s AND %(end_ym)s
+ORDER BY p.port_code, h.hs2_code, t.report_year, t.report_month;
+\end{lstlisting}
+
+Q2 asks which origin has the largest observed share for each selected
+commodity. Its fact joins preserve country detail; grouping, window
+calculations and deterministic ranking make the share denominator
+explicit. The SQL below is the saved Q2 statement.
+
+\begin{lstlisting}[language=SQL]
+WITH country_totals AS (
+    SELECT h.hs2_code,h.hs2_description,c.country_code,c.country_name,
+           SUM(f.general_import_value_usd) AS country_value_usd
+    FROM trade_flows f
+    JOIN ports p ON p.port_id=f.port_id
+    JOIN commodities h ON h.commodity_id=f.commodity_id
+    JOIN countries c ON c.country_id=f.country_id
+    JOIN time_periods t ON t.period_id=f.period_id
+    WHERE (%(port_code)s IS NULL OR p.port_code=%(port_code)s)
+      AND (%(hs2_code)s IS NULL OR h.hs2_code=%(hs2_code)s)
+      AND t.report_year*100+t.report_month BETWEEN %(start_ym)s AND %(end_ym)s
+    GROUP BY h.hs2_code,h.hs2_description,c.country_code,c.country_name
+), shares AS (
+    SELECT country_totals.*,
+           SUM(country_value_usd) OVER (PARTITION BY hs2_code) AS total_import_value_usd,
+           COUNT(*) OVER (PARTITION BY hs2_code) AS observed_country_count,
+           SUM(country_value_usd>0) OVER (PARTITION BY hs2_code) AS positive_country_count,
+           MAX(country_value_usd) OVER (PARTITION BY hs2_code) AS largest_country_value,
+           ROW_NUMBER() OVER (PARTITION BY hs2_code ORDER BY country_value_usd DESC,country_code) AS country_rank
+    FROM country_totals
+), ranked AS (
+    SELECT shares.*,SUM(country_value_usd=largest_country_value) OVER (PARTITION BY hs2_code) AS top_country_tie_count
+    FROM shares
+)
+SELECT hs2_code,hs2_description,total_import_value_usd,observed_country_count,positive_country_count,
+       country_code AS top_country_code,country_name AS top_country_name,
+       country_value_usd AS top_country_value_usd,
+       ROUND(CAST(country_value_usd AS DECIMAL(65,30))*100/NULLIF(total_import_value_usd,0),12) AS top_country_share_pct,
+       top_country_tie_count
+FROM ranked
+WHERE country_rank=1 AND total_import_value_usd>0
+ORDER BY top_country_share_pct DESC,total_import_value_usd DESC,hs2_code
+LIMIT %(row_limit)s;
+\end{lstlisting}
+
+Q6 ranks flagged observations for a chosen month and \textbf{one model version}. It joins anomalies to forecasts and monthly summaries, then orders by absolute score, absolute USD residual, and stable tie fields. The result distinguishes the scored actual from the current actual.
+
+\begin{lstlisting}[language=SQL]
+SELECT a.anomaly_id,f.forecast_id,m.summary_id,p.port_code,p.port_name,h.hs2_code,h.hs2_description,
+       CONCAT(t.report_year,'-',LPAD(t.report_month,2,'0')) AS period,f.model_version,
+       a.actual_value_snapshot,m.total_general_import_value AS current_actual_usd,
+       (a.actual_value_snapshot<>m.total_general_import_value) AS actual_revised,
+       f.predicted_value,a.residual AS residual_usd,a.anomaly_score,a.direction,a.scored_at
+FROM flow_anomalies a JOIN flow_forecasts f ON f.forecast_id=a.forecast_id
+JOIN port_commodity_monthly m ON m.summary_id=f.summary_id
+JOIN ports p ON p.port_id=m.port_id JOIN commodities h ON h.commodity_id=m.commodity_id
+JOIN time_periods t ON t.period_id=m.period_id
+WHERE a.is_anomaly=1 AND f.model_version=%(model_version)s
+  AND t.report_year*100+t.report_month=%(selected_ym)s
+  AND (%(port_code)s IS NULL OR p.port_code=%(port_code)s)
+  AND (%(hs2_code)s IS NULL OR h.hs2_code=%(hs2_code)s)
+ORDER BY ABS(a.anomaly_score) DESC,ABS(a.residual) DESC,p.port_code,h.hs2_code,period,f.forecast_id
+LIMIT %(row_limit)s;
+\end{lstlisting}
+
+\begin{landscape}
+\hypertarget{appendix-b-full-resolution-figures}{%
+\section{Appendix B: full schema diagram}\label{appendix-b-full-schema-diagram}}
+
+The body uses Figure~\ref{fig:schema} for readability. This full
+schema image retains detailed keys and foreign-key links.
+
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{B\arabic{figure}}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\linewidth,height=0.75\textheight,keepaspectratio]{figures/full_erd.png}
+\caption{Full ERD showing the 13-table schema structure and 15 declared foreign keys. The ERD source image is included in this Overleaf project.}
+\label{fig:full-erd}
+\end{figure}
+\end{landscape}
+
+\end{document}
