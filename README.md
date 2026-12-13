@@ -2,18 +2,39 @@
 
 This project extracts the frozen Census trade scope, validates and loads it
 into MySQL, builds monthly summaries, and supports analysis through saved SQL
-and a Streamlit dashboard. Dashboard steps 12.1–12.5 are implemented; the
-two-teammate acceptance check in 12.6 remains pending.
+and a Streamlit dashboard. Dashboard steps 12.1–12.6 are complete; both
+teammates signed off on the live and local acceptance checks on 2026-11-18.
+
+## Final project
+
+- **Scale:** 1,260 month–port Census batches yielded 325,287 validated trade facts. The derived mart has 25,200 monthly rows; the reviewed model snapshot has 3,600 forecasts and 3,600 anomaly scores.
+- **Database work:** 13 physical MySQL tables, source lineage and quality checks, seven saved analytical queries, and measured before/after query plans for index design.
+- **Application:** A Streamlit dashboard presents import trends, country concentration, forecasts, and flagged observations from MySQL.
+
+- [Final report (PDF)](reports/final_report/Supply_Chain_Flow_Monitor_Database_Design_and_Query_Performance.pdf) and [LaTeX source](reports/final_report/main.tex)
+- [Database ER diagram](database/ERD.md), [saved SQL workload](queries/README.md), and [measured query-plan evidence](reports/phase11_evidence/README.md)
+- [Dashboard](dashboard/README.md) and [project reports index](reports/README.md)
+
+The final report links to the course submission folder containing the approved
+raw/processed-data archive and matching MySQL handoff. Large data, database
+dumps, and private credentials are not stored in GitHub.
 
 For a teammate setting up their own computer, follow
 [the detailed teammate setup guide](TEAMMATE_SETUP.md). GitHub shares the code;
 each teammate configures their own private `.env` and receives any ignored
 database or data artifacts separately.
 
+For a final clean-clone check, follow the [Phase 13 runbook](reports/phase13_integration_runbook.md)
+and its [integration results](reports/phase13_integration_report.md). The isolated
+technical check passed on MySQL 8.4.11.
+
 See [Census measures and units](DATA_DICTIONARY.md) for the data dictionary,
 separate shipping-weight definitions, and storage/aggregation rules.
 
 ## Setup status
+
+The following checklist and step notes are the implementation history. For the
+final results and evidence, start with the report and links above.
 
 - [x] Create an independent local Git repository on branch `main`.
 - [x] Create all requested project folders and README files.

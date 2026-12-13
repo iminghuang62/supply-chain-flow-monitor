@@ -1,11 +1,12 @@
 # Phase 12.6 Dashboard Acceptance Checklist
 
 **Status: Done — acceptance checks completed and both named sign-offs recorded.**
-The original MySQL 8.4.11 isolated-review
-checks are retained below. On 2026-11-18, Tester 2 installed requirements in a
-fresh Windows virtual environment, passed the smoke test, launched the live
-dashboard, compared Q1/Q2 and the top-ranked Q6/Q7 rows with saved SQL, and
-passed all nine dashboard tests. Both teammates signed off on 2026-11-18.
+The matching Phase 9 dump was tested in an isolated MySQL 8.4.11 instance and
+restored into the separate permanent local `supplychain_phase9_review`
+database. On 2026-11-18, Tester 2 installed requirements in a fresh Windows
+virtual environment, passed the smoke test, launched the live dashboard,
+compared Q1/Q2 and the top-ranked Q6/Q7 rows with saved SQL, and passed all
+nine dashboard tests. Both teammates signed off on 2026-11-18.
 
 ## Verified local prechecks
 
@@ -80,20 +81,64 @@ SQL with identical filters. No app exception occurred.
 The isolated server tested restore compatibility and application behavior. It
 is not the normal MySQL service or a permanent teammate installation.
 
+### Rerun after the Phase 10 and 11 merge
+
+On 2026-11-16, commit `5311d31` passed the same nine dashboard tests. The
+verified Phase 9 dump was restored again into a separate temporary MySQL
+8.4.11 instance. All 13 table counts, the 3,600 scored rows, and the zero
+forecast/anomaly orphan checks matched the manifest. A read-only `scfm_app`
+account passed the smoke test. Live Streamlit `AppTest` runs matched Q1/Q2 and
+Q6/Q7 displayed fields with direct saved SQL using the same filters and model
+version; no app exception occurred. The actual Streamlit server started and
+its health endpoint returned `ok`.
+
+Computer-use permission for Chrome was unavailable during this 2026-11-16
+rerun, so the rerun itself did not establish a visual browser inspection or a
+human Tester 1 sign-off. The later acceptance and sign-offs are recorded below.
+
+### Permanent local review database
+
+On 2026-11-16, the original handoff package was recovered on the Desktop and
+copied into the ignored `database/dumps/phase12_dashboard/` directory. The
+copy passed the recorded SHA-256 and gzip checks. The project owner ran the
+ignored `database/local/restore_phase9_review.sh` script on the normal MySQL
+8.4.11 service, entering the administrator password only in Terminal. The
+script created `supplychain_phase9_review`, granted `scfm_app` read access,
+and passed the smoke test. Independent read-only checks confirmed 325,287
+trade facts, 25,200 monthly summaries, 3,600 forecasts, 3,600 anomalies, and
+zero forecast or anomaly orphans. The model version matched the one above.
+
+The dashboard was started against this review database on port 8502, and its
+health endpoint returned `ok`. A live `AppTest` against this permanent copy
+matched the saved Q6 and Q7 SQL: 18 December 2025 flagged anomalies and 20
+ranked forecast differences across January 2019–December 2025. This was a local
+programmatic check; visual row comparison and teammate sign-off were still
+pending at that time.
+The normal `supplychain` database and private `.env` selection remain intact.
+
+The project owner then opened the review dashboard in Chrome. The Q1 trend,
+shipping-weight chart, and Q2 country section rendered for the first selection;
+the model section correctly prompted for a model version while none was
+selected. The owner reported that rows appeared for the second selection.
+The browser text shared for this 2026-11-16 check omitted dataframe values, so
+it did not establish a visual row-by-row comparison at that time. The later
+second-teammate checks and both sign-offs are recorded below.
+
 ## Safe Phase 9 dump restore commands for a permanent local review database
 
-The complete, matching schema-and-data dump is in the ignored
-`database/dumps/phase12_dashboard/` directory. It includes dimensions, trade
-facts, `port_commodity_monthly`, `flow_forecasts`, and `flow_anomalies`. It omits
-`CREATE DATABASE` and `USE` statements. Do not transfer `.env`, API keys, or
-MySQL passwords.
+The complete, matching schema-and-data dump was tested from the ignored
+`database/dumps/phase12_dashboard/` directory. After its local copy was
+deleted, another copy of the original handoff package was recovered and its
+SHA-256 verified at the same path on 2026-11-16. The tested export included
+dimensions, trade facts, `port_commodity_monthly`, `flow_forecasts`, and
+`flow_anomalies`; it omitted `CREATE DATABASE` and `USE` statements. Do not
+transfer `.env`, API keys, or MySQL passwords.
 
-The following commands are for a **separate database on the normal MySQL
-service**. They have not been run there because `scfm_app` lacks `CREATE`
-privilege and administrator login requires the owner's private password. They
-stop before database creation if the checksum, gzip archive, or
-database-selection guard fails. The destination name is distinct from
-`supplychain`.
+The review database has now been restored on the normal MySQL service with the
+ignored helper script above. The commands below document a manual restore into
+an empty review database for another computer. They stop before database
+creation if the checksum, gzip archive, or database-selection guard fails. The
+destination name is distinct from `supplychain`.
 
 ```bash
 (
@@ -212,8 +257,8 @@ database or require stopping its MySQL service.
 ## Final two-teammate acceptance — signed off 2026-11-18
 
 Use the **same database snapshot, filters, and model version** for direct SQL
-and dashboard comparisons. Record the actual result for each teammate; do not
-assume the local precheck values above will match a revised snapshot.
+and dashboard comparisons. The values below belong to the reviewed snapshots;
+a revised snapshot would need its own comparison.
 
 | Check | Tester 1 result/evidence | Tester 2 result/evidence |
 | --- | --- | --- |
@@ -226,4 +271,5 @@ assume the local precheck values above will match a revised snapshot.
 | Wrong model version and database-connection error show safe, clear states | Local fixture checks passed | Passed dashboard fixture tests; 9 tests overall, OK |
 
 Sign-off: Tester 1 _Jui-Ching Yu_  Date 2026-11-18; Tester 2 _I-Ming Huang_  Date 2026-11-18.
-Both named sign-offs and the recorded checks are complete; Phase 12.6 is Done.
+Tester 1 also explicitly confirmed their sign-off on 2026-11-18. Both named
+sign-offs and the recorded checks are complete; Phase 12.6 is Done.
