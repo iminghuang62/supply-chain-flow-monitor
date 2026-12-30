@@ -1,8 +1,11 @@
-# Teammate setup guide — no Git required
+# Teammate setup guide
 
-Use this guide to match the working Supply Chain Flow Monitor environment on
-your own computer. Git and GitHub setup are deferred. You will run your own
-Python environment and local MySQL server with your own credentials.
+Clone the shared GitHub repository to get the code, then use this guide to
+configure your own Python environment and MySQL account. The complete data
+archive and database dump are distributed separately; use the
+[Phase 13 clean setup runbook](reports/phase13_integration_runbook.md) for the
+final snapshot restore and verification. Keep your own credentials in a local,
+ignored `.env` file.
 
 ## 1. Agree on the project baseline
 
@@ -22,57 +25,29 @@ Python environment and local MySQL server with your own credentials.
 | Country selection | Exactly 15 origin countries/areas maximizing 2019–2023 value within those ports and groups |
 | Frozen modeling/extraction scope | Shared `config/frozen_scope_v1.json` and matching checksum |
 
-The current package snapshot contains:
-
-```text
-certifi==2026.10.23
-charset-normalizer==3.5.2
-idna==3.20
-mysql-connector-python==26.10.0
-python-dotenv==1.2.4
-requests==2.34.2
-urllib3==2.8.0
-```
-
-These are the project's current versions, not a claim that they are the latest
-releases. Coordinate version changes and send an updated requirements file to
-everyone before changing the shared baseline.
+Install the exact package versions in `requirements.txt`. Coordinate any
+version change through a reviewed Git commit so both teammates use the same
+dependency file.
 
 Your computer username, project-folder path, MySQL administrator password,
 project-user password, and Census API key can differ. Each local MySQL server
 has its own accounts; identical account names do not mean the passwords must
 match. Different valid Census keys authenticate each person's requests.
 
-## 2. Receive a clean project copy
+## 2. Clone the project
 
-Ask your teammate for the project source files, including:
+```bash
+git clone https://github.com/iminghuang62/supply-chain-flow-monitor.git
+cd supply-chain-flow-monitor
+```
 
-- `README.md`, `DATA_DICTIONARY.md`, and this guide.
-- `requirements.txt` and `.python-version`.
-- `config/project.json` and `pipeline/date_range.py` for the shared MVP scope.
-- `config/port_selection.json` and `pipeline/rank_ports.py` for port selection;
-  include the completed `config/ports.csv` and `config/selected_ports.json`.
-- `config/hs2_selection.json` and `pipeline/rank_hs2.py` for HS2 selection;
-  include the completed `config/commodities.csv` and `config/selected_hs2.json`.
-- `config/country_selection.json` and `pipeline/rank_countries.py`; include
-  the completed `config/countries.csv` and `config/selected_countries.json`.
-- The exact `config/frozen_scope_v1.json` and `config/frozen_scope_v1.sha256`
-  pair, with `pipeline/scope.py`, `pipeline/freeze_scope.py`, and
-  `pipeline/extract_mvp.py`.
-- `.env.example`, with blank secret values.
-- The working `tests/smoke_test.py` and `census_sample_test.py`.
-- Project folders and the same small samples under `data/` and `reports/`.
-- Any versioned SQL schema or migration files as they are developed.
-
-The sender should select files for sharing and exclude their real `.env`,
-`.venv/`, `.git/`, credential files, local database files, caches, and large
-extracts. `.gitignore` does not filter files copied into an ordinary ZIP or
-shared folder. Review the selected files before sharing them.
-
-Extract the project into your own folder named `supply-chain-flow-monitor`.
-Open that folder in your editor. A terminal opened in that folder should show
-`README.md`, `requirements.txt`, and the `tests/` directory when you run `ls`
-(macOS/Linux) or `Get-ChildItem` (PowerShell).
+Use the default `master` branch for the finished project. It includes the
+schema, pipeline, dashboard, tests, reports, and small reviewed samples. The
+large Census extracts, MySQL dump, and private `.env` are not stored in GitHub.
+Obtain the matching data and database handoff through the course Drive folder
+linked in the final report, and verify its checksums before restoring. Do not
+copy another teammate's credentials. Run commands below from the repository
+root. For the complete final database, follow the Phase 13 runbook linked above.
 
 ## 3. Check Python and install it if needed
 
@@ -280,103 +255,31 @@ No project tables are required for this initial smoke test. As schema scripts
 and pipeline code are added, both teammates must also apply the same schema
 changes in the same order and use the same small input samples for comparisons.
 
-## 9. Confirm that both environments match
+## 9. Verify the shared scope and final database
 
-Both teammates should run and compare these non-secret outputs:
+From the repository root, compare these non-secret results with your teammate:
 
 ```bash
 python --version
 python -m pip check
-python -m pip freeze
 python -m pipeline.date_range
 python -m pipeline.freeze_scope --check
 python tests/smoke_test.py
 ```
 
-Package names and versions should match the shared `requirements.txt`. The
-Python and MySQL server versions and selected database should match the table
-in step 1. Different computer paths and passwords are expected.
+The frozen scope has **84 months, 15 ports, 20 HS2 groups, and 15 origin
+countries**. The date-range and scope checks use local configuration; they do
+not call the Census API. Different local passwords and API keys are expected.
 
-The date-range command must report `2019-01` through `2025-12` inclusive and
-`Monthly periods: 84`. It reads the shared `config/project.json` without any
-credentials or network access. Send updated configuration to both teammates
-if the team agrees to change the MVP scope.
+After restoring the matching handoff through the [Phase 13 runbook](reports/phase13_integration_runbook.md), verify **325,287 trade facts**, **25,200 monthly summaries**, **3,600 forecasts**, and **3,600 anomaly scores** in the restored review database. Use its documented model version for dashboard checks. The code clone alone does not contain these full data tables.
 
-Both teammates must use the same completed selected-port files. The current
-selection contains 15 ports covering 59.06% of 2019–2023 all-port import value.
-These files contain codes and public ranking evidence, not keys.
-See the [port selection method](reports/port_selection_method.md) to reproduce
-the 60-month 2019–2023 ranking using your own Census key or the shared raw cache.
-Keep this list fixed across all 84 MVP months; it is separate from your local
-database credentials.
+Keep general import value in USD and the vessel, air, and containerized vessel
+shipping weights in separate kilograms. Missing weights remain distinct from
+reported zero. The [data dictionary](DATA_DICTIONARY.md) records the measures
+and units.
 
-**HS2** means a two-digit commodity category. Both teammates must use identical
-copies of the completed `commodities.csv` and `selected_hs2.json` files. The 20
-groups cover 83.23% of 2019–2023 all-commodity value within the frozen ports
-and remain fixed for every 2019–2025 month. See the
-[HS2 selection method](reports/hs2_selection_method.md). Origin countries are
-chosen next within that shared port/commodity scope.
-
-Both teammates must also use identical copies of the completed `countries.csv`
-and `selected_countries.json` files. The fixed list contains exactly 15 Census
-country/area codes and covers **80.40% of 2019–2023 import value within the
-selected ports and HS2 groups**. Coverage is measured against that scope's
-all-country value, and can differ by individual series. See the
-[country selection method](reports/country_selection_method.md). December YTD
-values are used only for efficient selection and checked against the saved
-monthly totals. The monthly extractor is available; its full historical run
-is still pending.
-
-Scope v1 is now frozen across all 84 months. Copy both frozen files from your
-teammate without editing or reformatting the JSON. Do not create your own v1
-independently. `python -m pipeline.freeze_scope --check` must show v1, 84 months,
-15 ports, 20 HS2 groups, 15 countries, and the same SHA-256 hash on both computers.
-This requires no API key, MySQL connection, or Git setup.
-
-Full extraction and future modeling code must call
-`pipeline.scope.load_frozen_scope()` and record its version and hash in run
-metadata. The loader returns immutable membership and dates. Keep members fixed
-when data are missing; investigate the observation rather than substituting a
-different member. Scope changes require a reviewed new version and revalidation.
-
-Use the shared [Census data dictionary](DATA_DICTIONARY.md) for definitions and
-units. General import value is stored in USD; vessel, air, and containerized
-vessel weights are separate kg measures. Containerized-vessel weight overlaps
-vessel weight. Keep monthly and YTD measures distinct and preserve missing
-values separately from reported zeros.
-
-The monthly extractor requests all four core measures, including `CNT_WGT_MO`;
-the original archived sample does not contain it. Do not add a zero-filled container-weight column
-to those historical fixtures. The dictionary marks optional endpoint fields
-that have not been collected, and proposes the future fact-column names.
-
-Send your teammate only the Python version, package-version list, and smoke-test
-result. Do not include `.env` contents or the generated-password output. If a
-package list ever contains a private URL or token, redact it before sharing.
-
-Complete this checklist:
-
-- [ ] Python reports 3.13.7 inside the project `.venv`.
-- [ ] All packages were installed from the shared requirements file.
-- [ ] Use the verified [public/free resource baseline](reports/public_free_resources.md): public Census data, MySQL Community, and the shared open-source Python packages.
-- [ ] `pip check` reports no broken requirements.
-- [ ] MySQL Server reports 8.4.11 Community edition.
-- [ ] The `supplychain` database and local project account exist.
-- [ ] The account has only the agreed project privileges.
-- [ ] A private `.env` contains your own working MySQL password.
-- [ ] The shared smoke test passes against `supplychain`.
-- [ ] The shared date-range check reports January 2019 through December 2025 and 84 months.
-- [ ] Both teammates use identical copies of the completed selected-port files.
-- [ ] Both teammates use identical copies of the completed selected-HS2 files.
-- [ ] Both teammates use identical copies of the completed selected-country files.
-- [ ] The frozen v1 scope verifies and both teammates report the same checksum.
-- [ ] Both teammates use the shared measure definitions, units, and aggregation rules.
-- [ ] A personal Census key is configured before running live extraction.
-- [ ] The extraction preview reports 1,260 batches, at most 300 rows each, and no API access.
-
-Git is not needed for any of these checks. Until you set it up, send dated
-updates to the shared source files and requirements file whenever the team
-changes the project baseline.
+Use Git branches and pull requests for code or configuration changes. Transfer
+only the ignored large data and database artifacts separately, with checksums.
 
 ## Troubleshooting
 
@@ -394,26 +297,14 @@ changes the project baseline.
 | Database or user already exists | Inspect it with an administrator; do not drop existing data to repeat setup. |
 | Edited `.env` seems to have no effect | `load_dotenv` preserves existing process variables by default. Unset the conflicting variable or open a fresh terminal. |
 
-For extraction, first preview the shared scope without credentials:
+The project already has a complete approved extraction. To preview its fixed
+request scope without credentials or a new download:
 
 ```bash
 python -m pipeline.extract_mvp
 ```
 
-To check just one live month–port batch with all selected HS2 groups/countries:
-
-```bash
-python -m pipeline.extract_mvp --execute --limit 1
-```
-
-The runner loads your own `.env` automatically for a download. It uses identical
-frozen member lists on both computers; passwords and Census keys stay personal.
-The first live batch was verified with 259 in-scope records. This is a pilot,
-not a completed historical dataset. Read the [monthly extraction instructions](README.md#extract-only-the-frozen-mvp)
-before explicitly starting the complete run with `python -m pipeline.extract_mvp --execute`.
-Matching validated raw caches are reused. No-data results stay explicit;
-unobserved combinations are not filled with zeros. Do not use the older
-65-country sample as frozen-scope model input.
-
-The optional `python census_sample_test.py` command uses the same safeguards
-for one January 2025 port–HS2 sample, restricted to the 15 selected countries.
+If you intentionally need to refresh data from Census, follow the
+[pipeline instructions](pipeline/README.md) and use your own API key. The saved
+raw/processed archive and MySQL dump are the approved final handoff; do not
+re-download them just to set up the dashboard.
